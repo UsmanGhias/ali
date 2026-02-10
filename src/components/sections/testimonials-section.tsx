@@ -68,7 +68,7 @@ export function TestimonialsSection() {
           <p className="text-lg text-foreground/70 max-w-3xl mx-auto mb-8">
             Real feedback from real projects. Our clients share their experience working with us on transformative solutions.
           </p>
-          
+
           {/* Privacy Disclaimer */}
           <div className="max-w-2xl mx-auto mb-12">
             <div className="flex items-center justify-center space-x-2 text-sm text-foreground/60 bg-accent/10 rounded-lg p-4 border border-border/50">
@@ -78,7 +78,7 @@ export function TestimonialsSection() {
               </p>
             </div>
           </div>
-          
+
           {/* Client Satisfaction Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-12">
             <div className="text-center p-4 card hover:shadow-lg transition-shadow">
@@ -95,7 +95,7 @@ export function TestimonialsSection() {
             </div>
             <div className="text-center p-4 card hover:shadow-lg transition-shadow">
               <div className="text-3xl font-bold gradient-text mb-1">
-                54+
+                22+
               </div>
               <div className="text-sm text-foreground/60">Happy Clients</div>
             </div>
@@ -115,7 +115,7 @@ export function TestimonialsSection() {
           onMouseLeave={() => setIsAutoPlaying(true)}
         >
           <div className="overflow-hidden rounded-2xl">
-            <div 
+            <div
               className="flex transition-transform duration-500 ease-in-out"
               style={{ transform: `translateX(-${currentSlide * 100}%)` }}
             >
@@ -157,7 +157,7 @@ export function TestimonialsSection() {
                           </div>
                         </div>
                       </div>
-                      
+
                       {/* Verification Badge */}
                       <div className="flex items-center space-x-2 bg-accent/10 px-3 py-1 rounded-full border border-border/50">
                         {getVerificationIcon(testimonial.verified)}
@@ -172,11 +172,10 @@ export function TestimonialsSection() {
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className={`w-5 h-5 ${
-                            i < testimonial.rating
-                              ? 'text-yellow-400 fill-current'
-                              : 'text-border'
-                          }`}
+                          className={`w-5 h-5 ${i < testimonial.rating
+                            ? 'text-yellow-400 fill-current'
+                            : 'text-border'
+                            }`}
                         />
                       ))}
                       <span className="ml-2 text-sm text-foreground/60">
@@ -226,7 +225,7 @@ export function TestimonialsSection() {
           >
             <ChevronLeft className="w-6 h-6 text-foreground/70" />
           </button>
-          
+
           <button
             onClick={nextSlide}
             className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 card p-3 hover:shadow-lg transition-all duration-200 border border-border"
@@ -242,11 +241,10 @@ export function TestimonialsSection() {
             <button
               key={index}
               onClick={() => goToSlide(index)}
-              className={`w-3 h-3 rounded-full transition-all duration-200 ${
-                index === currentSlide
-                  ? 'bg-primary scale-110'
-                  : 'bg-border hover:bg-primary/50'
-              }`}
+              className={`w-3 h-3 rounded-full transition-all duration-200 ${index === currentSlide
+                ? 'bg-primary scale-110'
+                : 'bg-border hover:bg-primary/50'
+                }`}
               aria-label={`Go to testimonial ${index + 1}`}
             />
           ))}

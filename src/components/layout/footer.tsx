@@ -17,17 +17,17 @@ const navigation = [
 ]
 
 const services = [
-  'Web Development',
-  'Odoo Development',
-  'Mobile Apps',
-  'Blockchain Development',
-  'Shopify Stores',
-  'WordPress Sites',
-  'Smart Contracts',
-  'DeFi Development',
-  '3D Designing',
-  'NFT Development',
-  'Data Science',
+  'Machine Learning Systems',
+  'Predictive Analytics',
+  'NLP & LLM Solutions',
+  'Computer Vision',
+  'Data Engineering',
+  'MLOps & Deployment',
+  'Decision Systems',
+  'Model Monitoring',
+  'AI Automation',
+  'Business Intelligence',
+  'Risk Analytics',
   'API Integration'
 ]
 
@@ -71,7 +71,7 @@ export function Footer() {
                 </p>
                 <p className="text-foreground/90">
                   <strong>Email:</strong>{' '}
-                  <Link 
+                  <Link
                     href={`mailto:${userData.email}`}
                     className="text-accent hover:text-accent/80 transition-colors"
                   >
@@ -80,7 +80,7 @@ export function Footer() {
                 </p>
                 <p className="text-foreground/90">
                   <strong>Phone:</strong>{' '}
-                  <Link 
+                  <Link
                     href={`tel:${userData.phone}`}
                     className="text-accent hover:text-accent/80 transition-colors"
                   >

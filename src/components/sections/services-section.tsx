@@ -2,23 +2,16 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import { 
-  Code, 
-  Database, 
-  Smartphone, 
-  ShoppingCart, 
-  Globe,
-  Brain, 
-  BarChart3, 
-  Calculator,
+import {
+  Brain,
+  BarChart3,
   FileText,
-  Receipt,
-  Building,
   TrendingUp,
   Shield,
+  Globe,
   Users,
   Zap,
-  Palette,
+  Database,
   Server,
   Cloud
 } from 'lucide-react'
@@ -26,128 +19,100 @@ import { NeuronsBackground } from '../NeuronsBackground'
 
 const services = [
   {
-    category: 'Development Services',
+    category: 'AI & ML Services',
     items: [
       {
-        icon: Code,
-        title: 'Full Stack Development',
-        description: 'Complete web applications using MERN stack, Next.js, and modern frameworks with scalable architecture and responsive design.',
-        technologies: ['React', 'Node.js', 'MongoDB', 'Next.js', 'TypeScript'],
+        icon: Brain,
+        title: 'Machine Learning Systems',
+        description: 'End-to-end ML model development, evaluation, and deployment for production decision systems.',
+        technologies: ['Python', 'Scikit-learn', 'PyTorch', 'Model Evaluation'],
         color: 'from-blue-500 to-cyan-500'
       },
       {
-        icon: Database,
-        title: 'Odoo Development',
-        description: 'Custom Odoo modules, ERP implementations, and business process automation with 50+ successful deployments.',
-        technologies: ['Odoo', 'Python', 'PostgreSQL', 'XML', 'OWL Framework'],
+        icon: BarChart3,
+        title: 'Predictive Analytics',
+        description: 'Forecasting, risk modeling, and decision support for operations, finance, and growth teams.',
+        technologies: ['Time Series', 'Forecasting', 'Anomaly Detection', 'Analytics'],
         color: 'from-purple-500 to-pink-500'
       },
       {
-        icon: Smartphone,
-        title: 'Mobile App Development',
-        description: 'Cross-platform mobile applications using Flutter and React Native with native performance and beautiful UI.',
-        technologies: ['Flutter', 'React Native', 'Dart', 'JavaScript', 'Node JS', 'Python'],
+        icon: FileText,
+        title: 'NLP & LLM Solutions',
+        description: 'Text intelligence, retrieval, and LLM fine-tuning for automation and knowledge workflows.',
+        technologies: ['Transformers', 'Embeddings', 'Retrieval', 'LLM Fine-tuning'],
         color: 'from-green-500 to-emerald-500'
       },
       {
-        icon: ShoppingCart,
-        title: 'E-commerce Solutions',
-        description: 'Complete online stores with Shopify, WooCommerce, and custom solutions including payment integration.',
-        technologies: ['Shopify', 'WooCommerce', 'Stripe', 'PayPal'],
-        color: 'from-orange-500 to-red-500'
-      },
-      {
-        icon: Globe,
-        title: 'WordPress Development',
-        description: 'Custom WordPress themes, plugins, and complete website solutions with SEO optimization.',
-        technologies: ['WordPress', 'PHP', 'MySQL', 'JavaScript', 'Hostinger', 'Godadaddy'],
-        color: 'from-indigo-500 to-purple-500'
-      },
-      {
-        icon: Brain,
-        title: 'AI & Machine Learning',
-        description: 'Intelligent applications with predictive analytics, automation, and data-driven insights.',
-        technologies: ['Python', 'TensorFlow', 'Pandas', 'Scikit-learn', 'Numpy', 'Keras'],
+        icon: Shield,
+        title: 'Responsible AI & Monitoring',
+        description: 'Model monitoring, drift detection, and governance for reliable AI in production.',
+        technologies: ['MLflow', 'Monitoring', 'Drift Detection', 'Governance'],
         color: 'from-teal-500 to-blue-500'
       }
     ]
   },
   {
-    category: 'Blockchain & Crypto Services',
+    category: 'Data & MLOps',
     items: [
       {
-        icon: FileText,
-        title: 'Smart Contract Development',
-        description: 'Custom smart contract development for DeFi, NFTs, and decentralized applications with security best practices.',
-        technologies: ['Solidity', 'Web3.js', 'Ethereum', 'Polygon', 'Hardhat'],
+        icon: Database,
+        title: 'Data Engineering & Pipelines',
+        description: 'ETL/ELT pipelines, feature engineering, and data quality for ML workloads.',
+        technologies: ['ETL', 'Airflow', 'Feature Engineering', 'Data Quality'],
         color: 'from-emerald-500 to-teal-500'
       },
       {
-        icon: Calculator,
-        title: 'Blockchain Integration',
-        description: 'Seamless integration of blockchain technology with existing systems, enabling decentralized features and crypto payments.',
-        technologies: ['Web3', 'Ethers.js', 'MetaMask', 'WalletConnect', 'REST API'],
+        icon: Server,
+        title: 'Model Serving & APIs',
+        description: 'Scalable inference services, API gateways, and low-latency model delivery.',
+        technologies: ['FastAPI', 'Model Serving', 'Inference', 'APIs'],
         color: 'from-blue-500 to-indigo-500'
       },
       {
-        icon: Shield,
-        title: 'DeFi Development',
-        description: 'Development of decentralized finance applications including DEX, lending protocols, yield farming, and staking platforms.',
-        technologies: ['Uniswap', 'Compound', 'Aave', 'Chainlink', 'DeFi Protocols'],
+        icon: Cloud,
+        title: 'MLOps & Deployment',
+        description: 'CI/CD for ML, containerization, and cloud deployment for production-grade AI.',
+        technologies: ['Docker', 'Kubernetes', 'CI/CD', 'Cloud'],
         color: 'from-red-500 to-pink-500'
       },
       {
-        icon: Receipt,
-        title: 'NFT & Tokenization',
-        description: 'Complete NFT marketplace development, token creation (ERC-20, ERC-721, ERC-1155), and digital asset tokenization.',
-        technologies: ['IPFS', 'OpenSea', 'ERC Standards', 'NFT Marketplaces', 'Metadata'],
-        color: 'from-purple-500 to-violet-500'
-      },
-      {
         icon: TrendingUp,
-        title: 'Crypto Trading Bots',
-        description: 'Automated trading bots and algorithmic trading solutions for cryptocurrency markets with advanced analytics.',
-        technologies: ['Python', 'Trading APIs', 'Technical Analysis', 'Bot Development', 'Automation'],
-        color: 'from-amber-500 to-orange-500'
-      },
-      {
-        icon: Building,
-        title: 'Web3 Application Development',
-        description: 'Full-stack Web3 application development with modern frameworks, wallet integration, and decentralized storage.',
-        technologies: ['React', 'Next.js', 'Web3.js', 'IPFS', 'The Graph'],
+        title: 'Decision Systems',
+        description: 'Operational decision systems with optimization, scoring, and explainability.',
+        technologies: ['Optimization', 'Scoring Models', 'Explainability', 'Dashboards'],
         color: 'from-cyan-500 to-blue-500'
       }
     ]
   },
   {
-    category: 'Technical Services',
+    category: 'Applied AI Solutions',
     items: [
       {
         icon: BarChart3,
-        title: 'Data Science & Analytics',
-        description: 'Transform your data into actionable insights with advanced analytics, visualization, and reporting solutions.',
-        technologies: ['Python', 'Pandas', 'Matplotlib', 'Power BI'],
+        title: 'Business Intelligence',
+        description: 'Analytics, forecasting, and KPI modeling to drive measurable business outcomes.',
+        technologies: ['Analytics', 'Forecasting', 'KPI Modeling', 'Visualization'],
         color: 'from-violet-500 to-purple-500'
       },
       {
         icon: Cloud,
-        title: 'DevOps & Cloud Solutions',
-        description: 'Complete DevOps implementation with AWS, Docker, CI/CD pipelines, and automated deployment strategies.',
-        technologies: ['AWS', 'Docker', 'Jenkins', 'Kubernetes'],
+        title: 'Cloud AI Infrastructure',
+        description: 'Production AI infrastructure with secure data storage, scalable compute, and monitoring.',
+        technologies: ['AWS', 'Docker', 'Kubernetes', 'Monitoring'],
         color: 'from-sky-500 to-blue-500'
       },
       {
         icon: Server,
-        title: 'API Development & Integration',
-        description: 'RESTful APIs, third-party integrations, and microservices architecture for scalable applications.',
-        technologies: ['REST API', 'GraphQL', 'Microservices', 'Integration', 'Fast API'],
+        title: 'AI Automation',
+        description: 'Workflow automation using ML models, event-driven triggers, and intelligent orchestration.',
+        technologies: ['Automation', 'Event Processing', 'APIs', 'Integration'],
         color: 'from-green-500 to-teal-500'
       },
       {
-        icon: Palette,
-        title: 'UI/UX Design & Development',
-        description: 'Modern, responsive designs with excellent user experience using Figma, Tailwind CSS, and design systems.',
-        technologies: ['Figma', 'Tailwind CSS', 'Design Systems', 'Responsive'],
+        icon: Shield,
+        title: 'Model Risk & Compliance',
+        description: 'Model validation, audit readiness, and governance for regulated environments.',
+        technologies: ['Validation', 'Audit Trails', 'Governance', 'Compliance'],
         color: 'from-pink-500 to-rose-500'
       }
     ]
@@ -155,8 +120,8 @@ const services = [
 ]
 
 const stats = [
-  { icon: Users, value: '65+', label: 'Happy Clients' },
-  { icon: Zap, value: '175+', label: 'Projects Delivered' },
+  { icon: Users, value: '22+', label: 'Happy Clients' },
+  { icon: Zap, value: '50+', label: 'Projects Delivered' },
   { icon: Globe, value: '20+', label: 'Countries Served' },
   { icon: TrendingUp, value: '5/5', label: 'Client Satisfaction' }
 ]
@@ -172,8 +137,8 @@ export function ServicesSection() {
             Professional Services
           </h2>
           <p className="text-lg text-foreground/70 max-w-3xl mx-auto">
-            Comprehensive development and blockchain services to help your business grow. 
-            From software development to crypto solutions, I provide end-to-end expertise.
+            AI-first services focused on modeling, deployment, and intelligent automation.
+            From data pipelines to production inference, I deliver end-to-end ML solutions.
           </p>
         </div>
 
@@ -198,7 +163,7 @@ export function ServicesSection() {
               <h3 className="text-2xl font-bold text-center mb-8 text-foreground">
                 {category.category}
               </h3>
-              
+
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {category.items.map((service, index) => {
                   const Icon = service.icon
@@ -252,9 +217,9 @@ export function ServicesSection() {
         <div className="text-center mt-16 card p-8 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
           <h3 className="text-2xl font-bold mb-4">Ready to Get Started?</h3>
           <p className="text-foreground/70 mb-6 max-w-2xl mx-auto">
-            Let's discuss your project requirements and find the perfect solution for your business needs.
+            Let's discuss your AI/ML goals and define the right data, model, and deployment strategy.
           </p>
-          <button 
+          <button
             onClick={() => {
               const element = document.querySelector('#contact')
               element?.scrollIntoView({ behavior: 'smooth' })

@@ -47,7 +47,7 @@ export function HeroSection() {
               >
                 Hi, I'm
               </motion.p>
-              
+
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -56,7 +56,7 @@ export function HeroSection() {
               >
                 {settings.name}
               </motion.h1>
-              
+
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -65,19 +65,19 @@ export function HeroSection() {
               >
                 <TypeAnimation
                   sequence={[
-                    'Full Stack Developer',
+                    'Senior AI/ML Engineer',
                     2000,
-                    'Full Stack Developer',
+                    'Machine Learning Engineer',
                     2000,
-                    'React Developer',
+                    'Data Scientist',
                     2000,
-                    'Node.js Developer',
+                    'NLP & LLM Engineer',
                     2000,
-                    'Python Developer',
+                    'Computer Vision Engineer',
                     2000,
-                    'Mobile App Developer',
+                    'MLOps Engineer',
                     2000,
-                    'UI/UX Designer',
+                    'AI Automation Specialist',
                     2000,
                   ]}
                   wrapper="span"
@@ -93,10 +93,9 @@ export function HeroSection() {
               transition={{ delay: 0.8, duration: 0.6 }}
               className="text-lg text-foreground/70 max-w-2xl leading-relaxed"
             >
-              Full Stack Developer & Software Engineer with expertise in web development, 
-              modern frameworks, and building scalable applications. Passionate about creating 
-              innovative solutions using cutting-edge technologies. 
-              
+              Senior AI/ML engineer focused on end-to-end model development, deployment, and intelligent automation.
+              Experienced in data pipelines, predictive analytics, NLP, and computer vision for production systems.
+
             </motion.p>
 
             {/* Upwork Badge - Floating animated badge below description */}
@@ -116,7 +115,7 @@ export function HeroSection() {
                 View Projects
                 <ArrowDown className="ml-2 h-5 w-5" />
               </Link>
-              
+
               <Link
                 href="#"
                 target="_blank"
@@ -124,7 +123,7 @@ export function HeroSection() {
               >
                 Visit Site
               </Link>
-              
+
               <Link
                 href="#"
                 target="_blank"
@@ -132,11 +131,11 @@ export function HeroSection() {
               >
                 {/* Animated background effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-                
+
                 {/* Pulse animation ring */}
                 <div className="absolute inset-0 rounded-lg bg-green-400 opacity-75 animate-ping"></div>
                 <div className="absolute inset-0 rounded-lg bg-green-500 opacity-50"></div>
-                
+
                 {/* Content */}
                 <div className="relative flex items-center gap-2">
                   <MessageCircle className="h-5 w-5 animate-bounce" />
@@ -174,14 +173,14 @@ export function HeroSection() {
                   </span>
                 </motion.div>
               )}
-              
+
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6 pt-4 border-t border-border/50">
                 <div className="text-center">
                   <div className="text-3xl font-bold gradient-text">50+</div>
                   <div className="text-sm text-foreground/60">Projects</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold gradient-text">20+</div>
+                  <div className="text-3xl font-bold gradient-text">22+</div>
                   <div className="text-sm text-foreground/60">Happy Clients</div>
                 </div>
                 <div className="text-center">
@@ -208,7 +207,7 @@ export function HeroSection() {
               {/* Decorative elements */}
               <div className="absolute -top-4 -left-4 w-24 h-24 bg-primary/20 rounded-full blur-xl"></div>
               <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-accent/20 rounded-full blur-xl"></div>
-              
+
               {/* Main image */}
               <div className="relative z-10 rounded-2xl overflow-hidden glow">
                 <Image
@@ -220,7 +219,7 @@ export function HeroSection() {
                   priority
                 />
               </div>
-              
+
               {/* Floating badges - Only keeping the top two best ones */}
               <motion.div
                 animate={{ y: [0, -10, 0] }}
@@ -228,17 +227,17 @@ export function HeroSection() {
                 className="absolute -left-8 top-8 bg-card border border-border rounded-lg p-3 shadow-lg"
               >
                 <Database className="w-6 h-6 text-primary mb-2" />
-                <div className="text-sm font-semibold">Full Stack</div>
+                <div className="text-sm font-semibold">AI/ML</div>
                 <div className="text-xs text-foreground/60">Expert</div>
               </motion.div>
-              
+
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
                 className="absolute -right-8 top-16 bg-card border border-border rounded-lg p-3 shadow-lg"
               >
                 <GraduationCap className="w-6 h-6 text-accent mb-2" />
-                <div className="text-sm font-semibold">Software Engineer</div>
+                <div className="text-sm font-semibold">AI Engineer</div>
                 <div className="text-xs text-foreground/60">Student</div>
               </motion.div>
             </div>

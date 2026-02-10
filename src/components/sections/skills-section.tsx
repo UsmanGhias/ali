@@ -11,7 +11,6 @@ const skillCategories = [
   { value: 'programming', label: 'Programming' },
   { value: 'framework', label: 'Frameworks' },
   { value: 'database', label: 'Databases' },
-  { value: 'blockchain', label: 'Blockchain' },
   { value: 'tool', label: 'Tools' },
   { value: 'cloud', label: 'Cloud' },
   { value: 'design', label: 'Design' },
@@ -37,10 +36,10 @@ export function SkillsSection() {
 
   const filteredSkills = skills.filter(skill => {
     const matchesCategory = selectedCategory === 'all' || skill.category === selectedCategory
-    const matchesSearch = searchQuery === '' || 
+    const matchesSearch = searchQuery === '' ||
       skill.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       skill.level.toLowerCase().includes(searchQuery.toLowerCase())
-    
+
     return matchesCategory && matchesSearch
   })
 
@@ -51,7 +50,7 @@ export function SkillsSection() {
         <div className="text-center mb-16">
           <h2 className="text-section-title gradient-text mb-4">Skills & Technologies</h2>
           <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
-            Here are the technologies and tools I use to bring ideas to life
+            Here are the AI/ML technologies and tools I use to deliver production systems
           </p>
         </div>
 
@@ -61,11 +60,10 @@ export function SkillsSection() {
             <button
               key={category.value}
               onClick={() => setSelectedCategory(category.value as SkillCategory | 'all')}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                selectedCategory === category.value
+              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${selectedCategory === category.value
                   ? 'bg-primary text-primary-foreground shadow-lg'
                   : 'bg-background hover:bg-accent/10 text-foreground/70 hover:text-foreground'
-              }`}
+                }`}
             >
               {category.label}
             </button>

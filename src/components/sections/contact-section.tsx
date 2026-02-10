@@ -39,11 +39,12 @@ const socialIcons = {
 }
 
 const projectTypes = [
-  'Full Stack Web Application',
-  'Mobile App Development',
-  'Odoo ERP Implementation',
-  'Data Science & AI Solutions',
-  'UI/UX Design',
+  'AI/ML System Development',
+  'Predictive Analytics',
+  'NLP & LLM Solutions',
+  'Computer Vision',
+  'Data Engineering & Pipelines',
+  'MLOps & Deployment',
   'Technical Consulting',
   'Partnership Opportunity',
   'Other'
@@ -97,16 +98,16 @@ export function ContactSection() {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target
     const checked = (e.target as HTMLInputElement).checked
-    
+
     if (activeTab === 'contact') {
-      setFormData(prev => ({ 
-        ...prev, 
-        [name]: type === 'checkbox' ? checked : value 
+      setFormData(prev => ({
+        ...prev,
+        [name]: type === 'checkbox' ? checked : value
       }))
     } else {
-      setQuoteData(prev => ({ 
-        ...prev, 
-        [name]: type === 'checkbox' ? checked : value 
+      setQuoteData(prev => ({
+        ...prev,
+        [name]: type === 'checkbox' ? checked : value
       }))
     }
   }
@@ -121,11 +122,11 @@ export function ContactSection() {
     e.preventDefault()
     setIsSubmitting(true)
     setSubmitStatus('idle')
-    
+
     try {
       const endpoint = activeTab === 'contact' ? '/api/contact' : '/api/quote'
       const data = activeTab === 'contact' ? formData : quoteData
-      
+
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
@@ -176,7 +177,7 @@ export function ContactSection() {
         <div className="text-center mb-16">
           <h2 className="text-section-title gradient-text mb-4">Get In Touch</h2>
           <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
-            Ready to start your next project? Let's discuss how we can work together to bring your ideas to life.
+            Ready to start your next AI/ML project? Let's discuss how we can design, build, and deploy intelligent systems.
           </p>
         </div>
 
@@ -186,7 +187,7 @@ export function ContactSection() {
             <div>
               <h3 className="text-2xl font-bold mb-6">Let's Connect</h3>
               <p className="text-foreground/80 leading-relaxed mb-8">
-                I'm always interested in new opportunities, challenging projects, and meaningful collaborations. 
+                I'm always interested in new opportunities, challenging projects, and meaningful collaborations.
                 Whether you have a project in mind or just want to say hello, I'd love to hear from you.
               </p>
             </div>
@@ -210,7 +211,7 @@ export function ContactSection() {
                 <div>
                   <h4 className="font-semibold">Phone Number</h4>
                   <div className="space-y-1">
-                    <Link 
+                    <Link
                       href={`tel:${userData.phone}`}
                       className="block text-foreground/70 hover:text-primary transition-colors"
                     >
@@ -226,7 +227,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <h4 className="font-semibold">Email</h4>
-                  <Link 
+                  <Link
                     href={`mailto:${userData.email}`}
                     className="text-foreground/70 hover:text-primary transition-colors"
                   >
@@ -244,7 +245,7 @@ export function ContactSection() {
                   if (!url) return null
                   const Icon = socialIcons[platform as keyof typeof socialIcons]
                   if (!Icon) return null
-                  
+
                   return (
                     <Link
                       key={platform}
@@ -285,22 +286,20 @@ export function ContactSection() {
               <div className="flex mb-8 bg-muted/50 rounded-lg p-1">
                 <button
                   onClick={() => setActiveTab('contact')}
-                  className={`flex-1 flex items-center justify-center space-x-2 py-3 px-4 rounded-md transition-all duration-300 ${
-                    activeTab === 'contact'
+                  className={`flex-1 flex items-center justify-center space-x-2 py-3 px-4 rounded-md transition-all duration-300 ${activeTab === 'contact'
                       ? 'bg-primary text-primary-foreground shadow-sm'
                       : 'text-foreground/70 hover:text-foreground'
-                  }`}
+                    }`}
                 >
                   <User className="w-4 h-4" />
                   <span>General Contact</span>
                 </button>
                 <button
                   onClick={() => setActiveTab('quote')}
-                  className={`flex-1 flex items-center justify-center space-x-2 py-3 px-4 rounded-md transition-all duration-300 ${
-                    activeTab === 'quote'
+                  className={`flex-1 flex items-center justify-center space-x-2 py-3 px-4 rounded-md transition-all duration-300 ${activeTab === 'quote'
                       ? 'bg-primary text-primary-foreground shadow-sm'
                       : 'text-foreground/70 hover:text-foreground'
-                  }`}
+                    }`}
                 >
                   <Calculator className="w-4 h-4" />
                   <span>Request Quote</span>
@@ -595,8 +594,8 @@ export function ContactSection() {
                 {submitStatus === 'success' && (
                   <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
                     <p className="text-green-800 text-sm">
-                      {activeTab === 'contact' 
-                        ? 'Message sent successfully! I\'ll get back to you soon.' 
+                      {activeTab === 'contact'
+                        ? 'Message sent successfully! I\'ll get back to you soon.'
                         : 'Quote request submitted! I\'ll send you a detailed proposal within 24-48 hours.'
                       }
                     </p>

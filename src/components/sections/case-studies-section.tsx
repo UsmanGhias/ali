@@ -2,11 +2,11 @@
 
 import { motion } from 'framer-motion'
 import { caseStudies, additionalCaseStudies } from '@/lib/data'
-import { 
-  FileText, 
-  Download, 
-  Calendar, 
-  Users, 
+import {
+  FileText,
+  Download,
+  Calendar,
+  Users,
   Building,
   CheckCircle,
   ExternalLink,
@@ -25,8 +25,8 @@ export function CaseStudiesSection() {
             Case Studies
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Explore detailed case studies of my major projects, showcasing comprehensive solutions 
-            for healthcare, automotive, and industrial sectors.
+            Explore detailed AI case studies showcasing predictive analytics, intelligent automation,
+            and production-grade ML systems across industries.
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export function CaseStudiesSection() {
                     <ExternalLink className="w-5 h-5 text-muted-foreground" />
                   </a>
                 </div>
-                
+
                 <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
                   {study.title}
                 </h3>
@@ -142,7 +142,7 @@ export function CaseStudiesSection() {
               Additional Portfolios
             </h3>
             <p className="text-muted-foreground">
-              Explore my specialized portfolios in WordPress, Shopify, and Odoo development
+              Explore specialized AI portfolios across applied ML, retail intelligence, and MLOps
             </p>
           </div>
 

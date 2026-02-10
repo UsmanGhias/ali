@@ -2,12 +2,12 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import { 
-  Users, 
-  Heart, 
-  TrendingUp, 
-  Shield, 
-  ArrowRight, 
+import {
+  Users,
+  Heart,
+  TrendingUp,
+  Shield,
+  ArrowRight,
   CheckCircle,
   Star,
   Timer
@@ -16,56 +16,56 @@ import { NeuronsBackground } from '../NeuronsBackground'
 
 const partnershipModels = [
   {
-    title: 'Senior Full Stack Developer',
-    description: 'Looking for opportunities to build scalable web applications with modern technologies.',
+    title: 'Senior AI/ML Engineer',
+    description: 'Focused on building production-grade ML systems with measurable impact.',
     features: [
-      'React.js, Next.js, Node.js',
-      'Python, Django, FastAPI',
-      'PostgreSQL, MongoDB',
+      'Python, PyTorch, Scikit-learn',
+      'Feature Engineering & Pipelines',
+      'Model Evaluation & Monitoring',
       'AWS, Docker, Kubernetes'
     ],
     duration: '4.5+ years',
     investment: 'Immediate',
-    impact: 'Ready to contribute to enterprise-level projects'
+    impact: 'Ready to contribute to enterprise AI programs'
   },
   {
-    title: 'Senior Odoo Developer',
-    description: 'Expert in Odoo ERP customization and implementation for business transformation.',
+    title: 'NLP & LLM Engineer',
+    description: 'Delivering text intelligence and LLM solutions for automation and knowledge workflows.',
     features: [
-      'Odoo Framework & Modules',
-      'Python, XML, JavaScript',
-      'PostgreSQL, API Integration',
-      'Business Process Analysis'
+      'Transformers & Embeddings',
+      'Retrieval & RAG Pipelines',
+      'LLM Fine-tuning',
+      'Evaluation & Safety'
     ],
     duration: '4.5+ years',
     investment: 'Immediate',
-    impact: 'Delivered 86+ successful Odoo projects'
+    impact: 'Delivered production NLP systems for clients'
   },
   {
-    title: 'DevOps Engineer',
-    description: 'Passionate about automation, CI/CD, and cloud infrastructure management.',
+    title: 'Computer Vision Engineer',
+    description: 'Building vision systems for detection, OCR, and visual understanding.',
     features: [
-      'AWS, Azure, Google Cloud',
-      'Docker, Kubernetes, Jenkins',
-      'Terraform, Ansible',
-      'Monitoring & Security'
+      'Object Detection & Segmentation',
+      'OCR & Document Intelligence',
+      'Model Optimization',
+      'Deployment & Monitoring'
     ],
     duration: '3+ years',
     investment: 'Immediate',
-    impact: 'Reduced deployment time by 70%'
+    impact: 'Delivered reliable vision models in production'
   },
   {
-    title: 'AI/ML Engineer',
-    description: 'Eager to work on cutting-edge AI solutions and machine learning projects.',
+    title: 'MLOps Engineer',
+    description: 'Scaling model deployment, monitoring, and lifecycle automation.',
     features: [
-      'Python, TensorFlow, PyTorch',
-      'Computer Vision, NLP',
-      'Data Science, Analytics',
-      'Model Deployment & MLOps'
+      'CI/CD for ML',
+      'Model Serving & APIs',
+      'Monitoring & Drift Detection',
+      'Infrastructure Automation'
     ],
     duration: '3+ years',
     investment: 'Immediate',
-    impact: 'Built AI systems for 10+ clients'
+    impact: 'Built scalable MLOps foundations'
   }
 ]
 
@@ -126,7 +126,7 @@ export function PartnershipsSection() {
             Hire Me
           </h2>
           <p className="text-lg text-foreground/70 max-w-3xl mx-auto mb-8">
-            I'm actively seeking exciting opportunities with high-growth companies. Ready to bring my expertise in full-stack development, Odoo, DevOps, and AI to your team.
+            I'm actively seeking opportunities with high-growth companies. Ready to bring AI/ML expertise in modeling, deployment, and intelligent automation to your team.
           </p>
           <div className="bg-gradient-to-r from-primary to-accent rounded-xl p-6 text-white max-w-2xl mx-auto">
             <div className="flex items-center justify-center space-x-2 mb-2">
@@ -142,7 +142,7 @@ export function PartnershipsSection() {
         {/* Partnership Models */}
         <div className="grid lg:grid-cols-2 gap-8 mb-20">
           {partnershipModels.map((model, index) => (
-            <div 
+            <div
               key={model.title}
               className="card group hover:shadow-xl transition-all duration-300"
             >
@@ -191,7 +191,7 @@ export function PartnershipsSection() {
                   </div>
                 </div>
 
-                <button 
+                <button
                   onClick={() => {
                     window.open('https://wa.link/8soaqu', '_blank')
                   }}
@@ -255,11 +255,11 @@ export function PartnershipsSection() {
         <div className="text-center card p-8 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
           <h3 className="text-2xl font-bold mb-4">Ready to Hire Me?</h3>
           <p className="text-foreground/70 mb-6 max-w-2xl mx-auto">
-            Let's discuss how I can contribute to your team's success. I'm excited to bring my skills, 
+            Let's discuss how I can contribute to your team's success. I'm excited to bring my skills,
             experience, and passion to your next big project.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button 
+            <button
               onClick={() => {
                 window.open('https://wa.link/8soaqu', '_blank')
               }}
@@ -268,7 +268,7 @@ export function PartnershipsSection() {
               <span>Schedule Interview</span>
               <ArrowRight className="w-4 h-4" />
             </button>
-            <button 
+            <button
               onClick={() => {
                 window.open('https://wa.link/8soaqu', '_blank')
               }}

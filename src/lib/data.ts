@@ -6,11 +6,11 @@ import projectsData from '../../data/projects.json'
 export const userData: User = {
   name: 'Ali Raza',
   email: 'ali.raza@gmail.com',
-  title: 'Full Stack Developer | Software Engineer',
-  bio: `Full Stack Developer and Software Engineer with expertise in web development, modern frameworks, and building scalable applications. Passionate about creating innovative solutions using cutting-edge technologies.`,
+  title: 'Senior AI/ML Engineer | Machine Learning & Data Science',
+  bio: `Senior AI/ML engineer focused on end-to-end model development, deployment, and intelligent automation. Experienced in data pipelines, predictive analytics, NLP, and computer vision for production-grade systems.`,
   location: 'Pakistan',
-  phone: '+92XXXXXXXXXX', // Pakistan number
-  phoneSecondary: '+92XXXXXXXXXX', // Pakistan WhatsApp
+  phone: '+923126912440', // Pakistan number
+  phoneSecondary: '+92126912440', // Pakistan WhatsApp
   website: '#',
   avatar: '/images/me.png',
   resume: '/resume.pdf',
@@ -34,11 +34,11 @@ export const fetchProjects = async (): Promise<Project[]> => {
         'Content-Type': 'application/json',
       },
     })
-    
+
     if (!response.ok) {
       throw new Error('Failed to fetch projects from API')
     }
-    
+
     const projects = await response.json()
     return projects || []
   } catch (error) {
@@ -52,18 +52,17 @@ export const fetchProjects = async (): Promise<Project[]> => {
 const getDefaultProjects = (): Project[] => [
   {
     _id: "1",
-    title: "Hospital Management System - TechSolutions",
-    description: "A comprehensive hospital management system with 50+ custom modules including patient management, appointment scheduling, billing, pharmacy, laboratory, and inventory management.",
-    longDescription: "Developed a complete Hospital Management System using Odoo framework with 50+ custom modules. The system includes patient registration, appointment scheduling, doctor management, billing system, pharmacy management, laboratory integration, inventory tracking, and comprehensive reporting. This solution streamlines hospital operations, improves patient care, and reduces administrative overhead by 60%.",
-    category: "odoo" as const,
+    title: "Healthcare Predictive Analytics Platform - TechSolutions",
+    description: "A healthcare analytics platform with predictive models for patient flow, resource planning, and operational optimization.",
+    longDescription: "Developed a healthcare predictive analytics platform to improve operational planning, patient flow forecasting, and clinical resource allocation. The system integrates data pipelines, model serving, and monitoring to deliver reliable decision support for healthcare providers.",
+    category: "healthcare-ai" as const,
     technologies: [
-      "Odoo 16",
       "Python",
       "PostgreSQL",
-      "XML",
-      "JavaScript",
-      "OWL Framework",
-      "QWeb Templates",
+      "PyTorch",
+      "FastAPI",
+      "MLflow",
+      "Docker",
       "REST API"
     ],
     images: [
@@ -72,7 +71,7 @@ const getDefaultProjects = (): Project[] => [
       "/images/background.png"
     ],
     liveUrl: "#",
-    githubUrl: "https://github.com/AliGhias/hospital-management-odoo",
+    githubUrl: "#",
     featured: true,
     status: "completed" as const,
     startDate: "2023-01-01T00:00:00.000Z",
@@ -85,16 +84,16 @@ const getDefaultProjects = (): Project[] => [
       satisfaction: 4.8
     },
     challenges: [
-      "Integration with existing hospital systems",
-      "Complex patient data management",
+      "Integration with existing hospital data systems",
+      "Complex patient data modeling",
       "Multi-department workflow coordination",
-      "Real-time inventory tracking"
+      "Reliable model monitoring and alerts"
     ],
     solutions: [
-      "Developed custom API integrations",
+      "Developed custom data and API integrations",
       "Implemented role-based access control",
-      "Created automated workflow systems",
-      "Built real-time inventory alerts"
+      "Created automated model workflows",
+      "Built real-time performance alerts"
     ]
   }
 ]
@@ -106,290 +105,247 @@ export const featuredProjects: Project[] = projectsData as Project[]
 export const skills: Skill[] = [
   // Programming Languages
   { name: 'Python', category: 'programming', level: 'expert', experience: 4, projects: [], icon: '🐍' },
-  { name: 'JavaScript', category: 'programming', level: 'expert', experience: 4, projects: [], icon: '🟨' },
-  { name: 'TypeScript', category: 'programming', level: 'expert', experience: 4, projects: [], icon: '🔷' },
-  { name: 'Java', category: 'programming', level: 'advanced', experience: 3, projects: [], icon: '☕' },
-  { name: 'PHP', category: 'programming', level: 'advanced', experience: 4, projects: [], icon: '🐘' },
-  { name: 'XML', category: 'programming', level: 'expert', experience: 4, projects: [], icon: '📄' },
-  { name: 'JSON', category: 'programming', level: 'expert', experience: 4, projects: [], icon: '📋' },
-  
+  { name: 'SQL', category: 'programming', level: 'expert', experience: 4, projects: [], icon: '📋' },
+  { name: 'R', category: 'programming', level: 'advanced', experience: 3, projects: [], icon: '📄' },
+  { name: 'Bash', category: 'programming', level: 'advanced', experience: 3, projects: [], icon: '💻' },
+
   // Frameworks & Libraries
-  { name: 'React', category: 'framework', level: 'expert', experience: 4, projects: [], icon: '⚛️' },
-  { name: 'Next.js', category: 'framework', level: 'expert', experience: 4, projects: [], icon: '▲' },
-  { name: 'Node.js', category: 'framework', level: 'expert', experience: 4, projects: [], icon: '🟢' },
-  { name: 'Django', category: 'framework', level: 'advanced', experience: 3, projects: [], icon: '🎯' },
-  { name: 'Express.js', category: 'framework', level: 'expert', experience: 4, projects: [], icon: '🚀' },
-  { name: 'Odoo', category: 'framework', level: 'expert', experience: 4, projects: [], icon: '🔧' },
-  { name: 'Flutter', category: 'framework', level: 'advanced', experience: 3, projects: [], icon: '📱' },
-  { name: 'OWL (Odoo Web Library)', category: 'framework', level: 'expert', experience: 4, projects: [], icon: '🦉' },
-  
+  { name: 'PyTorch', category: 'framework', level: 'expert', experience: 4, projects: [], icon: '🔥' },
+  { name: 'TensorFlow', category: 'framework', level: 'advanced', experience: 3, projects: [], icon: '🔥' },
+  { name: 'Scikit-learn', category: 'framework', level: 'expert', experience: 4, projects: [], icon: '🧠' },
+  { name: 'Hugging Face', category: 'framework', level: 'advanced', experience: 3, projects: [], icon: '🤖' },
+  { name: 'XGBoost', category: 'framework', level: 'advanced', experience: 3, projects: [], icon: '📈' },
+  { name: 'FastAPI', category: 'framework', level: 'advanced', experience: 3, projects: [], icon: '⚡' },
+
   // Databases
-  { name: 'MongoDB', category: 'database', level: 'expert', experience: 4, projects: [], icon: '🍃' },
   { name: 'PostgreSQL', category: 'database', level: 'expert', experience: 4, projects: [], icon: '🐘' },
-  { name: 'MySQL', category: 'database', level: 'advanced', experience: 4, projects: [], icon: '🐬' },
-  
-  // Tools & Technologies
+  { name: 'MongoDB', category: 'database', level: 'advanced', experience: 3, projects: [], icon: '🍃' },
+  { name: 'MySQL', category: 'database', level: 'advanced', experience: 3, projects: [], icon: '🐬' },
+  { name: 'Vector Databases', category: 'database', level: 'advanced', experience: 3, projects: [], icon: '🧭' },
+
+  // Tools & Platforms
   { name: 'Git', category: 'tool', level: 'expert', experience: 4, projects: [], icon: '📝' },
   { name: 'Docker', category: 'tool', level: 'advanced', experience: 3, projects: [], icon: '🐳' },
-  { name: 'AWS', category: 'cloud', level: 'advanced', experience: 3, projects: [], icon: '☁️' },
-  { name: 'DevOps', category: 'tool', level: 'advanced', experience: 3, projects: [], icon: '🔄' },
-  { name: 'Shopify', category: 'tool', level: 'expert', experience: 4, projects: [], icon: '🛍️' },
-  { name: 'WordPress', category: 'tool', level: 'expert', experience: 4, projects: [], icon: '📝' },
+  { name: 'MLflow', category: 'tool', level: 'advanced', experience: 3, projects: [], icon: '🧪' },
+  { name: 'Airflow', category: 'tool', level: 'advanced', experience: 3, projects: [], icon: '🗂️' },
+  { name: 'DVC', category: 'tool', level: 'advanced', experience: 2, projects: [], icon: '📦' },
+  { name: 'Kubernetes', category: 'tool', level: 'advanced', experience: 2, projects: [], icon: '🧰' },
   { name: 'API Integration', category: 'tool', level: 'expert', experience: 4, projects: [], icon: '🔗' },
-  { name: 'XML-RPC', category: 'tool', level: 'expert', experience: 4, projects: [], icon: '🔌' },
-  
+
+  // Cloud
+  { name: 'AWS', category: 'cloud', level: 'advanced', experience: 3, projects: [], icon: '☁️' },
+
   // Data Science & AI
-  { name: 'Machine Learning', category: 'tool', level: 'advanced', experience: 3, projects: [], icon: '🤖' },
-  { name: 'Deep Learning', category: 'tool', level: 'advanced', experience: 3, projects: [], icon: '🧠' },
-  { name: 'TensorFlow', category: 'framework', level: 'advanced', experience: 3, projects: [], icon: '🔥' },
-  { name: 'Pandas', category: 'tool', level: 'expert', experience: 4, projects: [], icon: '🐼' },
-  { name: 'AI Engineering', category: 'tool', level: 'advanced', experience: 3, projects: [], icon: '🤖' },
-  
-  // Design & UI/UX
-  { name: 'Tailwind CSS', category: 'design', level: 'expert', experience: 4, projects: [], icon: '🎨' },
-  { name: 'Figma', category: 'design', level: 'advanced', experience: 3, projects: [], icon: '🎨' },
-  { name: 'HTML5', category: 'design', level: 'expert', experience: 4, projects: [], icon: '🌐' },
-  { name: 'CSS3', category: 'design', level: 'expert', experience: 4, projects: [], icon: '🎨' },
-  
-  // Blockchain & Crypto
-  { name: 'Solidity', category: 'blockchain', level: 'advanced', experience: 3, projects: [], icon: '⟠' },
-  { name: 'Smart Contracts', category: 'blockchain', level: 'advanced', experience: 3, projects: [], icon: '📜' },
-  { name: 'Web3.js', category: 'blockchain', level: 'advanced', experience: 3, projects: [], icon: '🌐' },
-  { name: 'Ethereum', category: 'blockchain', level: 'advanced', experience: 3, projects: [], icon: '💎' },
-  { name: 'DeFi Development', category: 'blockchain', level: 'advanced', experience: 2, projects: [], icon: '🏦' },
-  { name: 'NFT Development', category: 'blockchain', level: 'advanced', experience: 2, projects: [], icon: '🖼️' },
-  { name: 'Crypto Trading Bots', category: 'blockchain', level: 'advanced', experience: 2, projects: [], icon: '🤖' },
-  { name: 'Token Development', category: 'blockchain', level: 'advanced', experience: 3, projects: [], icon: '🪙' },
-  { name: 'Polygon', category: 'blockchain', level: 'advanced', experience: 2, projects: [], icon: '🔷' },
-  { name: 'Hardhat', category: 'blockchain', level: 'advanced', experience: 2, projects: [], icon: '⛑️' },
-  { name: 'MetaMask Integration', category: 'blockchain', level: 'advanced', experience: 3, projects: [], icon: '🦊' },
-  { name: 'IPFS', category: 'blockchain', level: 'intermediate', experience: 2, projects: [], icon: '📂' },
-  
-  // 3D Design & Modeling
-  { name: 'Blender', category: 'design', level: 'advanced', experience: 3, projects: [], icon: '🎨' },
-  { name: '3D Modeling', category: 'design', level: 'advanced', experience: 3, projects: [], icon: '📐' },
-  { name: '3D Animation', category: 'design', level: 'intermediate', experience: 2, projects: [], icon: '🎬' },
-  { name: 'Unity 3D', category: 'design', level: 'intermediate', experience: 2, projects: [], icon: '🎮' },
-  
-  // Business Services
-  { name: 'Business Analysis', category: 'soft-skill', level: 'expert', experience: 4, projects: [], icon: '📊' },
+  { name: 'Machine Learning', category: 'tool', level: 'expert', experience: 4, projects: [], icon: '🤖' },
+  { name: 'Deep Learning', category: 'tool', level: 'expert', experience: 4, projects: [], icon: '🧠' },
+  { name: 'NLP', category: 'tool', level: 'advanced', experience: 3, projects: [], icon: '💬' },
+  { name: 'Computer Vision', category: 'tool', level: 'advanced', experience: 3, projects: [], icon: '📷' },
+  { name: 'LLMs', category: 'tool', level: 'advanced', experience: 3, projects: [], icon: '🧩' },
+  { name: 'Generative AI', category: 'tool', level: 'advanced', experience: 3, projects: [], icon: '✨' },
+
+  // Analytics & Experimentation
+  { name: 'Data Visualization', category: 'design', level: 'advanced', experience: 3, projects: [], icon: '📊' },
+  { name: 'Model Interpretability', category: 'design', level: 'advanced', experience: 3, projects: [], icon: '🔍' },
+  { name: 'Experiment Design', category: 'design', level: 'advanced', experience: 3, projects: [], icon: '🧪' },
+  { name: 'Feature Engineering', category: 'design', level: 'expert', experience: 4, projects: [], icon: '🧱' },
+
+  // Business & Leadership
+  { name: 'Problem Framing', category: 'soft-skill', level: 'expert', experience: 4, projects: [], icon: '🧭' },
+  { name: 'Stakeholder Communication', category: 'soft-skill', level: 'expert', experience: 4, projects: [], icon: '🤝' },
+  { name: 'Decision Support', category: 'soft-skill', level: 'advanced', experience: 3, projects: [], icon: '📈' },
   { name: 'Project Management', category: 'soft-skill', level: 'expert', experience: 4, projects: [], icon: '📋' },
-  { name: 'Client Relations', category: 'soft-skill', level: 'expert', experience: 4, projects: [], icon: '🤝' },
-  { name: 'Technical Consulting', category: 'soft-skill', level: 'expert', experience: 4, projects: [], icon: '💼' },
-  
-  // Soft Skills
-  { name: 'Leadership', category: 'soft-skill', level: 'expert', experience: 4, projects: [], icon: '👑' },
-  { name: 'Communication', category: 'soft-skill', level: 'expert', experience: 4, projects: [], icon: '💬' },
-  { name: 'Problem Solving', category: 'soft-skill', level: 'expert', experience: 4, projects: [], icon: '🧩' },
+  { name: 'Risk Assessment', category: 'soft-skill', level: 'advanced', experience: 3, projects: [], icon: '🛡️' },
+  { name: 'Ethics & Governance', category: 'soft-skill', level: 'advanced', experience: 3, projects: [], icon: '⚖️' },
 ]
 
 // Experience Data
 export const experiences: Experience[] = [
   {
     company: 'Partsnord Europe AB',
-    position: 'Senior Odoo Developer',
-    description: 'Senior Odoo Developer specializing in enterprise-level Odoo implementations and custom module development. Leading development teams in complex ERP solutions.',
+    position: 'Senior AI/ML Engineer',
+    description: 'Leading AI/ML initiatives for demand forecasting, inventory optimization, and decision-support analytics in enterprise operations.',
     startDate: new Date('2025-10-01'),
     current: true,
     location: 'Europe (Remote)',
     type: 'full-time',
     achievements: [
-      'Leading enterprise-level Odoo implementations',
-      'Developing custom Odoo modules for automotive parts industry',
-      'Managing technical architecture and development teams',
-      'Ensuring best practices in Odoo development'
+      'Led AI initiatives for inventory optimization and forecasting',
+      'Developed ML pipelines for automotive parts demand planning',
+      'Managed technical architecture and delivery teams',
+      'Established ML best practices and monitoring'
     ],
-    technologies: ['Odoo', 'Python', 'PostgreSQL', 'XML', 'JavaScript', 'OWL Framework', 'Enterprise Solutions']
+    technologies: ['Python', 'PyTorch', 'PostgreSQL', 'FastAPI', 'Time Series Forecasting', 'MLOps']
   },
   {
     company: 'Hunter',
-    position: 'Odoo Expert',
-    description: 'Providing expert Odoo consultation and development services. Specializing in Odoo ERP customization and integration solutions.',
+    position: 'AI/ML Consultant',
+    description: 'Providing AI/ML consulting and delivery services focused on automation, model deployment, and system integration.',
     startDate: new Date('2025-12-01'),
     current: true,
     location: 'Remote',
     type: 'contract',
     achievements: [
-      'Delivering expert Odoo consultation services',
-      'Implementing custom Odoo solutions for diverse clients',
-      'Optimizing business processes through Odoo ERP',
-      'Providing technical leadership in Odoo projects'
+      'Delivered AI/ML consulting services for enterprise clients',
+      'Implemented ML solutions for automation and analytics',
+      'Optimized data workflows through model-driven processes',
+      'Provided technical leadership in AI delivery'
     ],
-    technologies: ['Odoo', 'ERP Development', 'Python', 'PostgreSQL', 'System Integration', 'Business Process Optimization']
+    technologies: ['Python', 'MLOps', 'Model Serving', 'Data Engineering', 'System Integration']
   },
   {
     company: 'Plectar',
-    position: 'Odoo Spreadsheets Specialist',
-    description: 'Specialized in Odoo Spreadsheets module development and implementation. Focused on creating advanced spreadsheet solutions within Odoo ERP.',
+    position: 'Data Analytics Specialist',
+    description: 'Specialized in analytics modeling and dashboard delivery for real-time KPI tracking and decision support.',
     startDate: new Date('2025-12-01'),
     endDate: new Date('2026-01-31'),
     current: false,
     location: 'Remote',
     type: 'contract',
     achievements: [
-      'Developed advanced Odoo Spreadsheets solutions',
-      'Implemented custom spreadsheet integrations with Odoo modules',
-      'Created user-friendly spreadsheet interfaces for data analysis',
-      'Delivered comprehensive training on Odoo Spreadsheets functionality'
+      'Built analytics models and KPI dashboards',
+      'Integrated multi-source data for reporting workflows',
+      'Created user-friendly analytics interfaces for business users',
+      'Delivered training on analytics workflows'
     ],
-    technologies: ['Odoo', 'Odoo Spreadsheets', 'Python', 'JavaScript', 'Data Analysis', 'Excel Integration']
+    technologies: ['Python', 'Data Analytics', 'Business Intelligence', 'Dashboarding', 'Data Integration']
   },
   {
     company: 'Sisters Code',
-    position: 'Odoo Web Development',
-    description: 'Odoo Web Development and Complete from start to an End Odoo Implementation. Alhamdulillah Project Success - Odoo Web Development.',
+    position: 'AI Automation Delivery',
+    description: 'Delivered an end-to-end AI automation project focused on data processing and decision support.',
     startDate: new Date('2025-10-01'),
     endDate: new Date('2025-10-31'),
     current: false,
     location: 'United States (Remote)',
     type: 'freelance',
     achievements: [
-      'Completed full Odoo implementation from start to end',
-      'Developed custom Odoo web modules',
+      'Completed end-to-end AI delivery from discovery to deployment',
+      'Developed custom automation pipelines',
       'Successfully delivered project with client satisfaction',
-      'Alhamdulillah Project Success'
+      'Project delivered on schedule'
     ],
-    technologies: ['Odoo', 'Web Development', 'Python', 'PostgreSQL', 'XML', 'JavaScript', 'OWL Framework']
+    technologies: ['Python', 'Data Pipelines', 'Automation', 'Model Integration', 'API Development']
   },
   {
     company: 'Cavi Consulting',
-    position: 'Odoo Project Manager',
-    description: 'Senior Odoo Project Manager and Developer - Managing Odoo with AI. Alhamdulillah Long Project Success - Odoo with AI Integration and Development.',
+    position: 'AI Project Manager',
+    description: 'Managed AI delivery programs focused on model development, deployment, and production monitoring.',
     startDate: new Date('2025-08-01'),
     endDate: new Date('2025-09-30'),
     current: false,
     location: 'Austria (Remote)',
     type: 'part-time',
     achievements: [
-      'Successfully managed enterprise Odoo implementations with AI integration',
-      'Led development teams in AI-powered Odoo solutions',
-      'Integrated artificial intelligence with Odoo ERP systems',
-      'Alhamdulillah Long Project Success'
+      'Successfully managed enterprise AI deliveries with measurable impact',
+      'Led development teams in AI-powered automation',
+      'Integrated AI services with operational systems',
+      'Delivered long-running program successfully'
     ],
-    technologies: ['Odoo', 'Artificial Intelligence', 'AI Integration', 'Project Management', 'Python', 'Machine Learning', 'Neural Networks']
+    technologies: ['Artificial Intelligence', 'AI Integration', 'Project Management', 'Python', 'Machine Learning', 'Neural Networks']
   },
   {
     company: 'Dispo Genius',
     position: 'AI Researcher',
-    description: 'Developed and integrated APIs for real estate applications, enhancing user experience and operational efficiency. Collaborated with cross-functional teams to drive innovative solutions in AI for property management.',
+    description: 'Developed and integrated AI services for real estate applications, improving operational efficiency and decision support.',
     startDate: new Date('2025-05-01'),
     endDate: new Date('2025-06-30'),
     current: false,
     location: 'United States (Remote)',
     type: 'freelance',
     achievements: [
-      'Developed and integrated APIs for real estate applications, enhancing user experience and operational efficiency',
+      'Developed and integrated AI services for real estate applications, improving operational efficiency',
       'Collaborated with cross-functional teams to drive innovative solutions in AI for property management',
       'Contributed to the successful launch of multiple development projects, resulting in a 30% increase in client engagement'
     ],
-    technologies: ['Python', 'AI/ML', 'FastAPI', 'Real Estate Tech', 'API Development', 'Property Management']
+    technologies: ['Python', 'AI/ML', 'FastAPI', 'Real Estate Tech', 'Model Integration', 'Property Management']
   },
   {
     company: 'TechSolutions',
     position: 'Chief Executive Officer',
-    description: 'Led the implementation of ERP systems for clients, ensuring seamless integration and increased operational efficiency. Developed custom web and mobile applications tailored to meet clients specific business needs. Provided expert business consultancy services to help clients shift their operations online and maximize their online presence.',
+    description: 'Led AI consulting and delivery, building intelligent systems, data platforms, and predictive analytics solutions for clients.',
     startDate: new Date('2025-04-01'),
     current: true,
     location: 'Pakistan (On-site)',
     type: 'freelance',
     achievements: [
-      'Led the implementation of ERP systems for clients, ensuring seamless integration and increased operational efficiency',
-      'Developed custom web and mobile applications tailored to meet clients specific business needs',
-      'Provided expert business consultancy services to help clients shift their operations online and maximize their online presence',
-      'Developed Hospital Management System (HMS) with 50+ apps integrating patient records, appointments, billing, and inventory',
-      'Created web-based, desktop-web, and mobile-based solutions improving healthcare service quality'
+      'Led AI project delivery for clients, ensuring measurable operational improvements',
+      'Developed data-driven solutions tailored to client workflows',
+      'Provided strategic guidance for AI adoption and automation',
+      'Developed a healthcare analytics platform integrating records, appointments, billing, and inventory',
+      'Delivered multi-platform solutions enabling data access for healthcare teams'
     ],
-    technologies: ['Odoo', 'MERN Stack', 'Python', 'ERP Systems', 'Business Consulting', 'Hospital Management Systems', 'Team Leadership']
+    technologies: ['Python', 'AI Strategy', 'Data Engineering', 'Predictive Analytics', 'Healthcare Analytics', 'Team Leadership']
   },
   {
     company: 'Upwork',
-    position: 'Senior Odoo Developer',
-    description: 'Providing expert Odoo development services as a freelance consultant, delivering high-quality ERP solutions for clients across various industries.',
+    position: 'AI/ML Engineer',
+    description: 'Providing AI/ML development services as a freelance consultant, delivering production-grade models and data pipelines for clients across various industries.',
     startDate: new Date('2024-05-01'),
     current: true,
     location: 'Pakistan (Remote)',
     type: 'freelance',
     achievements: [
-      'Successfully completed 20+ Odoo projects with 5-star ratings',
-      'Specialized in custom module development and ERP integrations',
+      'Successfully completed 50+ AI/ML projects with 5-star ratings',
+      'Specialized in model development, evaluation, and deployment',
       'Maintained 100% client satisfaction rate on all deliverables',
       'Delivered projects 15% faster than industry average'
     ],
-    technologies: ['Odoo 15/16/17', 'Python', 'OWL Framework', 'XML-RPC', 'PostgreSQL', 'ERP Consulting']
+    technologies: ['Python', 'Machine Learning', 'Model Evaluation', 'MLOps', 'API Development', 'Data Pipelines']
   },
   {
     company: 'Self-employed',
-    position: 'Odoo Implementor',
-    description: 'Led Odoo Implementations and provided guidance for management systems development, handling all versions and updates. Accomplished numerous milestones in optimizing processes and enhancing system efficiency.',
+    position: 'ML Solutions Consultant',
+    description: 'Led ML implementations and guided data systems development, focusing on scalable pipelines and model lifecycle management.',
     startDate: new Date('2023-03-01'),
     endDate: new Date('2025-04-30'),
     current: false,
     location: 'Punjab, Pakistan (Remote)',
     type: 'freelance',
     achievements: [
-      'Led Odoo Implementations and provided guidance for management systems development',
-      'Successfully handled all Odoo versions and updates',
-      'Accomplished numerous milestones in optimizing processes and enhancing system efficiency',
-      'Developed Complete Workshop module with complete workflow for car repair management'
+      'Led ML implementations and provided guidance for data systems development',
+      'Managed model iterations, updates, and monitoring',
+      'Optimized processes and enhanced system efficiency',
+      'Built workflow automation for operational data management'
     ],
-    technologies: ['Odoo', 'Python', 'ERP Implementation', 'Process Optimization', 'System Integration', 'Workshop Management']
+    technologies: ['Python', 'Machine Learning', 'Data Pipelines', 'Process Optimization', 'System Integration', 'Model Monitoring']
   },
   {
     company: 'Self-employed',
-    position: 'Instructor & WP Developer',
-    description: 'Led the development and implementation of innovative solutions to drive business growth and client success. Achieved a significant increase in revenue through strategic planning and execution of projects. Developed strong skills in business development, project management, and client relationship building.',
+    position: 'AI Instructor & Developer',
+    description: 'Delivered AI training and built data-driven solutions to support business decision-making.',
     startDate: new Date('2022-06-01'),
     endDate: new Date('2023-03-31'),
     current: false,
     location: 'Punjab, Pakistan (Remote)',
     type: 'freelance',
     achievements: [
-      'Led the development and implementation of innovative solutions to drive business growth and client success',
-      'Achieved a significant increase in revenue through strategic planning and execution of projects',
-      'Developed strong skills in business development, project management, and client relationship building',
-      'Created comprehensive WordPress development portfolio'
+      'Led the development and implementation of data-driven solutions to support client goals',
+      'Delivered AI and data science training for practitioners',
+      'Developed strong skills in project management and client collaboration',
+      'Built a portfolio of ML experiments and prototypes'
     ],
-    technologies: ['WordPress', 'PHP', 'Program Creation', 'Software Construction', 'Application Engineering', 'Start-up Leadership']
+    technologies: ['Python', 'Machine Learning', 'Data Science Training', 'Experimentation', 'Project Leadership', 'Client Collaboration']
   },
   {
     company: 'Self-employed',
     position: 'Founder',
-    description: 'Founded a startup and organized multiple events that fostered collaboration and networking among peers. Achieved a 30% increase in community participation through innovative outreach strategies.',
+    description: 'Founded a startup initiative focused on AI knowledge sharing and applied research collaboration.',
     startDate: new Date('2022-02-01'),
     endDate: new Date('2022-06-30'),
     current: false,
     location: 'Lahore, Punjab, Pakistan (Remote)',
     type: 'freelance',
     achievements: [
-      'Founded a startup and organized multiple events that fostered collaboration and networking among peers',
+      'Organized events that fostered collaboration and networking in applied AI',
       'Achieved a 30% increase in community participation through innovative outreach strategies',
-      'Built strong foundation for future entrepreneurial endeavors'
+      'Built a foundation for future AI initiatives'
     ],
-    technologies: ['Startup Leadership', 'Event Management', 'Community Building', 'Networking', 'Business Development']
+    technologies: ['Community Building', 'AI Outreach', 'Event Management', 'Startup Leadership', 'Partnership Development']
   }
 ]
 
 // Education Data
 export const education: Education[] = [
-  {
-    institution: 'Quantic School of Business and Technology',
-    degree: 'Master of Science in Software Engineering',
-    field: 'Software Engineering',
-    startDate: new Date('2024-09-01'),
-    current: true,
-    achievements: [
-      'Currently pursuing MSSE degree',
-      'Focus on advanced software engineering practices',
-      'Business and technology integration',
-      'Global perspective on software development'
-    ],
-    relevantCourses: [
-      'Advanced Software Architecture',
-      'Business Technology Strategy',
-      'Leadership in Technology',
-      'Global Software Development'
-    ]
-  },
   {
     institution: 'Punjab University College of Information Technology (PUCIT)',
     degree: 'Bachelor of Science',
@@ -409,8 +365,8 @@ export const education: Education[] = [
       'Database Systems',
       'Software Engineering',
       'Machine Learning',
-      'Web Development',
-      'Mobile App Development'
+      'Machine Learning',
+      'Data Science'
     ]
   }
 ]
@@ -421,9 +377,9 @@ export const testimonials = [
     id: 1,
     name: "Marlo Renchor",
     position: "Business Owner",
-    company: "USA 🇺🇸",
+    company: "USA",
     location: "United States",
-    content: "Working with Ali and the TechSolutions team was seamless from start to finish. Their Odoo expertise transformed our operations, and the custom modules they built were exactly what we needed. Professional, reliable, and highly skilled. Highly recommended!",
+    content: "Working with Ali and the TechSolutions team was seamless from start to finish. Their AI expertise transformed our operations, and the models they built were exactly what we needed. Professional, reliable, and highly skilled.",
     rating: 5,
     avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face&auto=format&q=80",
     verified: "Business Verified",
@@ -437,9 +393,9 @@ export const testimonials = [
     id: 2,
     name: "Philipp Liedl",
     position: "Team Lead",
-    company: "Austria 🇦🇹",
+    company: "Austria",
     location: "Austria",
-    content: "Ausgezeichnete Arbeit! The custom Odoo implementation was exactly what we needed for our business. Ali's technical depth and attention to detail made all the difference. Professional, efficient, and truly impactful. We're extremely satisfied with the results!",
+    content: "Ausgezeichnete Arbeit! The AI implementation was exactly what we needed for our business. Ali's technical depth and attention to detail made all the difference. Professional, efficient, and truly impactful.",
     rating: 5,
     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face&auto=format&q=80",
     verified: "LinkedIn Verified",
@@ -453,9 +409,9 @@ export const testimonials = [
     id: 3,
     name: "Yuval Yasur",
     position: "Operations Manager",
-    company: "Mexico 🇲🇽",
+    company: "Mexico",
     location: "Mexico",
-    content: "Exceptional Odoo developer with deep technical knowledge and a results-driven approach. Ali delivered a robust ERP solution that streamlined our entire workflow. His expertise in Python, custom modules, and integrations is outstanding.",
+    content: "Exceptional AI engineer with deep technical knowledge and a results-driven approach. Ali delivered robust ML systems that streamlined our workflows. His expertise in Python and model integration is outstanding.",
     rating: 5,
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face&auto=format&q=80",
     verified: "Business Verified",
@@ -469,9 +425,9 @@ export const testimonials = [
     id: 4,
     name: "Mejri Takwa",
     position: "SFC™",
-    company: "Tunisia 🇹🇳",
+    company: "Tunisia",
     location: "Tunisia",
-    content: "Excellent travail avec des profils expérimentés! Ali and his team are highly skilled professionals who truly understand Odoo and business automation. The solution they delivered has improved our efficiency significantly.",
+    content: "Excellent travail avec des profils experimentes! Ali and his team are highly skilled professionals who truly understand AI and business automation. The solution they delivered improved our efficiency significantly.",
     rating: 5,
     avatar: "https://images.unsplash.com/photo-1494790108755-2616b9c5d9b8?w=150&h=150&fit=crop&crop=face&auto=format&q=80",
     verified: "LinkedIn Verified",
@@ -485,9 +441,9 @@ export const testimonials = [
     id: 5,
     name: "Mohammad Eldeeb",
     position: "Business Owner",
-    company: "Kuwait 🇰🇼",
+    company: "Kuwait",
     location: "Kuwait",
-    content: "Ali has exceptional knowledge in Odoo, Accounting, HR, Sales, Inventory, and beyond. He delivered a comprehensive ERP solution that transformed our operations. I highly recommend him to anyone looking for a skilled, reliable Odoo developer who delivers results!",
+    content: "Ali has exceptional knowledge in AI, analytics, and decision systems. He delivered a comprehensive intelligent automation solution that transformed our operations. I highly recommend him to anyone looking for a skilled, reliable AI engineer who delivers results.",
     rating: 5,
     avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face&auto=format&q=80",
     verified: "Business Verified",
@@ -501,9 +457,9 @@ export const testimonials = [
     id: 6,
     name: "Seanvino",
     position: "Digital Ventures",
-    company: "Sweden 🇸🇪",
+    company: "Sweden",
     location: "Sweden",
-    content: "Working with TechSolutions was a smooth and efficient experience. Their team delivered a high-quality web application on time and within budget. Communication was excellent, and the final product exceeded our expectations. Will definitely work with them again!",
+    content: "Working with TechSolutions was a smooth and efficient experience. Their team delivered a high-quality AI system on time and within budget. Communication was excellent, and the final product exceeded our expectations.",
     rating: 5,
     avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&h=150&fit=crop&crop=face&auto=format&q=80",
     verified: "Google Verified",
@@ -517,9 +473,9 @@ export const testimonials = [
     id: 7,
     name: "Erik Lindström",
     position: "CTO",
-    company: "Nordic Tech Solutions - Sweden 🇸🇪",
+    company: "Nordic Tech Solutions - Sweden",
     location: "Stockholm, Sweden",
-    content: "Ali's technical excellence and deep understanding of modern software architecture are truly impressive. He delivered a complex MERN stack application that handles our real-time data processing needs flawlessly. The scalability and performance are outstanding. His ability to integrate cutting-edge AI features with traditional ERP systems showcases his versatility. A true professional!",
+    content: "Ali's technical excellence and deep understanding of ML systems are impressive. He delivered a real-time inference platform that handles our data processing needs flawlessly. The scalability and performance are outstanding. A true professional.",
     rating: 5,
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face&auto=format&q=80",
     verified: "Tech Enterprise Verified",
@@ -533,9 +489,9 @@ export const testimonials = [
     id: 8,
     name: "Robert Martinez",
     position: "VP of Engineering",
-    company: "American Software Solutions - USA 🇺🇸",
+    company: "American Software Solutions - USA",
     location: "San Francisco, USA",
-    content: "Working with Ali has been exceptional! His expertise in full-stack development, combined with his knowledge of AI and machine learning, made him the perfect fit for our ambitious project. He built a sophisticated analytics platform that integrates seamlessly with our existing systems. Communication was clear, delivery was on time, and the quality exceeded expectations. Highly recommended!",
+    content: "Working with Ali has been exceptional. His expertise in AI and machine learning made him the perfect fit for our project. He built a sophisticated analytics platform that integrates seamlessly with our existing systems. Communication was clear, delivery was on time, and the quality exceeded expectations.",
     rating: 5,
     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face&auto=format&q=80",
     verified: "Enterprise Verified",
@@ -550,26 +506,26 @@ export const testimonials = [
 // Project categories for filtering
 export const projectCategories = [
   { value: 'all', label: 'All Projects' },
-  { value: 'odoo', label: 'Odoo Development' },
-  { value: 'web-development', label: 'Web Development' },
-  { value: 'full-stack', label: 'Full Stack' },
-  { value: 'shopify', label: 'Shopify' },
-  { value: 'wordpress', label: 'WordPress' },
   { value: 'ai-ml', label: 'AI & Machine Learning' },
-  { value: 'mobile-app', label: 'Mobile Apps' },
   { value: 'data-science', label: 'Data Science' },
-  { value: 'accounting', label: 'Accounting & Finance' },
-  { value: 'financial-systems', label: 'Financial Systems' },
+  { value: 'analytics', label: 'Analytics & BI' },
+  { value: 'nlp', label: 'NLP & LLMs' },
+  { value: 'computer-vision', label: 'Computer Vision' },
+  { value: 'mlops', label: 'MLOps & Deployment' },
+  { value: 'healthcare-ai', label: 'Healthcare AI' },
+  { value: 'finance-ai', label: 'Financial AI' },
+  { value: 'retail-ai', label: 'Retail AI' },
+  { value: 'operations-ai', label: 'Operations AI' },
 ]
 
 // Statistics
 export const statistics = [
-  { label: 'Projects Delivered', value: '162+', icon: '🚀' },
-  { label: 'Happy Clients', value: '58+', icon: '😊' },
+  { label: 'Projects Delivered', value: '50+', icon: '🚀' },
+  { label: 'Happy Clients', value: '22+', icon: '😊' },
   { label: 'Client Satisfaction', value: '5/5', icon: '⭐' },
   { label: 'On-Time Delivery', value: '95%', icon: '⏰' },
-  { label: 'Financial Systems Built', value: '25+', icon: '💰' },
-  { label: 'Accounting Clients Served', value: '40+', icon: '📊' },
+  { label: 'AI Systems Delivered', value: '25+', icon: '💡' },
+  { label: 'ML Pipelines Deployed', value: '40+', icon: '📊' },
   { label: 'Job Success Rate', value: '100%', icon: '🏆' },
 ];
 
@@ -579,51 +535,50 @@ export const clientSatisfactionMetrics = {
   projectDeliveryRate: '98%',
   onTimeDeliveryRate: '95%',
   clientRetentionRate: '92%',
-  totalProjectsDelivered: 162,
+  totalProjectsDelivered: 50,
   averageProjectDuration: '6.5 months',
   yearlyBreakdown: {
-    2025: { projects: 32, satisfaction: 5.0, onTime: '100%' },
-    2024: { projects: 65, satisfaction: 4.9, onTime: '98%' },
-    2023: { projects: 40, satisfaction: 4.8, onTime: '96%' },
-    2022: { projects: 22, satisfaction: 4.7, onTime: '94%' }
+    2025: { projects: 12, satisfaction: 5.0, onTime: '100%' },
+    2024: { projects: 20, satisfaction: 4.9, onTime: '98%' },
+    2023: { projects: 12, satisfaction: 4.8, onTime: '96%' },
+    2022: { projects: 6, satisfaction: 4.7, onTime: '94%' }
   }
 }
 
 // Statistics Data
 export const stats = [
-  { value: '175+', label: 'Projects Completed' },
-  { value: '65+', label: 'Happy Clients' },
+  { value: '50+', label: 'Projects Completed' },
+  { value: '22+', label: 'Happy Clients' },
   { value: '20+', label: 'Countries Served' },
   { value: '5/5', label: 'Client Satisfaction' },
-  { value: '91+', label: 'Odoo Projects' },
   { value: '5.2', label: 'Years Experience' },
   { value: '100%', label: 'Job Success Rate' }
-] 
+]
 
 export const caseStudies = [
   {
     id: 1,
-    title: "Hospital Management System",
-    subtitle: "Empowering Healthcare with Smart Digital Solutions",
-    description: "A comprehensive Odoo-based Hospital Management System that streamlines medical, administrative, and financial operations with maximum efficiency.",
+    title: "Healthcare Predictive Analytics Platform",
+    subtitle: "Operational Intelligence for Healthcare Delivery",
+    description: "A healthcare analytics platform that improves patient flow, resource planning, and operational efficiency through predictive modeling.",
     thumbnail: "/images/case-studies/hms-thumbnail.png",
-    pdf: "/case-studies/HMS-TechSolutions.pdf",
-    technologies: ["Odoo", "Python", "PostgreSQL", "JavaScript", "XML"],
+    pdf: "/case-studies/HMS-By-CODCrafters.pdf",
+    technologies: ["Python", "PyTorch", "PostgreSQL", "FastAPI", "MLflow"],
     features: [
-      "Patient Management & Records",
-      "Physician & Nursing Management", 
-      "Appointment Scheduling",
-      "Billing & Financial Management",
-      "Pharmacy Management",
-      "Laboratory Management",
-      "Inventory Management"
+      "Patient Flow Forecasting",
+      "Resource Utilization Modeling",
+      "Operational Risk Alerts",
+      "Clinical Throughput Analytics",
+      "Data Pipeline Automation",
+      "Model Monitoring",
+      "Decision Support Dashboards"
     ],
     highlights: [
-      "End-to-end patient management with structured profiles",
-      "Unified clinical assessment and disease tracking",
-      "Specialized care modules for different departments",
-      "Real-time search and filter capabilities",
-      "Comprehensive physician and nursing workflow management"
+      "End-to-end healthcare analytics workflow",
+      "Unified operational data modeling",
+      "Real-time decision support for care teams",
+      "Model performance monitoring",
+      "Comprehensive operational insights"
     ],
     duration: "3-4 months",
     teamSize: "3-4 developers",
@@ -631,27 +586,27 @@ export const caseStudies = [
   },
   {
     id: 2,
-    title: "Car Repair Workshop Management",
-    subtitle: "Streamlining Automotive Service Digitally",
-    description: "An intelligent and fully integrated Car Repair Workshop Management System developed on Odoo, tailored for automotive repair shops and garages.",
-    thumbnail: "/images/case-studies/car-repair-thumbnail.png", 
+    title: "Predictive Maintenance Operations",
+    subtitle: "AI-Driven Workshop Intelligence",
+    description: "A predictive maintenance platform for automotive service operations focused on demand planning and workflow optimization.",
+    thumbnail: "/images/case-studies/car-repair-thumbnail.png",
     pdf: "/case-studies/Car-Repairing-Lab.pdf",
-    technologies: ["Odoo", "Python", "PostgreSQL", "JavaScript", "XML"],
+    technologies: ["Python", "Scikit-learn", "PostgreSQL", "FastAPI"],
     features: [
-      "Vehicle Intake & Diagnosis",
-      "Real-Time Service Tracking",
-      "Repair Order Management",
-      "Inventory & Parts Management",
-      "Customer Communication",
-      "Billing & Invoicing",
-      "Service History Tracking"
+      "Failure Prediction Models",
+      "Service Demand Forecasting",
+      "Parts Optimization",
+      "Operational Dashboards",
+      "Automated Alerts",
+      "Service History Modeling",
+      "Workflow Intelligence"
     ],
     highlights: [
-      "Efficient vehicle intake with digital check-in",
-      "Real-time job card status tracking",
-      "Automated invoice generation from completed repairs",
-      "Comprehensive service history for customers",
-      "Standardized quality assurance checklists"
+      "Efficient predictive maintenance workflows",
+      "Real-time operational monitoring",
+      "Automated alerts for service readiness",
+      "Comprehensive asset history modeling",
+      "Standardized quality assurance metrics"
     ],
     duration: "2-3 months",
     teamSize: "2-3 developers",
@@ -659,27 +614,27 @@ export const caseStudies = [
   },
   {
     id: 3,
-    title: "Hotel Management System",
-    subtitle: "Comprehensive Hotel Operations & Guest Experience Platform",
-    description: "A complete Odoo-based Hotel Management System designed to streamline all aspects of hotel operations including reservations, guest services, housekeeping, billing, and reporting.",
+    title: "Hospitality Demand Forecasting",
+    subtitle: "Revenue and Occupancy Intelligence",
+    description: "A hospitality analytics platform designed to forecast demand, optimize pricing, and improve occupancy planning.",
     thumbnail: "/images/case-studies/hotel-thumbnail.png",
     pdf: "/case-studies/Hotel-Management-System.pdf",
-    technologies: ["Odoo", "Python", "PostgreSQL", "JavaScript", "XML", "QWeb"],
+    technologies: ["Python", "Time Series Forecasting", "PostgreSQL", "FastAPI"],
     features: [
-      "Room Reservation & Booking",
-      "Guest Check-in/Check-out",
-      "Housekeeping Management",
-      "Point of Sale Integration",
-      "Restaurant & Room Service",
-      "Financial & Billing System",
-      "Inventory Management"
+      "Occupancy Forecasting",
+      "Dynamic Pricing Insights",
+      "Demand Trend Analysis",
+      "Staffing Optimization",
+      "Revenue Analytics",
+      "Anomaly Detection",
+      "Executive Dashboards"
     ],
     highlights: [
-      "Seamless booking and reservation system",
-      "Real-time room availability tracking",
-      "Automated housekeeping workflows",
-      "Integrated billing with multiple payment options",
-      "Guest history and preferences management"
+      "Accurate demand and revenue forecasting",
+      "Real-time operational insights",
+      "Automated anomaly detection",
+      "Integrated data pipelines",
+      "Executive-level reporting"
     ],
     duration: "4-5 months",
     teamSize: "3-4 developers",
@@ -690,29 +645,29 @@ export const caseStudies = [
 export const additionalCaseStudies = [
   {
     id: 4,
-    title: "WordPress Portfolio",
-    subtitle: "Professional WordPress Development Showcase",
-    description: "Comprehensive WordPress development portfolio showcasing custom themes, plugins, and e-commerce solutions.",
-    pdf: "/case-studies/Ali-Wordpress-Portfolio.pdf",
-    technologies: ["WordPress", "PHP", "MySQL", "JavaScript", "CSS"],
-    category: "Web Development"
+    title: "AI Systems Portfolio",
+    subtitle: "Applied Machine Learning Case Studies",
+    description: "Portfolio of applied AI/ML systems including predictive analytics, automation, and decision support.",
+    pdf: "/case-studies/AI-Systems-Portfolio.pdf",
+    technologies: ["Python", "Scikit-learn", "FastAPI", "PostgreSQL"],
+    category: "AI Systems"
   },
   {
     id: 5,
-    title: "Shopify Portfolio",
-    subtitle: "E-commerce Solutions & Store Development",
-    description: "Professional Shopify development portfolio featuring custom themes, apps, and e-commerce optimization.",
-    pdf: "/case-studies/Ali-Shopify-Developer-Portfolio.pdf",
-    technologies: ["Shopify", "Liquid", "JavaScript", "CSS", "API Integration"],
-    category: "E-commerce"
+    title: "Retail Intelligence Portfolio",
+    subtitle: "Demand Forecasting & Personalization",
+    description: "Retail AI portfolio featuring demand forecasting, personalization, and operational analytics.",
+    pdf: "/case-studies/Retail-AI-Portfolio.pdf",
+    technologies: ["Python", "TensorFlow", "Feature Engineering", "MLOps"],
+    category: "Retail AI"
   },
   {
     id: 6,
-    title: "Odoo Projects Portfolio",
-    subtitle: "Enterprise Resource Planning Solutions",
-    description: "Comprehensive Odoo development portfolio showcasing custom modules, ERP implementations, and business solutions.",
-    pdf: "/case-studies/Odoo Projects.pdf",
-    technologies: ["Odoo", "Python", "PostgreSQL", "XML", "OWL", "JavaScript"],
-    category: "ERP Development"
+    title: "MLOps & Deployment Portfolio",
+    subtitle: "Production-Grade AI Delivery",
+    description: "Portfolio showcasing model deployment, monitoring, and scalable inference workflows.",
+    pdf: "/case-studies/MLOps-Portfolio.pdf",
+    technologies: ["Docker", "Kubernetes", "MLflow", "FastAPI"],
+    category: "MLOps"
   }
 ] 

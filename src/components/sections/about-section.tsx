@@ -39,9 +39,8 @@ export function AboutSection() {
                 {userData.bio}
               </p>
               <p className="text-foreground/80 leading-relaxed">
-                I specialize in creating scalable web applications, custom Odoo solutions, 
-                blockchain development, and 3D designing. My passion lies in solving complex problems through 
-                innovative technology solutions that make a real impact.
+                I specialize in building AI/ML systems, from data pipelines and feature engineering to model deployment and monitoring.
+                My passion lies in solving complex problems through intelligent automation and reliable decision support.
               </p>
             </div>
 
@@ -80,15 +79,15 @@ export function AboutSection() {
               <div className="flex items-center space-x-3">
                 <GraduationCap className="w-5 h-5 text-accent" />
                 <div>
-                  <div className="font-semibold">MSSE @Quantic</div>
-                  <div className="text-sm text-foreground/60">Current Student</div>
+                  <div className="font-semibold">BS Software Engineering</div>
+                  <div className="text-sm text-foreground/60">PUCIT Graduate</div>
                 </div>
               </div>
               <div className="flex items-center space-x-3">
                 <Award className="w-5 h-5 text-accent" />
                 <div>
-                  <div className="font-semibold">PUCIT Graduate</div>
-                  <div className="text-sm text-foreground/60">Software Engineering</div>
+                  <div className="font-semibold">AI Research Project</div>
+                  <div className="text-sm text-foreground/60">Deep Learning Framework</div>
                 </div>
               </div>
               <div className="flex items-center space-x-3">
@@ -101,8 +100,8 @@ export function AboutSection() {
               <div className="flex items-center space-x-3">
                 <Code className="w-5 h-5 text-accent" />
                 <div>
-                  <div className="font-semibold">Top Rated Odoo Expert</div>
-                  <div className="text-sm text-foreground/60">91+ Projects</div>
+                  <div className="font-semibold">Top Rated Professional</div>
+                  <div className="text-sm text-foreground/60">100% Job Success</div>
                 </div>
               </div>
             </div>
@@ -115,23 +114,23 @@ export function AboutSection() {
               <div className="relative w-80 h-80 mx-auto rounded-2xl overflow-hidden glow">
                 <Image
                   src={settings.aboutImage}
-                  alt="Muhammad Ali Khan - About"
+                  alt="Ali Raza - About"
                   fill
                   className="object-cover"
                 />
               </div>
-              
+
               {/* Floating Stats */}
               <div className="absolute -top-4 -left-4 bg-card border border-border rounded-lg p-4 shadow-lg">
                 <Globe className="w-6 h-6 text-primary mb-2" />
-                <div className="text-sm font-semibold">Full Stack</div>
-                <div className="text-xs text-foreground/60">Developer</div>
+                <div className="text-sm font-semibold">ML Systems</div>
+                <div className="text-xs text-foreground/60">Engineer</div>
               </div>
-              
+
               <div className="absolute top-1/2 -right-4 bg-card border border-border rounded-lg p-4 shadow-lg">
                 <Database className="w-6 h-6 text-accent mb-2" />
-                <div className="text-sm font-semibold">Odoo Expert</div>
-                <div className="text-xs text-foreground/60">91+ Projects</div>
+                <div className="text-sm font-semibold">MLOps</div>
+                <div className="text-xs text-foreground/60">Deployment</div>
               </div>
 
               <div className="absolute -bottom-4 -left-4 bg-card border border-border rounded-lg p-4 shadow-lg">

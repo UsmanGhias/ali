@@ -58,7 +58,7 @@ export default function AdminDashboard() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(project)
       })
-      
+
       if (response.ok) {
         const savedProject = await response.json()
         console.log('Project saved successfully:', savedProject)
@@ -83,7 +83,7 @@ export default function AdminDashboard() {
         const response = await fetch(`/api/manage/projects?id=${id}`, {
           method: 'DELETE'
         })
-        
+
         if (response.ok) {
           const result = await response.json()
           console.log('Delete successful:', result)
@@ -147,21 +147,19 @@ export default function AdminDashboard() {
         <div className="flex space-x-4 mb-8 border-b border-border">
           <button
             onClick={() => setActiveTab('projects')}
-            className={`px-4 py-2 ${
-              activeTab === 'projects'
+            className={`px-4 py-2 ${activeTab === 'projects'
                 ? 'border-b-2 border-primary text-primary'
                 : 'text-foreground/70 hover:text-foreground'
-            }`}
+              }`}
           >
             Projects
           </button>
           <button
             onClick={() => setActiveTab('settings')}
-            className={`px-4 py-2 ${
-              activeTab === 'settings'
+            className={`px-4 py-2 ${activeTab === 'settings'
                 ? 'border-b-2 border-primary text-primary'
                 : 'text-foreground/70 hover:text-foreground'
-            }`}
+              }`}
           >
             Site Settings
           </button>
@@ -236,16 +234,14 @@ export default function AdminDashboard() {
                     )}
                   </div>
                   <div className="flex justify-between items-center text-sm">
-                    <span className={`px-2 py-1 rounded text-xs ${
-                      project.status === 'completed' ? 'bg-green-100 text-green-800' :
-                      project.status === 'in-progress' ? 'bg-yellow-100 text-yellow-800' :
-                      'bg-gray-100 text-gray-800'
-                    }`}>
+                    <span className={`px-2 py-1 rounded text-xs ${project.status === 'completed' ? 'bg-green-100 text-green-800' :
+                        project.status === 'in-progress' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-gray-100 text-gray-800'
+                      }`}>
                       {project.status}
                     </span>
-                    <span className={`px-2 py-1 rounded text-xs ${
-                      project.featured ? 'bg-primary/10 text-primary' : 'bg-gray-100 text-gray-600'
-                    }`}>
+                    <span className={`px-2 py-1 rounded text-xs ${project.featured ? 'bg-primary/10 text-primary' : 'bg-gray-100 text-gray-600'
+                      }`}>
                       {project.featured ? 'Featured' : 'Regular'}
                     </span>
                   </div>
@@ -320,7 +316,7 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
               <input
                 type="text"
                 value={formData.title}
-                onChange={(e) => setFormData({...formData, title: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
                 required
               />
@@ -329,17 +325,19 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
               <label className="block text-sm font-medium mb-2">Category</label>
               <select
                 value={formData.category}
-                onChange={(e) => setFormData({...formData, category: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                 className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
               >
-                <option value="web-development">Web Development</option>
-                <option value="mobile-app">Mobile App</option>
-                <option value="odoo">Odoo</option>
-                <option value="full-stack">Full Stack</option>
                 <option value="ai-ml">AI & ML</option>
                 <option value="data-science">Data Science</option>
-                <option value="shopify">Shopify</option>
-                <option value="wordpress">WordPress</option>
+                <option value="analytics">Analytics & BI</option>
+                <option value="nlp">NLP & LLMs</option>
+                <option value="computer-vision">Computer Vision</option>
+                <option value="mlops">MLOps & Deployment</option>
+                <option value="healthcare-ai">Healthcare AI</option>
+                <option value="finance-ai">Financial AI</option>
+                <option value="retail-ai">Retail AI</option>
+                <option value="operations-ai">Operations AI</option>
               </select>
             </div>
           </div>
@@ -348,7 +346,7 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
             <label className="block text-sm font-medium mb-2">Short Description</label>
             <textarea
               value={formData.description}
-              onChange={(e) => setFormData({...formData, description: e.target.value})}
+              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               rows={3}
               className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
               required
@@ -359,7 +357,7 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
             <label className="block text-sm font-medium mb-2">Detailed Description</label>
             <textarea
               value={formData.longDescription}
-              onChange={(e) => setFormData({...formData, longDescription: e.target.value})}
+              onChange={(e) => setFormData({ ...formData, longDescription: e.target.value })}
               rows={6}
               className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
               required
@@ -371,9 +369,9 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
             <input
               type="text"
               value={formData.technologies.join(', ')}
-              onChange={(e) => setFormData({...formData, technologies: e.target.value.split(', ').map(t => t.trim())})}
+              onChange={(e) => setFormData({ ...formData, technologies: e.target.value.split(', ').map(t => t.trim()) })}
               className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
-              placeholder="React, Node.js, MongoDB, etc."
+              placeholder="Python, PyTorch, FastAPI, MLOps, etc."
             />
           </div>
 
@@ -383,7 +381,7 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
               <input
                 type="url"
                 value={formData.liveUrl || ''}
-                onChange={(e) => setFormData({...formData, liveUrl: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, liveUrl: e.target.value })}
                 className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
                 placeholder="https://example.com"
               />
@@ -393,7 +391,7 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
               <input
                 type="url"
                 value={formData.githubUrl || ''}
-                onChange={(e) => setFormData({...formData, githubUrl: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, githubUrl: e.target.value })}
                 className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
                 placeholder="https://github.com/username/repo"
               />
@@ -405,7 +403,7 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
             <input
               type="text"
               value={formData.client || ''}
-              onChange={(e) => setFormData({...formData, client: e.target.value})}
+              onChange={(e) => setFormData({ ...formData, client: e.target.value })}
               className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
               placeholder="Client or company name"
             />
@@ -415,7 +413,7 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
             <label className="block text-sm font-medium mb-2">Key Challenges (one per line)</label>
             <textarea
               value={formData.challenges?.join('\n') || ''}
-              onChange={(e) => setFormData({...formData, challenges: e.target.value.split('\n').filter(c => c.trim())})}
+              onChange={(e) => setFormData({ ...formData, challenges: e.target.value.split('\n').filter(c => c.trim()) })}
               rows={4}
               className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
               placeholder="Challenge 1&#10;Challenge 2&#10;Challenge 3"
@@ -426,7 +424,7 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
             <label className="block text-sm font-medium mb-2">Solutions Implemented (one per line)</label>
             <textarea
               value={formData.solutions?.join('\n') || ''}
-              onChange={(e) => setFormData({...formData, solutions: e.target.value.split('\n').filter(s => s.trim())})}
+              onChange={(e) => setFormData({ ...formData, solutions: e.target.value.split('\n').filter(s => s.trim()) })}
               rows={4}
               className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
               placeholder="Solution 1&#10;Solution 2&#10;Solution 3"
@@ -438,7 +436,7 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
               <label className="block text-sm font-medium mb-2">Status</label>
               <select
                 value={formData.status}
-                onChange={(e) => setFormData({...formData, status: e.target.value as any})}
+                onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
                 className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
               >
                 <option value="completed">Completed</option>
@@ -452,7 +450,7 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
               <input
                 type="date"
                 value={formatDateForInput(formData.startDate)}
-                onChange={(e) => setFormData({...formData, startDate: new Date(e.target.value)})}
+                onChange={(e) => setFormData({ ...formData, startDate: new Date(e.target.value) })}
                 className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary"
               />
             </div>
@@ -461,7 +459,7 @@ function ProjectEditModal({ project, onSave, onClose }: ProjectEditModalProps) {
                 <input
                   type="checkbox"
                   checked={formData.featured}
-                  onChange={(e) => setFormData({...formData, featured: e.target.checked})}
+                  onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
                   className="rounded border-border"
                 />
                 <span>Featured Project</span>

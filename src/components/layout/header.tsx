@@ -18,7 +18,7 @@ const navigation = [
 ]
 
 const socialLinks = [
-  { name: 'GitHub', href: 'https://github.com/aliraza', icon: Github },
+  { name: 'GitHub', href: 'https://github.com/ali-raza', icon: Github },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ali-raza', icon: Linkedin },
   { name: 'Email', href: 'mailto:ali.raza@gmail.com', icon: Mail },
 ]
@@ -42,11 +42,10 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-border ${
-        isScrolled 
-          ? 'bg-background/95 backdrop-blur-md shadow-sm' 
-          : 'bg-background/80 backdrop-blur-sm'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-border ${isScrolled
+        ? 'bg-background/95 backdrop-blur-md shadow-sm'
+        : 'bg-background/80 backdrop-blur-sm'
+        }`}
     >
       <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
@@ -56,7 +55,7 @@ export function Header() {
             className="flex items-center space-x-2 text-xl font-bold gradient-text"
           >
             <span>Ali</span>
-            <span className="text-accent">Ghias</span>
+            <span className="text-accent">Raza</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -93,7 +92,7 @@ export function Header() {
                 </Link>
               )
             })}
-            
+
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               className="p-2 rounded-lg hover:bg-accent/10 transition-colors"
@@ -131,7 +130,7 @@ export function Header() {
                   {item.name}
                 </Link>
               ))}
-              
+
               <div className="flex items-center justify-between pt-4 border-t border-border">
                 <div className="flex items-center space-x-4">
                   {socialLinks.map((link) => {
@@ -150,7 +149,7 @@ export function Header() {
                     )
                   })}
                 </div>
-                
+
                 <button
                   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                   className="p-2 rounded-lg hover:bg-accent/10 transition-colors"

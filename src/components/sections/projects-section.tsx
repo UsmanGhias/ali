@@ -12,16 +12,16 @@ import { NeuronsBackground } from '../NeuronsBackground'
 
 const categories: { value: ProjectCategory | 'all', label: string }[] = [
   { value: 'all', label: 'All Projects' },
-  { value: 'odoo', label: 'Odoo Development' },
-  { value: 'web-development', label: 'Web Development' },
-  { value: 'full-stack', label: 'Full Stack' },
-  { value: 'shopify', label: 'Shopify' },
-  { value: 'wordpress', label: 'WordPress' },
   { value: 'ai-ml', label: 'AI & Machine Learning' },
-  { value: 'mobile-app', label: 'Mobile Apps' },
   { value: 'data-science', label: 'Data Science' },
-  { value: 'blockchain', label: 'Blockchain & Crypto' },
-  { value: '3d-design', label: '3D Design' }
+  { value: 'analytics', label: 'Analytics & BI' },
+  { value: 'nlp', label: 'NLP & LLMs' },
+  { value: 'computer-vision', label: 'Computer Vision' },
+  { value: 'mlops', label: 'MLOps & Deployment' },
+  { value: 'healthcare-ai', label: 'Healthcare AI' },
+  { value: 'finance-ai', label: 'Financial AI' },
+  { value: 'retail-ai', label: 'Retail AI' },
+  { value: 'operations-ai', label: 'Operations AI' }
 ]
 
 interface ProjectsSectionProps {
@@ -61,12 +61,12 @@ export function ProjectsSection({ initialProjects = [] }: ProjectsSectionProps) 
 
   const filteredProjects = projects.filter(project => {
     const matchesCategory = selectedCategory === 'all' || project.category === selectedCategory
-    const matchesSearch = searchQuery === '' || 
+    const matchesSearch = searchQuery === '' ||
       project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
       project.technologies.some(tech => tech.toLowerCase().includes(searchQuery.toLowerCase())) ||
       (project.client && project.client.toLowerCase().includes(searchQuery.toLowerCase()))
-    
+
     return matchesCategory && matchesSearch
   })
 
@@ -97,7 +97,7 @@ export function ProjectsSection({ initialProjects = [] }: ProjectsSectionProps) 
         <div className="text-center mb-16">
           <h2 className="text-section-title gradient-text mb-4">Featured Projects</h2>
           <p className="text-lg text-foreground/70 max-w-3xl mx-auto">
-            Explore my latest work across various technologies and industries. Each project represents a unique challenge and innovative solution.
+            Explore AI and ML projects across industries. Each engagement focuses on measurable impact, robust pipelines, and production delivery.
           </p>
         </div>
 
@@ -107,11 +107,10 @@ export function ProjectsSection({ initialProjects = [] }: ProjectsSectionProps) 
             <button
               key={category.value}
               onClick={() => setSelectedCategory(category.value)}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                selectedCategory === category.value
+              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${selectedCategory === category.value
                   ? 'bg-primary text-primary-foreground shadow-lg'
                   : 'bg-background hover:bg-accent/10 text-foreground/70 hover:text-foreground'
-              }`}
+                }`}
             >
               {category.label}
             </button>
@@ -165,19 +164,18 @@ export function ProjectsSection({ initialProjects = [] }: ProjectsSectionProps) 
                       <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
                         {project.title}
                       </h3>
-                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        project.status === 'completed' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
-                        project.status === 'in-progress' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' :
-                        'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400'
-                      }`}>
+                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${project.status === 'completed' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
+                          project.status === 'in-progress' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' :
+                            'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400'
+                        }`}>
                         {project.status.replace('-', ' ')}
                       </span>
                     </div>
-                    
+
                     <p className="text-foreground/70 text-sm mb-4 line-clamp-3">
                       {project.description}
                     </p>
-                    
+
                     {/* Technologies */}
                     <div className="flex flex-wrap gap-2 mb-4">
                       {project.technologies.slice(0, 3).map((tech, techIndex) => (

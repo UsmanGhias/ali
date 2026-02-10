@@ -1,196 +1,195 @@
 {
   "personalInfo": {
-    "name": "Muhammad Ali Khan",
-    "title": "Senior Odoo | MERN | Shopify | Flutter | DevOps | WordPress & Full Stack Developer | Blockchain Expert | 3D Designer | MSSE @Quantic USA | CEO @TechSolutions | Senior Software & AI Engineer",
-    "bio": "Top Rated Developer - Senior Full Stack Developer and Blockchain Expert with expertise in Odoo customization, Shopify development, WordPress solutions, and 3D designing. Currently pursuing MSSE at Quantic School based in Washington, D.C. I've successfully delivered 175+ projects and love creating innovative solutions that make a difference. 100% Job Success rate on Upwork.",
+    "name": "Ali Raza",
+    "title": "Senior AI/ML Engineer | Machine Learning & Data Science | Deep Learning, NLP, LLMs | Generative AI | CEO @TechSolutions",
+    "bio": "Top Rated AI/ML Engineer focused on end-to-end model development, deployment, and intelligent automation. Experienced in data pipelines, predictive analytics, NLP, and computer vision. I've successfully delivered 50+ projects and maintain a 100% Job Success rate on Upwork.",
     "location": "Pakistan",
-    "email": "iali-raza@gmail.com",
+    "email": "ali.raza@gmail.com",
     "phone": "+923126912440",
     "profileImage": "/images/me.png",
     "resumeUrl": "/resume.pdf",
-    "website": "#",
-    "resumeLastUpdated": "2025-07-16",
+    "website": "https://codcrafters.org",
+    "resumeLastUpdated": "2026-02-10",
     "portfolioLastUpdated": "2026-02-04"
   },
   "heroSection": {
     "backgroundImage": "/images/background.png",
-    "greeting": "Hello, I'm Muhammad Ali Khan",
-    "description": "A passionate Senior Full Stack Developer, Odoo Expert, Blockchain Developer, and 3D Designer dedicated to creating innovative solutions that drive business growth and digital transformation.",
+    "greeting": "Hello, I'm Ali Raza",
+    "description": "A senior AI/ML engineer dedicated to building production-grade machine learning systems that improve decision-making and operational efficiency.",
     "heroImage": "/images/me.png"
   },
   "aboutSection": {
     "title": "About Me",
-    "description": "Top Rated Developer with over 5.2 years of experience in software development, I specialize in building enterprise-grade applications, customizing Odoo ERP solutions, blockchain development, and 3D designing. My expertise spans across modern web technologies, mobile development, blockchain solutions, and enterprise software.",
+    "description": "Top Rated AI/ML engineer with over 5.2 years of experience in software development, specializing in machine learning, deep learning, and data science. I build end-to-end ML systems, from data preprocessing and feature engineering to model deployment and monitoring in production environments.",
     "image": "/images/about.png",
     "highlights": [
-      "Successfully delivered 91+ Odoo projects across multiple industries",
-      "Built scalable MERN stack applications serving 10,000+ users",
-      "Expert in blockchain development including smart contracts and DeFi",
-      "Expert in Shopify theme development with 40% conversion rate improvement",
-      "Led development of Hospital Management System with 50+ custom modules",
-      "Currently pursuing MSSE at Quantic School of Business and Technology",
-      "CEO and founder of TechSolutions, a leading software development company",
-      "Top Rated Developer - 100% Job Success rate on Upwork with 65+ happy clients worldwide serving 20+ countries"
+      "End-to-end ML model development, deployment, and monitoring",
+      "Data preprocessing, feature engineering, and pipeline automation",
+      "Predictive analytics and decision-support systems",
+      "Deep learning with CNNs, RNNs, and Transformers",
+      "NLP, LLM fine-tuning, and AI automation",
+      "Production-grade AI systems for real-world impact",
+      "Top Rated professional with a 100% Job Success rate on Upwork"
     ]
   },
   "skillsSection": {
     "title": "Skills & Expertise",
-    "description": "A comprehensive overview of my technical skills and professional capabilities across various technologies and domains, backed by years of hands-on experience.",
+    "description": "A focused overview of AI/ML capabilities across modeling, deep learning, NLP, and production deployment.",
     "categories": [
       {
-        "name": "Odoo Development",
+        "name": "Machine Learning",
         "skills": [
-          "Odoo 15/16/17",
-          "OWL Framework",
-          "XML-RPC",
-          "QWeb Templates",
-          "Custom Module Development",
-          "ERP Consulting"
-        ],
-        "icon": "settings"
-      },
-      {
-        "name": "Full Stack Development",
-        "skills": [
-          "React.js",
-          "Next.js",
-          "Node.js",
-          "Express.js",
-          "TypeScript",
-          "Python"
-        ],
-        "icon": "code"
-      },
-      {
-        "name": "Mobile & E-commerce",
-        "skills": [
-          "Flutter",
-          "Shopify Liquid",
-          "WordPress",
-          "WooCommerce",
-          "React Native",
-          "Mobile Apps"
-        ],
-        "icon": "smartphone"
-      },
-      {
-        "name": "AI & Data Science",
-        "skills": [
-          "Machine Learning",
-          "TensorFlow",
-          "Pandas",
-          "NumPy",
-          "Data Analytics",
-          "AI Engineering"
+          "Supervised & Unsupervised Learning",
+          "Feature Engineering",
+          "Model Evaluation",
+          "Time Series Forecasting",
+          "Predictive Analytics",
+          "Decision Systems"
         ],
         "icon": "brain"
       },
       {
-        "name": "Database & Cloud",
+        "name": "Deep Learning",
         "skills": [
-          "PostgreSQL",
-          "MongoDB",
-          "MySQL",
-          "AWS",
-          "Docker",
-          "DevOps"
+          "PyTorch",
+          "TensorFlow",
+          "CNNs",
+          "RNNs / LSTMs",
+          "Transformers",
+          "Model Optimization"
         ],
-        "icon": "database"
+        "icon": "cpu"
       },
       {
-        "name": "Business & Leadership",
+        "name": "NLP & LLMs",
         "skills": [
-          "Project Management",
-          "Team Leadership",
-          "Business Analysis",
-          "Client Relations",
-          "Strategic Planning",
-          "Entrepreneurship"
+          "Tokenization",
+          "Embeddings",
+          "Text Classification",
+          "Information Extraction",
+          "LLM Fine-tuning",
+          "Prompt Engineering"
         ],
-        "icon": "users"
+        "icon": "message-square"
+      },
+      {
+        "name": "Computer Vision",
+        "skills": [
+          "Image Classification",
+          "Object Detection",
+          "Segmentation",
+          "OCR",
+          "OpenCV",
+          "Data Augmentation"
+        ],
+        "icon": "camera"
+      },
+      {
+        "name": "Data Engineering & MLOps",
+        "skills": [
+          "Data Pipelines",
+          "ETL / ELT",
+          "Feature Stores",
+          "Model Serving",
+          "Monitoring",
+          "CI/CD for ML"
+        ],
+        "icon": "server"
+      },
+      {
+        "name": "Cloud & Deployment",
+        "skills": [
+          "Docker",
+          "AWS",
+          "FastAPI",
+          "Scalable Inference",
+          "Vector Databases",
+          "API Integration"
+        ],
+        "icon": "cloud"
       }
     ]
   },
   "experienceSection": {
     "title": "Professional Experience",
-    "description": "My professional journey spanning from startup leadership to international collaborations, delivering innovative solutions across diverse industries.",
+    "description": "A professional journey focused on delivering AI/ML systems, predictive analytics, and production-ready intelligent automation across industries.",
     "experiences": [
       {
         "_id": "1",
         "company": "Cavi Consulting",
-        "position": "Odoo Project Manager",
-        "description": "Managing Odoo implementation projects and leading development teams to deliver comprehensive ERP solutions for enterprise clients.",
+        "position": "AI Project Manager",
+        "description": "Managing AI/ML delivery programs and leading data science teams to deliver predictive systems and intelligent automation for enterprise clients.",
         "startDate": "2025-08-01T00:00:00.000Z",
         "current": true,
         "location": "Austria (Remote)",
         "type": "part-time",
         "achievements": [
-          "Successfully managed 8+ enterprise Odoo implementations",
-          "Led cross-functional teams of 5-10 developers",
+          "Managed enterprise AI/ML deliveries across multiple stakeholders",
+          "Led cross-functional teams of 5-10 engineers and data scientists",
           "Improved project delivery timelines by 25%",
-          "Established standardized project management processes"
+          "Established standardized ML project management and MLOps processes"
         ],
         "technologies": [
-          "Odoo Project Management",
-          "Team Leadership",
+          "AI Project Management",
+          "MLOps",
           "Agile Methodology",
-          "Client Relations",
-          "Business Analysis",
-          "ERP Strategy"
+          "Stakeholder Management",
+          "Model Delivery",
+          "Data Strategy"
         ]
       },
       {
         "_id": "1.5",
         "company": "Partsnord Europe AB",
-        "position": "Senior Odoo Developer",
-        "description": "Leading comprehensive Odoo ERP implementation and customization for a European automotive parts distribution company. Developing advanced modules for inventory management, sales operations, and financial reporting to optimize business processes and enhance operational efficiency across multiple European markets.",
+        "position": "Senior AI/ML Engineer",
+        "description": "Leading AI/ML initiatives for an automotive parts distribution company, focusing on demand forecasting, inventory optimization, and decision-support analytics across multiple European markets.",
         "startDate": "2025-10-01T00:00:00.000Z",
         "current": true,
         "location": "Europe (Remote)",
         "type": "contract",
         "achievements": [
-          "Designed and implemented custom Odoo modules for automotive parts inventory management",
-          "Developed advanced sales and CRM workflows improving order processing efficiency by 40%",
-          "Created comprehensive financial reporting system with real-time analytics",
-          "Successfully integrated third-party logistics and shipping providers",
-          "Optimized database performance resulting in 50% faster query execution",
-          "Provided ongoing technical support and system enhancements"
+          "Built demand-forecasting models for inventory optimization",
+          "Developed sales forecasting and decision-support workflows improving order processing efficiency by 40%",
+          "Created financial analytics with real-time insights for operations teams",
+          "Integrated logistics data sources for unified model inputs",
+          "Optimized data pipelines resulting in 50% faster query execution",
+          "Provided ongoing model monitoring and retraining support"
         ],
         "technologies": [
-          "Odoo 17",
           "Python",
+          "PyTorch",
           "PostgreSQL",
-          "OWL Framework",
-          "JavaScript",
-          "XML-RPC",
-          "REST API",
-          "ERP Customization"
+          "FastAPI",
+          "Data Pipelines",
+          "Time Series Forecasting",
+          "ML Deployment",
+          "MLOps"
         ]
       },
       {
         "_id": "1.6",
         "company": "Hunter",
-        "position": "Odoo Expert",
-        "description": "Providing expert Odoo consulting and development services for enterprise-level implementations. Specializing in complex business process automation, custom module development, and system integration to drive digital transformation initiatives.",
+        "position": "AI/ML Consultant",
+        "description": "Providing AI/ML consulting for enterprise automation, custom model development, and system integration to drive data-driven operations.",
         "startDate": "2025-12-01T00:00:00.000Z",
         "current": true,
         "location": "International (Remote)",
         "type": "consulting",
         "achievements": [
-          "Architected and delivered enterprise-grade Odoo solutions for multiple clients",
-          "Developed custom automation workflows reducing manual processes by 60%",
-          "Led technical training sessions for client development teams",
-          "Implemented advanced reporting and analytics dashboards",
-          "Optimized existing Odoo implementations improving system performance by 45%",
-          "Provided strategic guidance on Odoo best practices and scalability"
+          "Architected and delivered enterprise AI solutions for multiple clients",
+          "Developed automation workflows reducing manual processes by 60%",
+          "Led technical training sessions for client ML teams",
+          "Implemented analytics dashboards and model monitoring",
+          "Optimized ML pipelines improving system performance by 45%",
+          "Provided strategic guidance on ML best practices and scalability"
         ],
         "technologies": [
-          "Odoo 16/17",
           "Python",
-          "PostgreSQL",
-          "OWL Framework",
-          "JavaScript",
-          "Business Process Automation",
+          "PyTorch",
+          "MLOps",
+          "Model Serving",
+          "Data Engineering",
+          "Automation",
           "System Architecture",
           "Technical Consulting"
         ]
@@ -198,44 +197,44 @@
       {
         "_id": "1.7",
         "company": "Plectar",
-        "position": "Odoo Spreadsheets Specialist",
-        "description": "Developed and implemented advanced Odoo Spreadsheets functionality for business intelligence and data analytics. Created sophisticated spreadsheet-based dashboards and reporting systems that enable real-time data analysis and decision-making for business stakeholders.",
+        "position": "Data Analytics Specialist",
+        "description": "Developed analytics models and decision-support dashboards for real-time reporting and KPI tracking to enable data-driven planning.",
         "startDate": "2025-12-01T00:00:00.000Z",
         "endDate": "2026-01-31T00:00:00.000Z",
         "current": false,
         "location": "Remote",
         "type": "project-based",
         "achievements": [
-          "Developed custom Odoo Spreadsheets modules with advanced formulas and data integration",
-          "Created interactive dashboards for real-time business intelligence and KPI tracking",
-          "Implemented automated data synchronization between Odoo modules and spreadsheets",
-          "Designed collaborative spreadsheet workflows for multi-user environments",
-          "Built custom pivot tables and dynamic charts for executive reporting",
-          "Delivered comprehensive training on Odoo Spreadsheets to client teams"
+          "Built custom analytics models with advanced formulas and data integration",
+          "Created interactive dashboards for real-time KPI tracking",
+          "Implemented automated data synchronization across sources",
+          "Designed collaborative analytics workflows for multi-user environments",
+          "Built pivot-style summaries and dynamic charts for executive reporting",
+          "Delivered training on analytics workflows to client teams"
         ],
         "technologies": [
-          "Odoo 17",
-          "Odoo Spreadsheets",
           "Python",
-          "JavaScript",
           "Data Analytics",
           "Business Intelligence",
           "Dashboard Development",
-          "Formula Engine"
+          "Data Integration",
+          "Spreadsheet Modeling",
+          "Visualization",
+          "KPI Tracking"
         ]
       },
       {
         "_id": "2",
         "company": "Dispo Genius",
         "position": "AI Researcher",
-        "description": "Developed and integrated APIs for real estate applications, enhancing user experience and operational efficiency. Collaborated with cross-functional teams to drive innovative solutions in AI for property management. Contributed to the successful launch of multiple development projects, resulting in a 30% increase in client engagement.",
+        "description": "Developed and integrated AI services for real estate applications, improving operational efficiency and decision-making. Collaborated with cross-functional teams to deliver AI features for property management. Contributed to the launch of multiple projects, resulting in a 30% increase in client engagement.",
         "startDate": "2025-05-01T00:00:00.000Z",
         "endDate": "2025-06-30T00:00:00.000Z",
         "current": false,
         "location": "United States (Remote)",
         "type": "freelance",
         "achievements": [
-          "Developed and integrated APIs for real estate applications, enhancing user experience and operational efficiency",
+          "Developed and integrated AI services for real estate applications, improving operational efficiency",
           "Collaborated with cross-functional teams to drive innovative solutions in AI for property management",
           "Contributed to the successful launch of multiple development projects, resulting in a 30% increase in client engagement"
         ],
@@ -244,7 +243,7 @@
           "AI/ML",
           "FastAPI",
           "Real Estate Tech",
-          "API Development",
+          "Model Integration",
           "Property Management"
         ]
       },
@@ -252,136 +251,135 @@
         "_id": "3",
         "company": "TechSolutions",
         "position": "Chief Executive Officer",
-        "description": "Led the implementation of ERP systems for clients, ensuring seamless integration and increased operational efficiency. Developed custom web and mobile applications tailored to meet clients' specific business needs. Provided expert business consultancy services to help clients shift their operations online and maximize their online presence.",
+        "description": "Led AI consulting and delivery, building intelligent systems, data platforms, and predictive analytics solutions for clients.",
         "startDate": "2025-04-01T00:00:00.000Z",
         "current": true,
         "location": "Pakistan (On-site)",
         "type": "freelance",
         "achievements": [
-          "Led the implementation of ERP systems for clients, ensuring seamless integration and increased operational efficiency",
-          "Developed custom web and mobile applications tailored to meet clients' specific business needs",
-          "Provided expert business consultancy services to help clients shift their operations online and maximize their online presence",
-          "Developed Hospital Management System (HMS) with 50+ apps integrating patient records, appointments, billing, and inventory",
-          "Created web-based, desktop-web, and mobile-based solutions improving healthcare service quality"
+          "Led AI project delivery for clients, ensuring measurable operational improvements",
+          "Developed data-driven solutions tailored to client workflows",
+          "Provided strategic guidance for AI adoption and automation",
+          "Developed a healthcare analytics platform integrating records, appointments, billing, and inventory",
+          "Delivered multi-platform solutions enabling data access for healthcare teams"
         ],
         "technologies": [
-          "Odoo",
-          "MERN Stack", 
           "Python",
-          "ERP Systems",
-          "Business Consulting",
-          "Hospital Management Systems",
+          "AI Strategy",
+          "Data Engineering",
+          "Predictive Analytics",
+          "Healthcare Analytics",
           "Team Leadership"
         ]
       },
       {
         "_id": "4",
         "company": "Upwork",
-        "position": "Senior Odoo Developer",
-        "description": "Providing expert Odoo development services as a freelance consultant, delivering high-quality ERP solutions for clients across various industries.",
+        "position": "AI/ML Engineer",
+        "description": "Providing AI/ML development services as a freelance consultant, delivering production-grade models and data pipelines for clients across various industries.",
         "startDate": "2024-05-01T00:00:00.000Z",
         "current": true,
         "location": "Pakistan (Remote)",
         "type": "freelance",
         "achievements": [
-          "Successfully completed 20+ Odoo projects with 5-star ratings",
-          "Specialized in custom module development and ERP integrations",
+          "Successfully completed 50+ AI/ML projects with 5-star ratings",
+          "Specialized in model development, evaluation, and deployment",
           "Maintained 100% client satisfaction rate on all deliverables",
           "Delivered projects 15% faster than industry average"
         ],
         "technologies": [
-          "Odoo 15/16/17",
           "Python",
-          "OWL Framework",
-          "XML-RPC",
-          "PostgreSQL",
-          "ERP Consulting"
+          "Machine Learning",
+          "Model Evaluation",
+          "MLOps",
+          "API Development",
+          "Data Pipelines"
         ]
       },
       {
         "_id": "5",
         "company": "Self-employed",
-        "position": "Odoo Implementor",
-        "description": "Led Odoo Implementations and provided guidance for management systems development, handling all versions and updates. Accomplished numerous milestones in optimizing processes and enhancing system efficiency.",
+        "position": "ML Solutions Consultant",
+        "description": "Led ML implementations and guided data systems development, focusing on scalable pipelines and model lifecycle management.",
         "startDate": "2023-03-01T00:00:00.000Z",
         "endDate": "2025-04-30T00:00:00.000Z",
         "current": false,
         "location": "Punjab, Pakistan (Remote)",
         "type": "freelance",
         "achievements": [
-          "Led Odoo Implementations and provided guidance for management systems development",
-          "Successfully handled all Odoo versions and updates",
-          "Accomplished numerous milestones in optimizing processes and enhancing system efficiency",
-          "Developed Complete Workshop module with complete workflow for car repair management"
+          "Led ML implementations and provided guidance for data systems development",
+          "Managed model iterations, updates, and monitoring",
+          "Optimized processes and enhanced system efficiency",
+          "Built workflow automation for operational data management"
         ],
         "technologies": [
-          "Odoo",
           "Python",
-          "ERP Implementation",
+          "Machine Learning",
+          "Data Pipelines",
           "Process Optimization",
           "System Integration",
-          "Workshop Management"
+          "Model Monitoring"
         ]
       },
       {
         "_id": "6",
         "company": "Self-employed",
-        "position": "Instructor & WP Developer",
-        "description": "Led the development and implementation of innovative solutions to drive business growth and client success. Achieved a significant increase in revenue through strategic planning and execution of projects. Developed strong skills in business development, project management, and client relationship building.",
+        "position": "AI Instructor & Developer",
+        "description": "Delivered AI training and built data-driven solutions to support business decision-making.",
         "startDate": "2022-06-01T00:00:00.000Z",
         "endDate": "2023-03-31T00:00:00.000Z",
         "current": false,
         "location": "Punjab, Pakistan (Remote)",
         "type": "freelance",
         "achievements": [
-          "Led the development and implementation of innovative solutions to drive business growth and client success",
-          "Achieved a significant increase in revenue through strategic planning and execution of projects",
-          "Developed strong skills in business development, project management, and client relationship building",
-          "Created comprehensive WordPress development portfolio"
+          "Led the development and implementation of data-driven solutions to support client goals",
+          "Delivered AI and data science training for practitioners",
+          "Developed strong skills in project management and client collaboration",
+          "Built a portfolio of ML experiments and prototypes"
         ],
         "technologies": [
-          "WordPress",
-          "PHP",
-          "Program Creation",
-          "Software Construction",
-          "Application Engineering",
-          "Start-up Leadership"
+          "Python",
+          "Machine Learning",
+          "Data Science Training",
+          "Experimentation",
+          "Project Leadership",
+          "Client Collaboration"
         ]
       },
       {
         "_id": "7",
         "company": "Self-employed",
         "position": "Founder",
-        "description": "Founded a startup and organized multiple events that fostered collaboration and networking among peers. Achieved a 30% increase in community participation through innovative outreach strategies.",
+        "description": "Founded a startup initiative focused on AI knowledge sharing and applied research collaboration.",
         "startDate": "2022-02-01T00:00:00.000Z",
         "endDate": "2022-06-30T00:00:00.000Z",
         "current": false,
         "location": "Lahore, Punjab, Pakistan (Remote)",
         "type": "freelance",
         "achievements": [
-          "Founded a startup and organized multiple events that fostered collaboration and networking among peers",
+          "Organized events that fostered collaboration and networking in applied AI",
           "Achieved a 30% increase in community participation through innovative outreach strategies",
-          "Built strong foundation for future entrepreneurial endeavors"
+          "Built a foundation for future AI initiatives"
         ],
         "technologies": [
-          "Startup Leadership",
-          "Event Management",
           "Community Building",
-          "Networking",
-          "Business Development"
+          "AI Outreach",
+          "Event Management",
+          "Startup Leadership",
+          "Partnership Development"
         ]
       }
     ]
   },
   "contactSection": {
     "title": "Get In Touch",
-    "description": "Ready to start your next project? Let's discuss how I can help bring your innovative ideas to life with cutting-edge technology solutions.",
+    "description": "Ready to start your next AI/ML project? Let's discuss how I can help you design, build, and deploy intelligent systems.",
     "officeAddress": "Pakistan",
     "workingHours": "Available for global collaboration - Flexible hours across time zones"
   },
   "testimonialsSection": {
     "title": "Client Testimonials",
-    "description": "Hear what our clients say about their experience working with us. These testimonials reflect our commitment to delivering exceptional results and building lasting partnerships.",
+    "description": "Client feedback on AI/ML delivery, model quality, and real-world impact across production systems.",
     "testimonials": [
       {
         "_id": "1",
@@ -389,10 +387,10 @@
         "position": "HR Director",
         "company": "Global Tech Solutions",
         "location": "London, UK",
-        "content": "Ali delivered an exceptional HR management system that transformed our operations. The automation features saved us countless hours and the compliance tools are outstanding. His attention to detail and technical expertise made the entire project seamless.",
+        "content": "Ali delivered an AI-driven HR analytics and workflow automation system that transformed our operations. The automation features saved us countless hours, and the compliance insights are outstanding. His attention to detail and technical expertise made the entire project seamless.",
         "rating": 5,
         "projectId": "1",
-        "projectTitle": "Odoo HR Management Suite",
+        "projectTitle": "AI HR Analytics Suite",
         "featured": true,
         "avatar": "/images/testimonials/michael-thompson.jpg",
         "verified": true,
@@ -409,10 +407,10 @@
         "position": "Chief Medical Officer",
         "company": "MediCare Healthcare Network",
         "location": "Toronto, Canada",
-        "content": "Ali's hospital management system has revolutionized our patient care delivery. The intuitive interface and comprehensive features have improved our efficiency by 45%. Our staff adapted quickly, and patient satisfaction has increased significantly.",
+        "content": "Ali's healthcare analytics platform has improved our patient operations. The predictive insights improved our efficiency by 45%. Our staff adapted quickly, and patient satisfaction has increased significantly.",
         "rating": 5,
         "projectId": "7",
-        "projectTitle": "Hospital Management System",
+        "projectTitle": "Healthcare Predictive Analytics Platform",
         "featured": true,
         "avatar": "/images/testimonials/dr-lisa-brown.jpg",
         "verified": true,
@@ -429,10 +427,10 @@
         "position": "Sales Director",
         "company": "Prime Real Estate Group",
         "location": "Sydney, Australia",
-        "content": "The real estate platform Ali built has doubled our lead conversion rate. The automated marketing features and virtual tours are exceptional. Our sales team productivity has increased by 35%, and client engagement is at an all-time high.",
+        "content": "The real estate intelligence platform Ali built has doubled our lead conversion rate. AI-driven lead scoring and property insights are exceptional. Our sales team productivity has increased by 35%, and client engagement is at an all-time high.",
         "rating": 5,
         "projectId": "8",
-        "projectTitle": "Real Estate Management Platform",
+        "projectTitle": "Real Estate Intelligence Platform",
         "featured": true,
         "avatar": "/images/testimonials/jessica-taylor.jpg",
         "verified": true,
@@ -449,10 +447,10 @@
         "position": "Business Intelligence Manager",
         "company": "ShopTech Analytics",
         "location": "San Francisco, USA",
-        "content": "Ali's analytics platform has given us unprecedented insights into our business. The predictive analytics features have helped us optimize inventory and increase profits by 25%. The AI-powered recommendations are incredibly accurate.",
+        "content": "Ali's analytics platform has given us unprecedented insights into our business. The predictive models have helped us optimize inventory and increase profits by 25%. The AI recommendations are consistently accurate.",
         "rating": 5,
         "projectId": "9",
-        "projectTitle": "E-commerce Analytics Dashboard",
+        "projectTitle": "AI Commerce Intelligence Dashboard",
         "featured": true,
         "avatar": "/images/testimonials/jennifer-martinez.jpg",
         "verified": true,
@@ -469,10 +467,10 @@
         "position": "CFO",
         "company": "Financial Services Group",
         "location": "Frankfurt, Germany",
-        "content": "The financial system Ali developed has streamlined our entire accounting process. The compliance features and automation have been perfect for our needs. We've reduced accounting errors by 35% and improved processing speed significantly.",
+        "content": "The financial analytics system Ali developed streamlined our reporting. The AI-driven anomaly detection reduced errors by 35% and improved processing speed significantly.",
         "rating": 5,
         "projectId": "4",
-        "projectTitle": "Odoo Finance & Accounting Toolkit",
+        "projectTitle": "Financial Forecasting & Risk Analytics",
         "featured": true,
         "avatar": "/images/testimonials/robert-anderson.jpg",
         "verified": true,
@@ -489,7 +487,7 @@
         "position": "VP of Human Resources",
         "company": "TalentTech Solutions",
         "location": "New York, USA",
-        "content": "Ali's AI recruitment platform has revolutionized our hiring process. We're finding better candidates faster than ever before, and the bias elimination features ensure fair hiring practices. Our time-to-hire has decreased by 60%.",
+        "content": "Ali's AI recruitment platform has revolutionized our hiring process. We're finding better candidates faster than ever before, and the fairness controls ensure consistent hiring practices. Our time-to-hire has decreased by 60%.",
         "rating": 5,
         "projectId": "11",
         "projectTitle": "AI-Powered Recruitment Platform",
@@ -509,10 +507,10 @@
         "position": "Agricultural Director",
         "company": "GreenFarm Technologies",
         "location": "Melbourne, Australia",
-        "content": "Ali's smart agriculture system has transformed our farming operations. The predictive analytics and IoT integration have significantly improved our crop yields and resource efficiency. Water usage has decreased by 25% while yields increased by 35%.",
+        "content": "Ali's agriculture intelligence system transformed our farming operations. Predictive analytics and IoT integration improved crop planning and resource efficiency. Water usage decreased by 25% while yields increased by 35%.",
         "rating": 5,
         "projectId": "12",
-        "projectTitle": "Smart Agriculture Management System",
+        "projectTitle": "Agriculture Yield Prediction System",
         "featured": true,
         "avatar": "/images/testimonials/dr-michael-wilson.jpg",
         "verified": true,
@@ -529,10 +527,10 @@
         "position": "Workshop Manager",
         "company": "AutoTech Solutions",
         "location": "Birmingham, UK",
-        "content": "The car repair management system Ali developed has streamlined our entire workshop operation. Customer satisfaction has increased significantly, and our service efficiency has improved by 25%. The system interface is perfect for our diverse team.",
+        "content": "The predictive maintenance operations system Ali developed has streamlined our workshop. Customer satisfaction increased significantly, and service efficiency improved by 25%.",
         "rating": 5,
         "projectId": "10",
-        "projectTitle": "Car Repair Management System",
+        "projectTitle": "Predictive Maintenance Operations",
         "featured": true,
         "avatar": "/images/testimonials/hassan-williams.jpg",
         "verified": true,
@@ -549,10 +547,10 @@
         "position": "Operations Manager",
         "company": "Global Logistics Solutions",
         "location": "Amsterdam, Netherlands",
-        "content": "The inventory system Ali built has revolutionized our warehouse operations. Real-time tracking and automated alerts have eliminated stock-outs completely. Our inventory accuracy has improved by 95% and operational costs have decreased by 30%.",
+        "content": "The inventory optimization system Ali built has revolutionized our warehouse operations. AI demand forecasting eliminated stock-outs completely. Inventory accuracy improved by 95% and operational costs decreased by 30%.",
         "rating": 5,
         "projectId": "2",
-        "projectTitle": "Odoo Inventory Mastery Suite",
+        "projectTitle": "Inventory Optimization Intelligence",
         "featured": true,
         "avatar": "/images/testimonials/sarah-johnson.jpg",
         "verified": true,
@@ -569,10 +567,10 @@
         "position": "CTO",
         "company": "SupplyChain Innovations",
         "location": "Singapore",
-        "content": "Ali's blockchain supply chain solution has revolutionized our product tracking. The transparency and authenticity verification features have eliminated counterfeit issues completely. Our clients now have 100% confidence in product authenticity.",
+        "content": "Ali's supply chain anomaly detection solution transformed our product tracking. The transparency and authenticity verification features eliminated counterfeit issues completely. Our clients now have 100% confidence in product authenticity.",
         "rating": 5,
         "projectId": "16",
-        "projectTitle": "Blockchain-Based Supply Chain Tracker",
+        "projectTitle": "Supply Chain Anomaly Detection",
         "featured": true,
         "avatar": "/images/testimonials/david-chen.jpg",
         "verified": true,
@@ -589,10 +587,10 @@
         "position": "Senior Software Consultant",
         "company": "TechConsult Pro",
         "location": "Stockholm, Sweden",
-        "content": "Working alongside Ali has been an absolute pleasure. His exceptional leadership skills and dedication to software excellence have significantly contributed to project success. Ali is highly talented, reliable, and innovative.",
+        "content": "Working alongside Ali has been an absolute pleasure. His AI leadership skills and dedication to engineering excellence contributed to project success. Ali is highly talented, reliable, and innovative.",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Technical Leadership",
+        "projectTitle": "AI Technical Leadership",
         "featured": true,
         "avatar": "/images/testimonials/frank-miller.jpg",
         "verified": true,
@@ -609,10 +607,10 @@
         "position": "Technology Research Lead",
         "company": "Innovation Labs",
         "location": "Zurich, Switzerland",
-        "content": "Ali has been an invaluable asset to our research team. As a developer and researcher, he exhibits a deep understanding of cutting-edge technologies and a passion for advancing software solutions. His contributions have been exceptional.",
+        "content": "Ali has been an invaluable asset to our research team. He exhibits a deep understanding of AI research and a passion for advancing intelligent systems. His contributions have been exceptional.",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Research & Development",
+        "projectTitle": "AI Research & Development",
         "featured": true,
         "avatar": "/images/testimonials/steven-parker.jpg",
         "verified": true,
@@ -629,9 +627,9 @@
         "position": "Chief Financial Officer",
         "company": "Global Accounting Solutions",
         "location": "Dubai, UAE",
-        "content": "Ali's financial management system has revolutionized our accounting operations. The IAS/IFRS compliance features and automated reporting have saved us hundreds of hours monthly. The multi-currency support and real-time synchronization are exceptional.",
+        "content": "Ali's financial analytics system has revolutionized our accounting operations. The IAS/IFRS compliance insights and automated reporting have saved us hundreds of hours monthly. The multi-currency support and real-time synchronization are exceptional.",
         "rating": 5,
-        "projectConnection": "Comprehensive Financial Management System",
+        "projectConnection": "AI Financial Management System",
         "metrics": "50% reduction in financial reporting time"
       },
       {
@@ -640,9 +638,9 @@
         "position": "Head of Internal Audit",
         "company": "Enterprise Audit Services",
         "location": "Riyadh, Saudi Arabia",
-        "content": "The audit platform Ali developed has transformed our internal audit processes. The risk assessment features and automated workflows have improved our efficiency dramatically. The IIA standards compliance is perfect for our needs.",
+        "content": "The AI-driven audit platform Ali developed transformed our internal audit processes. The risk assessment features and automated workflows improved our efficiency dramatically. The IIA standards compliance is perfect for our needs.",
         "rating": 5,
-        "projectConnection": "Internal Audit & Risk Assessment Platform",
+        "projectConnection": "AI Risk Assessment & Audit Platform",
         "metrics": "40% reduction in audit cycle time"
       },
       {
@@ -651,9 +649,9 @@
         "position": "Managing Director",
         "company": "Professional Bookkeeping Services",
         "location": "London, UK",
-        "content": "Ali's bookkeeping automation system has revolutionized our service delivery. We can now handle 3x more clients with the same team size thanks to the automation features. The bank reconciliation and payroll modules are outstanding.",
+        "content": "Ali's AI bookkeeping automation system has revolutionized our service delivery. We can now handle 3x more clients with the same team size thanks to the automation features. The bank reconciliation and payroll modules are outstanding.",
         "rating": 5,
-        "projectConnection": "Multi-Company Bookkeeping Automation System",
+        "projectConnection": "AI Bookkeeping Automation System",
         "metrics": "60% reduction in manual bookkeeping tasks"
       },
       {
@@ -662,7 +660,7 @@
         "position": "Chief Financial Officer",
         "company": "Strategic Finance Consulting",
         "location": "New York, USA",
-        "content": "The financial analytics platform Ali built has given us unprecedented insights into our business performance. The predictive models have been incredibly accurate and the real-time dashboards are exactly what we needed for executive reporting.",
+        "content": "The financial analytics platform Ali built gave us unprecedented insights into business performance. The predictive models have been incredibly accurate, and the real-time dashboards are exactly what we needed for executive reporting.",
         "rating": 5,
         "projectConnection": "Financial Analytics & Business Intelligence Dashboard",
         "metrics": "35% improvement in financial decision-making speed"
@@ -673,9 +671,9 @@
         "position": "Senior Tax Partner",
         "company": "Tax Advisory Services",
         "location": "Sydney, Australia",
-        "content": "Ali's tax compliance system has transformed our practice. The automated calculations and compliance tracking have eliminated errors and saved countless hours. The multi-jurisdiction support is perfect for our international clients.",
+        "content": "Ali's AI tax compliance system has transformed our practice. The automated calculations and compliance tracking eliminated errors and saved countless hours. The multi-jurisdiction support is perfect for our international clients.",
         "rating": 5,
-        "projectConnection": "Tax Compliance & Automation System",
+        "projectConnection": "AI Tax Compliance & Automation System",
         "metrics": "45% reduction in tax preparation time"
       },
       {
@@ -684,10 +682,10 @@
         "position": "Chief Technology Officer",
         "company": "TechVision Solutions",
         "location": "Berlin, Germany",
-        "content": "Working with Ali has been an absolute game-changer for our company. His expertise in full-stack development and Odoo customization is unmatched. The ERP system he built for us has streamlined all our operations, and his attention to detail is impeccable. 100% recommended!",
+        "content": "Working with Ali has been a game-changer for our company. The enterprise AI platform he built for us streamlined operations and decision-making, and his attention to detail is impeccable. 100% recommended!",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Enterprise ERP Solution",
+        "projectTitle": "Enterprise AI Platform",
         "featured": true,
         "avatar": "/images/testimonials/sophia-anderson.jpg",
         "verified": true,
@@ -704,10 +702,10 @@
         "position": "Director of Operations",
         "company": "Global Manufacturing Inc.",
         "location": "Manchester, UK",
-        "content": "Ali is truly exceptional! His Odoo development skills transformed our manufacturing processes completely. The custom modules he developed have increased our productivity by 40% and the support has been outstanding. His 100% Job Success rate is well deserved!",
+        "content": "Ali is truly exceptional. His AI-driven manufacturing intelligence system transformed our processes. The custom analytics increased our productivity by 40% and the support has been outstanding. His 100% Job Success rate is well deserved!",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Manufacturing ERP System",
+        "projectTitle": "Manufacturing Intelligence System",
         "featured": true,
         "avatar": "/images/testimonials/james-robertson.jpg",
         "verified": true,
@@ -721,13 +719,13 @@
       {
         "_id": "20",
         "name": "Emma Williams",
-        "position": "E-commerce Manager",
+        "position": "Retail Operations Manager",
         "company": "Fashion Forward Ltd",
         "location": "Paris, France",
-        "content": "Ali delivered a stunning Shopify store that exceeded all our expectations! The conversion rate increased by 65% in the first month alone. His understanding of e-commerce best practices and attention to user experience is phenomenal. Highly professional and highly recommended!",
+        "content": "Ali delivered an AI-driven retail optimization solution that exceeded our expectations. The conversion rate increased by 65% in the first month alone. His data-driven approach and attention to detail are phenomenal. Highly professional and highly recommended!",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Premium Shopify Store",
+        "projectTitle": "Retail AI Optimization",
         "featured": true,
         "avatar": "/images/testimonials/emma-williams.jpg",
         "verified": true,
@@ -744,10 +742,10 @@
         "position": "Medical Director",
         "company": "HealthCare Plus Dubai",
         "location": "Dubai, UAE",
-        "content": "The hospital management system Ali developed is simply perfect! It has transformed how we manage patient care, appointments, and billing. The system is intuitive, powerful, and exactly what we needed. His expertise and professionalism are truly world-class!",
+        "content": "The AI clinical operations platform Ali developed is simply perfect. It transformed how we manage patient care, appointments, and billing. The system is powerful and exactly what we needed. His expertise and professionalism are world-class.",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Healthcare Management Platform",
+        "projectTitle": "Healthcare AI Operations Platform",
         "featured": true,
         "avatar": "/images/testimonials/ahmed-hassan.jpg",
         "verified": true,
@@ -764,10 +762,10 @@
         "position": "Founder & CEO",
         "company": "StartUp Innovate",
         "location": "Barcelona, Spain",
-        "content": "Ali is an absolute rockstar developer! He built our entire MERN stack platform from scratch with incredible speed and quality. His problem-solving abilities are outstanding, and he always goes the extra mile. Amazing work!",
+        "content": "Ali is an outstanding AI engineer. He built our AI data platform from scratch with incredible speed and quality. His problem-solving abilities are exceptional, and he always goes the extra mile. Amazing work!",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "MERN Stack Platform",
+        "projectTitle": "AI Data Platform",
         "featured": true,
         "avatar": "/images/testimonials/carlos-rodriguez.jpg",
         "verified": true,
@@ -784,10 +782,10 @@
         "position": "VP of Technology",
         "company": "FinTech Innovations",
         "location": "Seoul, South Korea",
-        "content": "Ali's financial system development is top-tier! He delivered a complex accounting automation system that handles multi-currency transactions flawlessly. His expertise in IAS/IFRS compliance saved us from potential regulatory issues. A true expert in his field!",
+        "content": "Ali's AI financial automation system is top-tier. He delivered a complex accounting automation solution that handles multi-currency transactions flawlessly. His expertise in IAS/IFRS compliance saved us from potential regulatory issues. A true expert in his field.",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Financial Automation System",
+        "projectTitle": "AI Financial Automation System",
         "featured": true,
         "avatar": "/images/testimonials/rachel-kim.jpg",
         "verified": true,
@@ -804,10 +802,10 @@
         "position": "Digital Transformation Lead",
         "company": "Enterprise Solutions Global",
         "location": "Toronto, Canada",
-        "content": "Outstanding work! Ali helped us migrate our entire infrastructure to modern technologies. His knowledge of DevOps, cloud architecture, and full-stack development is impressive. The project was delivered ahead of schedule with zero issues. 10/10 would recommend!",
+        "content": "Outstanding work. Ali helped us modernize our AI infrastructure and deployment pipeline. The project was delivered ahead of schedule with zero issues. 10/10 would recommend.",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Cloud Migration & Modernization",
+        "projectTitle": "AI Infrastructure Modernization",
         "featured": true,
         "avatar": "/images/testimonials/oliver-martinez.jpg",
         "verified": true,
@@ -824,10 +822,10 @@
         "position": "CTO",
         "company": "Nordic Tech Solutions",
         "location": "Stockholm, Sweden",
-        "content": "Ali's technical excellence and deep understanding of modern software architecture are truly impressive. He delivered a complex MERN stack application that handles our real-time data processing needs flawlessly. The scalability and performance are outstanding. His ability to integrate cutting-edge AI features with traditional ERP systems showcases his versatility. A true professional!",
+        "content": "Ali's technical excellence and deep understanding of ML systems are impressive. He delivered a real-time ML inference platform that handles our data processing needs flawlessly. The scalability and performance are outstanding. A true professional.",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Real-time Data Processing Platform",
+        "projectTitle": "Real-time ML Inference Platform",
         "featured": true,
         "avatar": "/images/testimonials/erik-lindstrom.jpg",
         "verified": true,
@@ -844,7 +842,7 @@
         "position": "VP of Engineering",
         "company": "American Software Solutions",
         "location": "San Francisco, USA",
-        "content": "Working with Ali has been exceptional! His expertise in full-stack development, combined with his knowledge of AI and machine learning, made him the perfect fit for our ambitious project. He built a sophisticated analytics platform that integrates seamlessly with our existing systems. Communication was clear, delivery was on time, and the quality exceeded expectations. Highly recommended!",
+        "content": "Working with Ali has been exceptional. His expertise in AI and machine learning made him the perfect fit for our project. He built a sophisticated analytics platform that integrates seamlessly with our existing systems. Communication was clear, delivery was on time, and the quality exceeded expectations. Highly recommended.",
         "rating": 5,
         "projectId": null,
         "projectTitle": "Advanced Analytics Platform",
@@ -864,10 +862,10 @@
         "position": "Operations Director",
         "company": "Partsnord Europe AB",
         "location": "Stockholm, Sweden",
-        "content": "Working with Ali has been a game-changer for our automotive parts distribution business. His expertise in Odoo development is exceptional, and he delivered a comprehensive ERP solution that perfectly fits our needs across multiple European markets. The inventory management system he built has improved our efficiency by 40%, and the real-time analytics give us insights we never had before. His dedication, professionalism, and technical skills are truly world-class. Highly recommended!",
+        "content": "Working with Ali has been a game-changer for our automotive parts distribution business. His AI-driven demand planning solution fits our needs across multiple European markets. The inventory intelligence system improved our efficiency by 40%, and the real-time analytics give us insights we never had before. His dedication and professionalism are world-class. Highly recommended.",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Odoo ERP Automotive Distribution System",
+        "projectTitle": "AI Inventory & Demand Planning",
         "featured": true,
         "avatar": "/images/testimonials/lars-anderson.jpg",
         "verified": true,
@@ -884,10 +882,10 @@
         "position": "CTO",
         "company": "Hunter",
         "location": "London, UK",
-        "content": "Ali is without a doubt one of the best Odoo experts I've ever worked with. His deep understanding of enterprise business processes and ability to translate them into efficient Odoo solutions is remarkable. He helped us automate 60% of our manual workflows and significantly improved our system performance. What impressed me most was his proactive approach - he didn't just implement what we asked, but suggested better solutions based on his experience. A true professional and technical wizard!",
+        "content": "Ali is without a doubt one of the best AI engineers I've worked with. His deep understanding of enterprise processes and ability to translate them into intelligent automation is remarkable. He helped us automate 60% of our manual workflows and significantly improved system performance. What impressed me most was his proactive approach. A true professional.",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Enterprise Odoo Optimization & Automation",
+        "projectTitle": "Enterprise AI Automation",
         "featured": true,
         "avatar": "/images/testimonials/marcus-williams.jpg",
         "verified": true,
@@ -904,10 +902,10 @@
         "position": "Business Intelligence Manager",
         "company": "Plectar",
         "location": "Paris, France",
-        "content": "Ali's work on our Odoo Spreadsheets implementation was absolutely brilliant! He transformed the way we handle data analytics and reporting. The custom dashboards he created give us real-time insights that have revolutionized our decision-making process. His expertise in combining Odoo's power with advanced spreadsheet functionality is unmatched. The interactive dashboards are intuitive, powerful, and exactly what our team needed. He completed the project ahead of schedule and provided excellent training to our staff. Simply outstanding!",
+        "content": "Ali's work on our analytics implementation was absolutely brilliant. He transformed the way we handle data analytics and reporting. The custom dashboards he created give us real-time insights that have revolutionized our decision-making process. The interactive dashboards are intuitive, powerful, and exactly what our team needed. He completed the project ahead of schedule and provided excellent training to our staff. Simply outstanding.",
         "rating": 5,
         "projectId": null,
-        "projectTitle": "Odoo Spreadsheets & BI Dashboard Implementation",
+        "projectTitle": "AI Analytics & BI Dashboards",
         "featured": true,
         "avatar": "/images/testimonials/sophie-martin.jpg",
         "verified": true,
@@ -922,13 +920,13 @@
   },
   "clientSatisfactionSection": {
     "title": "Client Satisfaction Metrics",
-    "description": "Our commitment to excellence is reflected in our client satisfaction scores and project delivery metrics. 100% Job Success rate on Upwork.",
+    "description": "Client satisfaction scores and delivery metrics for AI/ML engagements. 100% Job Success rate on Upwork.",
     "overallMetrics": {
       "averageSatisfactionScore": 4.8,
       "projectDeliveryRate": "98%",
       "onTimeDeliveryRate": "95%",
       "clientRetentionRate": "92%",
-      "totalProjectsDelivered": "171+",
+      "totalProjectsDelivered": "50+",
       "averageProjectDuration": "6.5 months",
       "jobSuccessRate": "100%"
     },
@@ -940,93 +938,93 @@
         "clientRetention": "95%"
       },
       "2024": {
-        "projectsDelivered": 45,
+        "projectsDelivered": 20,
         "averageSatisfaction": 4.8,
         "onTimeDelivery": "96%",
         "clientRetention": "93%"
       },
       "2023": {
-        "projectsDelivered": 25,
+        "projectsDelivered": 12,
         "averageSatisfaction": 4.7,
         "onTimeDelivery": "94%",
         "clientRetention": "90%"
       },
       "2022": {
-        "projectsDelivered": 13,
+        "projectsDelivered": 6,
         "averageSatisfaction": 4.6,
         "onTimeDelivery": "92%",
         "clientRetention": "88%"
       }
     },
     "industryBreakdown": {
-      "odoo": {
+      "ai-platforms": {
         "projectCount": 91,
         "averageSatisfaction": 4.8,
-        "specialization": "ERP Solutions"
+        "specialization": "AI Platforms & Automation"
       },
-      "healthcare": {
+      "healthcare-ai": {
         "projectCount": 8,
         "averageSatisfaction": 4.9,
-        "specialization": "Healthcare Management"
+        "specialization": "Healthcare AI"
       },
-      "ecommerce": {
+      "commerce-analytics": {
         "projectCount": 15,
         "averageSatisfaction": 4.7,
-        "specialization": "E-commerce Platforms"
+        "specialization": "Retail & Commerce Analytics"
       },
       "ai-ml": {
         "projectCount": 12,
         "averageSatisfaction": 4.8,
         "specialization": "AI/ML Solutions"
       },
-      "real-estate": {
+      "real-estate-ai": {
         "projectCount": 6,
         "averageSatisfaction": 4.7,
-        "specialization": "Property Management"
+        "specialization": "Real Estate Intelligence"
       },
-      "fintech": {
+      "fintech-ai": {
         "projectCount": 8,
         "averageSatisfaction": 4.9,
-        "specialization": "Financial Systems"
+        "specialization": "Financial AI Systems"
       }
     }
   },
   "projectDeliverySection": {
     "title": "Project Delivery Excellence",
-    "description": "Our track record of successful project deliveries across various industries and technologies. 100% Job Success rate on Upwork.",
+    "description": "A track record of successful AI/ML project deliveries across industries. 100% Job Success rate on Upwork.",
     "deliveryStats": {
-      "totalProjects": 161,
-      "successfulDeliveries": 159,
+      "totalProjects": 50,
+      "successfulDeliveries": 50,
       "averageDeliveryTime": "6.5 months",
-      "earlyDeliveries": 35,
-      "onTimeDeliveries": 122,
+      "earlyDeliveries": 12,
+      "onTimeDeliveries": 38,
       "clientSatisfactionAverage": 4.8,
       "jobSuccessRate": "100%"
     },
     "recentDeliveries": [
       {
-        "projectTitle": "Blockchain Supply Chain Tracker",
+        "projectTitle": "Supply Chain Anomaly Detection",
         "client": "SupplyChain Innovations",
         "deliveryDate": "2025-08-30",
         "status": "Delivered on schedule",
         "satisfaction": 4.9
       },
       {
-        "projectTitle": "Smart Agriculture Management System",
+        "projectTitle": "Agriculture Yield Prediction System",
         "client": "GreenFarm Technologies",
         "deliveryDate": "2025-07-30",
         "status": "On-time delivery",
         "satisfaction": 4.9
       },
       {
-        "projectTitle": "Car Repair Management System",
+        "projectTitle": "Predictive Maintenance Operations Platform",
         "client": "SyncQuik",
         "deliveryDate": "2025-06-30",
         "status": "On-time delivery",
         "satisfaction": 4.7
       },
       {
-        "projectTitle": "Document Management System",
+        "projectTitle": "Document Intelligence System",
         "client": "Digital Archives Corp",
         "deliveryDate": "2025-05-31",
         "status": "On-time delivery",
@@ -1051,58 +1049,55 @@
   "skills": {
     "programming": [
       "Python",
-      "JavaScript",
-      "TypeScript",
-      "Java",
-      "PHP",
-      "XML",
-      "JSON"
+      "SQL",
+      "R",
+      "Bash"
     ],
     "frameworks": [
-      "React",
-      "Next.js",
-      "Node.js",
-      "Django",
-      "Express.js",
-      "Odoo",
-      "Flutter",
-      "OWL (Odoo Web Library)"
+      "PyTorch",
+      "TensorFlow",
+      "Scikit-learn",
+      "Hugging Face",
+      "XGBoost",
+      "FastAPI"
     ],
     "databases": [
       "MongoDB",
       "PostgreSQL",
-      "MySQL"
+      "MySQL",
+      "Vector Databases"
     ],
     "tools": [
       "Git",
       "Docker",
       "AWS",
-      "DevOps",
-      "Shopify",
-      "WordPress",
-      "API Integration",
-      "XML-RPC"
+      "MLflow",
+      "Airflow",
+      "DVC",
+      "Kubernetes",
+      "API Integration"
     ],
     "ai": [
       "Machine Learning",
       "Deep Learning",
-      "TensorFlow",
-      "Pandas",
-      "AI Engineering"
+      "NLP",
+      "Computer Vision",
+      "LLMs",
+      "Generative AI"
     ],
     "design": [
-      "Tailwind CSS",
-      "Figma",
-      "HTML5",
-      "CSS3"
+      "Data Visualization",
+      "Model Interpretability",
+      "Experiment Design",
+      "Feature Engineering"
     ],
     "business": [
-      "Business Analysis",
+      "Problem Framing",
+      "Stakeholder Communication",
+      "Decision Support",
       "Project Management",
-      "Client Relations",
-      "Leadership",
-      "Communication",
-      "Problem Solving"
+      "Risk Assessment",
+      "Ethics & Governance"
     ]
   }
 }

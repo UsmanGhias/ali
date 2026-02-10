@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
     if (!name || !email || !subject || !message) {
       return new Response(
         JSON.stringify({ error: 'Missing required fields' }),
-        { 
+        {
           status: 400,
           headers: { 'Content-Type': 'application/json' }
         }
@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
     if (!emailRegex.test(email)) {
       return new Response(
         JSON.stringify({ error: 'Invalid email format' }),
-        { 
+        {
           status: 400,
           headers: { 'Content-Type': 'application/json' }
         }
@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
       console.error('SMTP verification failed:', verifyError)
       return new Response(
         JSON.stringify({ error: 'Email service configuration error' }),
-        { 
+        {
           status: 500,
           headers: { 'Content-Type': 'application/json' }
         }
@@ -122,7 +122,7 @@ export async function POST(request: NextRequest) {
           <div style="margin-top: 30px; text-align: center; padding: 20px; background-color: #007bff; color: white; border-radius: 8px;">
             <p style="margin: 0; font-size: 18px; font-weight: bold;">Best regards,</p>
             <p style="margin: 5px 0 0 0; font-size: 16px;">Ali Raza</p>
-            <p style="margin: 5px 0 0 0; font-size: 14px;">Senior Full Stack Developer | CEO @ Portfolio</p>
+            <p style="margin: 5px 0 0 0; font-size: 14px;">Senior AI/ML Engineer | CEO @ Portfolio</p>
           </div>
           
           <div style="margin-top: 20px; text-align: center; color: #666; font-size: 12px;">
@@ -141,10 +141,10 @@ export async function POST(request: NextRequest) {
     })
 
     return new Response(
-      JSON.stringify({ 
-        message: 'Message sent successfully! You should receive a confirmation email shortly.' 
+      JSON.stringify({
+        message: 'Message sent successfully! You should receive a confirmation email shortly.'
       }),
-      { 
+      {
         status: 200,
         headers: { 'Content-Type': 'application/json' }
       }
@@ -152,11 +152,11 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Error sending message:', error)
     return new Response(
-      JSON.stringify({ 
+      JSON.stringify({
         error: 'Failed to send message. Please try again later.',
         details: process.env.NODE_ENV === 'development' ? (error instanceof Error ? error.message : 'Unknown error') : undefined
       }),
-      { 
+      {
         status: 500,
         headers: { 'Content-Type': 'application/json' }
       }

@@ -8,11 +8,11 @@
   <img src="https://img.shields.io/badge/ELITE%20DEVELOPER-FF6B6B?style=for-the-badge&logo=statuspage&logoColor=white&labelColor=2D3748" width="300" />
   <br/><br/>
   <img src="https://img.shields.io/badge/CEO%20%26%20Founder-CODCrafters-4ECDC4?style=for-the-badge&logo=building&logoColor=white&labelColor=2D3748" />
-  <img src="https://img.shields.io/badge/MSSE%20Student-Quantic%20School-45B7D1?style=for-the-badge&logo=graduation-cap&logoColor=white&labelColor=2D3748" />
+  <img src="https://img.shields.io/badge/BS%20Software%20Engineering-PUCIT-45B7D1?style=for-the-badge&logo=graduation-cap&logoColor=white&labelColor=2D3748" />
 </div>
 
 <!-- Dynamic Typing Animation -->
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=900&size=40&duration=3000&pause=1000&color=4ECDC4&center=true&vCenter=true&multiline=true&width=1200&height=180&lines=Muhammad+Usman+Khan;Elite+Full-Stack+Architect;Odoo+ERP+Master+%7C+86%2B+Projects;MERN+Stack+Specialist;AI+%26+ML+Engineer;CEO+%40CODCrafters;4%2B+Years+of+Excellence)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=900&size=40&duration=3000&pause=1000&color=4ECDC4&center=true&vCenter=true&multiline=true&width=1200&height=180&lines=Muhammad+Usman+Khan;Elite+AI%2FML+Architect;AI+%26+ML+Engineer+%7C+50%2B+Projects;CEO+%40CODCrafters;4%2B+Years+of+Excellence)](https://git.io/typing-svg)
 
 <!-- Professional Metrics -->
 <div align="center" style="margin: 30px 0;">
@@ -64,10 +64,9 @@
           <h4>Leadership & Impact</h4>
           <p>
             <b>CEO & Founder</b> of CODCrafters (2021-Present)<br/>
-            <b>150+ Projects</b> Successfully Delivered<br/>
-            <b>86+ Odoo ERP</b> Systems Implemented<br/>
-            <b>50+ Global Clients</b> Across 15+ Countries<br/>
-            <b>MSSE Student</b> at Quantic School<br/>
+            <b>50+ Projects</b> Successfully Delivered<br/>
+            <b>22+ Global Clients</b> Across 15+ Countries<br/>
+            <b>BS Software Engineering</b> at PUCIT<br/>
             <b>$2M+ Revenue</b> Generated for Clients
           </p>
           
@@ -410,7 +409,7 @@
   </h3>
   <h4>
     <img src="https://img.shields.io/badge/Washington%20D.C.-45B7D1?style=flat-square" />
-    <img src="https://img.shields.io/badge/MSSE%20@%20Quantic-96CEB4?style=flat-square" />
+    <img src="https://img.shields.io/badge/BS%20Software%20Engineering-PUCIT-96CEB4?style=flat-square" />
     <img src="https://img.shields.io/badge/Global%20Reach-FF6B6B?style=flat-square" />
   </h4>
 </div>

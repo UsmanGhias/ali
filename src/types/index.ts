@@ -51,20 +51,20 @@ export interface Project {
   updatedAt?: Date;
 }
 
-export type ProjectCategory = 
-  | 'odoo'
-  | 'web-development'
-  | 'mobile-app'
-  | 'data-science'
-  | 'shopify'
-  | 'wordpress'
-  | 'full-stack'
+export type ProjectCategory =
   | 'ai-ml'
-  | 'blockchain'
-  | '3d-design'
+  | 'data-science'
+  | 'analytics'
+  | 'nlp'
+  | 'computer-vision'
+  | 'mlops'
+  | 'healthcare-ai'
+  | 'finance-ai'
+  | 'retail-ai'
+  | 'operations-ai'
   | 'other';
 
-export type ProjectStatus = 
+export type ProjectStatus =
   | 'completed'
   | 'in-progress'
   | 'planned'
@@ -116,17 +116,16 @@ export interface Skill {
   icon?: string;
 }
 
-export type SkillCategory = 
+export type SkillCategory =
   | 'programming'
   | 'framework'
   | 'database'
   | 'tool'
   | 'cloud'
   | 'design'
-  | 'blockchain'
   | 'soft-skill';
 
-export type SkillLevel = 
+export type SkillLevel =
   | 'beginner'
   | 'intermediate'
   | 'advanced'
@@ -194,7 +193,7 @@ export interface ContactMessage {
   repliedAt?: Date;
 }
 
-export type MessageStatus = 
+export type MessageStatus =
   | 'new'
   | 'read'
   | 'replied'

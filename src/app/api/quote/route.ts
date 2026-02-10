@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
     } catch (verifyError) {
       console.error('SMTP verification failed:', verifyError)
       return new Response(
-        JSON.stringify({ 
+        JSON.stringify({
           error: 'Email service is not configured. Please contact the administrator.',
           details: process.env.NODE_ENV === 'development' ? String(verifyError) : undefined
         }),
@@ -170,7 +170,7 @@ export async function POST(request: NextRequest) {
           <p style="color: #6b7280; line-height: 1.6; text-align: center; margin-top: 30px; font-size: 14px;">
             Best regards,<br>
             <strong>Ali Raza</strong><br>
-            Full Stack Developer & Technical Consultant<br>
+            Senior AI/ML Engineer & Technical Consultant<br>
             <a href="https://ali-portfolio.vercel.app" style="color: #2563eb;">ali-portfolio.vercel.app</a>
           </p>
         </div>
@@ -195,7 +195,7 @@ export async function POST(request: NextRequest) {
     })
 
     return new Response(
-      JSON.stringify({ 
+      JSON.stringify({
         message: 'Quote request submitted successfully',
         estimatedResponse: '24-48 hours'
       }),
@@ -205,7 +205,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Error processing quote request:', error)
     return new Response(
-      JSON.stringify({ 
+      JSON.stringify({
         error: 'Failed to process quote request. Please try again or contact us directly.',
         details: process.env.NODE_ENV === 'development' ? String(error) : undefined
       }),

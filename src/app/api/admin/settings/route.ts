@@ -10,19 +10,19 @@ async function getSettings() {
   try {
     const data = await readFile(SETTINGS_FILE, 'utf-8')
     const settings = JSON.parse(data)
-    
+
     // Return the settings in the format expected by the admin panel
     return {
       profileImage: settings.personalInfo?.profileImage || '/images/me.png',
       heroImage: settings.heroSection?.heroImage || '/images/me.png',
       aboutImage: settings.aboutSection?.image || '/images/me.png',
       backgroundImage: settings.heroSection?.backgroundImage || '/images/background.png',
-      name: settings.personalInfo?.name || 'Muhammad Ali Khan',
-      title: settings.personalInfo?.title || 'Full Stack Developer & Software Engineer',
-      bio: settings.personalInfo?.bio || 'Passionate software engineer with expertise in full-stack development, Odoo customization, and data science.',
+      name: settings.personalInfo?.name || 'Ali Raza',
+      title: settings.personalInfo?.title || 'Senior AI/ML Engineer | Data Science & MLOps',
+      bio: settings.personalInfo?.bio || 'Senior AI/ML engineer focused on end-to-end model development, deployment, and intelligent automation.',
       location: settings.personalInfo?.location || 'Samundri, Punjab, Pakistan',
-      email: settings.personalInfo?.email || 'iali-raza@gmail.com',
-      phone: settings.personalInfo?.phone || '+44 7767559399',
+      email: settings.personalInfo?.email || 'ali.raza@gmail.com',
+      phone: settings.personalInfo?.phone || '+923126912440',
       resumeLastUpdated: settings.personalInfo?.resumeLastUpdated || null,
       portfolioLastUpdated: settings.personalInfo?.portfolioLastUpdated || null,
       socialLinks: {
@@ -39,15 +39,15 @@ async function getSettings() {
       heroImage: '/images/me.png',
       aboutImage: '/images/me.png',
       backgroundImage: '/images/background.png',
-      name: 'Muhammad Ali Khan',
-      title: 'Full Stack Developer & Software Engineer',
-      bio: 'Passionate software engineer with expertise in full-stack development, Odoo customization, and data science.',
+      name: 'Ali Raza',
+      title: 'Senior AI/ML Engineer | Data Science & MLOps',
+      bio: 'Senior AI/ML engineer focused on end-to-end model development, deployment, and intelligent automation.',
       location: 'Samundri, Punjab, Pakistan',
-      email: 'iali-raza@gmail.com',
-      phone: '+44 7767559399',
+      email: 'ali.raza@gmail.com',
+      phone: '+923126912440',
       socialLinks: {
         github: 'https://github.com/ali-raza',
-        linkedin: 'https://www.linkedin.com/in/usman-ghias',
+        linkedin: 'https://www.linkedin.com/in/ali-raza',
         twitter: ''
       }
     }
@@ -58,7 +58,7 @@ async function updateSettings(updates: any) {
   try {
     const data = await readFile(SETTINGS_FILE, 'utf-8')
     const settings = JSON.parse(data)
-    
+
     // Update the settings structure to match data/settings.json format
     if (updates.profileImage) settings.personalInfo.profileImage = updates.profileImage
     if (updates.heroImage) settings.heroSection.heroImage = updates.heroImage
@@ -89,7 +89,7 @@ export async function GET() {
     const settings = await getSettings()
     return new Response(
       JSON.stringify(settings),
-      { 
+      {
         status: 200,
         headers: {
           'Content-Type': 'application/json'
@@ -100,7 +100,7 @@ export async function GET() {
     console.error('Error reading settings:', error)
     return new Response(
       JSON.stringify({ error: 'Failed to read settings' }),
-      { 
+      {
         status: 500,
         headers: {
           'Content-Type': 'application/json'
@@ -118,7 +118,7 @@ export async function POST(request: Request) {
 
     return new Response(
       JSON.stringify(newSettings),
-      { 
+      {
         status: 200,
         headers: {
           'Content-Type': 'application/json'
@@ -129,7 +129,7 @@ export async function POST(request: Request) {
     console.error('Error updating settings:', error)
     return new Response(
       JSON.stringify({ error: 'Failed to update settings' }),
-      { 
+      {
         status: 500,
         headers: {
           'Content-Type': 'application/json'

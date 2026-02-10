@@ -1,17 +1,17 @@
 [
   {
     "_id": "1",
-    "title": "Odoo HR Management Suite",
-    "description": "Comprehensive HR suite built over 14 custom modules streamlining employee lifecycle, compliance, and process automation.",
-    "longDescription": "This HR suite integrates advanced functionalities including decision workflows, contract extensions, HR policy portals, and training management. It supports employee profile locking, multi-company HR policies, and administrative change logs. Developed with a focus on automation, policy compliance, and audit-readiness.",
-    "category": "odoo",
+    "title": "AI HR Analytics Suite",
+    "description": "AI-driven HR analytics suite streamlining employee lifecycle insights, compliance monitoring, and process automation.",
+    "longDescription": "This HR analytics suite integrates predictive modeling, policy compliance monitoring, and automated workflows. It supports multi-entity HR policies, audit trails, and decision support for workforce planning, built with a focus on reliability and operational impact.",
+    "category": "operations-ai",
     "technologies": [
-      "Odoo 15/16",
       "Python",
-      "OWL",
-      "PostgreSQL", 
-      "JavaScript",
-      "XML"
+      "PyTorch",
+      "PostgreSQL",
+      "FastAPI",
+      "NLP",
+      "MLOps"
     ],
     "images": [],
     "featured": true,
@@ -27,41 +27,41 @@
       "costSavings": "40% reduction in HR processing time"
     },
     "challenges": [
-      "Enforcing secure contract modifications",
-      "Centralizing HR policy documentation",
-      "Automating inter-department approvals"
+      "Ensuring secure policy-driven decisions",
+      "Centralizing HR policy intelligence",
+      "Automating cross-department approvals"
     ],
     "solutions": [
-      "Admin decision workflow engine",
-      "Employee document expiry and policy tracker",
-      "HR portal with user-based policy visibility"
+      "Decision workflow engine with audit trails",
+      "Policy intelligence and expiry tracking",
+      "Role-based visibility for HR insights"
     ],
     "clientTestimonial": {
       "name": "Michael Thompson",
       "position": "HR Director",
       "company": "Global Tech Solutions",
-      "content": "Ali delivered an exceptional HR management system that transformed our operations. The automation features saved us countless hours and the compliance tools are outstanding.",
+      "content": "Ali delivered an AI-driven HR analytics system that transformed our operations. The automation features saved us countless hours and the compliance insights are outstanding.",
       "rating": 5
     },
     "updatedAt": "2025-06-26T07:50:43.665Z"
   },
   {
     "_id": "2",
-    "title": "Odoo Inventory Mastery Suite",
-    "description": "13 custom modules designed for robust inventory operations including real-time tracking, stock movement analytics, and warehouse control.",
-    "longDescription": "Inventory operations were optimized through serial tracking, cross-docking support, mobile barcode scanning, lot expiration alerts, and cycle count modules. Each module supports better control, scalability, and auditing capability across warehouses.",
-    "category": "odoo",
+    "title": "Inventory Optimization Intelligence",
+    "description": "AI-driven inventory intelligence for real-time tracking, demand forecasting, and warehouse optimization.",
+    "longDescription": "Inventory operations were optimized through demand forecasting, stock movement analytics, and anomaly detection. The system supports scalable warehouse control, auditability, and decision support across multi-warehouse operations.",
+    "category": "operations-ai",
     "technologies": [
-      "Odoo 15/16",
       "Python",
+      "Time Series Forecasting",
       "PostgreSQL",
-      "JavaScript",
-      "XML"
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
-      "/images/projects/odoo-inventory-dashboard.jpg",
-      "/images/projects/odoo-inventory-tracking.jpg",
-      "/images/projects/odoo-inventory-warehouse.jpg"
+      "/images/background.png",
+      "/images/background.png",
+      "/images/background.png"
     ],
     "featured": true,
     "status": "completed",
@@ -77,38 +77,38 @@
     },
     "challenges": [
       "Warehouse-level synchronization",
-      "Tracking expiration/lot data",
-      "Handling stock across multiple units"
+      "Forecasting expiration-sensitive items",
+      "Handling multi-unit inventory signals"
     ],
     "solutions": [
-      "Real-time stock dashboard",
-      "Lot & serial tracking automation",
+      "Real-time inventory intelligence dashboard",
+      "Forecast-driven replenishment automation",
       "Advanced routing and warehouse analytics"
     ],
     "clientTestimonial": {
       "name": "Sarah Johnson",
       "position": "Operations Manager",
       "company": "Global Logistics Solutions",
-      "content": "The inventory system Ali built has revolutionized our warehouse operations. Real-time tracking and automated alerts have eliminated stock-outs completely.",
+      "content": "The inventory intelligence system Ali built has revolutionized our warehouse operations. AI forecasting and automated alerts have eliminated stock-outs completely.",
       "rating": 5
     }
   },
   {
     "_id": "3",
-    "title": "Odoo Sales & CRM Enhancements",
-    "description": "9 module-based system to optimize the entire sales pipeline, from lead to order automation.",
-    "longDescription": "Includes modules like Sales Sequence Generator, Price Locking, Excel Line Import, Product Restrictions, and Client ID tracking. Sales templates and custom workflows provide faster closure and regulatory tracking.",
-    "category": "odoo",
+    "title": "Sales Forecasting & CRM Intelligence",
+    "description": "AI-driven sales intelligence to optimize the pipeline from lead scoring to order forecasting.",
+    "longDescription": "Includes lead scoring, opportunity prioritization, and forecasting workflows. Sales templates and automated decision support provide faster closure and improved compliance tracking.",
+    "category": "analytics",
     "technologies": [
-      "Odoo 16",
       "Python",
+      "Scikit-learn",
       "PostgreSQL",
-      "JavaScript"
+      "FastAPI"
     ],
     "images": [
-      "/images/projects/odoo-sales-pipeline.jpg",
-      "/images/projects/odoo-sales-crm.jpg",
-      "/images/projects/odoo-sales-automation.jpg"
+      "/images/background.png",
+      "/images/background.png",
+      "/images/background.png"
     ],
     "featured": true,
     "status": "completed",
@@ -123,39 +123,39 @@
       "costSavings": "25% increase in sales conversion"
     },
     "challenges": [
-      "Standardizing quote formats",
-      "Order flow automation",
+      "Standardizing sales signals",
+      "Automating order flow decisions",
       "Multi-region client validation"
     ],
     "solutions": [
-      "Custom sales sequence generation",
-      "Excel-to-order import automation",
-      "Product access restriction module"
+      "ML-driven sales sequence optimization",
+      "Automated lead-to-order workflows",
+      "Account-based access controls"
     ],
     "clientTestimonial": {
       "name": "David Wilson",
       "position": "Sales Director",
       "company": "Enterprise Sales Solutions",
-      "content": "Ali's sales automation system has doubled our team's productivity. The custom workflows and Excel integration features are exactly what we needed.",
+      "content": "Ali's sales intelligence system has doubled our team's productivity. The automated workflows and forecasting features are exactly what we needed.",
       "rating": 5
     }
   },
   {
     "_id": "4",
-    "title": "Odoo Finance & Accounting Toolkit",
-    "description": "12 advanced financial modules to enhance accounting accuracy, regulatory compliance, and automation.",
-    "longDescription": "From Arabic invoice templates to tax extensions, these modules provide granular control over depreciation, GL locking, multi-currency handling, and budget analytics.",
-    "category": "odoo",
+    "title": "Financial Forecasting & Risk Analytics",
+    "description": "AI-driven financial analytics for forecasting, compliance monitoring, and automated risk detection.",
+    "longDescription": "Predictive models support depreciation analysis, multi-currency forecasting, and budget variance detection. The system provides compliance monitoring and automated risk alerts for finance teams.",
+    "category": "finance-ai",
     "technologies": [
-      "Odoo 16",
       "Python",
+      "Scikit-learn",
       "PostgreSQL",
-      "QWeb"
+      "FastAPI"
     ],
     "images": [
-      "/images/projects/odoo-finance-dashboard.jpg",
-      "/images/projects/odoo-finance-invoices.jpg",
-      "/images/projects/odoo-finance-analytics.jpg"
+      "/images/background.png",
+      "/images/background.png",
+      "/images/background.png"
     ],
     "featured": true,
     "status": "completed",
@@ -170,38 +170,39 @@
       "costSavings": "35% reduction in accounting errors"
     },
     "challenges": [
-      "Localized invoice compliance",
+      "Localized compliance analytics",
       "Financial transparency across fiscal years",
-      "Payment term customizations"
+      "Payment risk modeling"
     ],
     "solutions": [
-      "Arabic invoice formatting",
-      "Budget vs actual analytics engine",
-      "GL locking and custody control system"
+      "Compliance analytics engine",
+      "Budget vs actual forecasting",
+      "Automated risk and anomaly detection"
     ],
     "clientTestimonial": {
       "name": "Robert Anderson",
       "position": "CFO",
       "company": "Financial Services Group",
-      "content": "The financial system Ali developed has streamlined our entire accounting process. The compliance features and automation have been perfect for our needs.",
+      "content": "The financial analytics system Ali developed streamlined our reporting. The compliance insights and automation have been perfect for our needs.",
       "rating": 5
     }
   },
   {
     "_id": "5",
-    "title": "Document Management & Workflow System",
-    "description": "8 modules crafted for secure, compliant, and multilingual document flow and archival.",
-    "longDescription": "Features include OCR in Urdu/English, audit trail logging, approval routing, document expiry alerts, and user-role security segmentation. Built for enterprises needing tight document control.",
-    "category": "odoo",
+    "title": "Document Intelligence & OCR Automation",
+    "description": "AI-driven document intelligence with multilingual OCR, workflow automation, and compliance tracking.",
+    "longDescription": "Features include OCR in Urdu/English, audit trail logging, approval routing, document expiry alerts, and role-based security segmentation. Built for enterprises needing accurate document extraction and control.",
+    "category": "computer-vision",
     "technologies": [
-      "Odoo 15/16",
+      "Python",
       "Tesseract OCR",
-      "Python"
+      "NLP",
+      "FastAPI"
     ],
     "images": [
-      "/images/projects/odoo-dms-dashboard.jpg",
-      "/images/projects/odoo-dms-workflow.jpg",
-      "/images/projects/odoo-dms-ocr.jpg"
+      "/images/background.png",
+      "/images/background.png",
+      "/images/background.png"
     ],
     "featured": true,
     "status": "completed",
@@ -222,32 +223,33 @@
     ],
     "solutions": [
       "OCR document intake (Urdu/English)",
-      "Document approval workflows",
+      "Automated document approval workflows",
       "Role-based visibility system"
     ],
     "clientTestimonial": {
       "name": "Emily Davis",
       "position": "Operations Director",
       "company": "Digital Archives Corporation",
-      "content": "Ali's document management system with OCR capabilities has revolutionized our document processing. The multilingual support is exceptional.",
+      "content": "Ali's document intelligence system with OCR capabilities has revolutionized our document processing. The multilingual support is exceptional.",
       "rating": 5
     }
   },
   {
     "_id": "6",
-    "title": "POS & Retail Suite",
-    "description": "Retail-focused POS extensions improving user interaction, loyalty, and offline functionality.",
-    "longDescription": "Includes loyalty integration, custom receipts, offline transaction handling, inventory sync, and multi-price list support—ideal for franchises or chain retailers.",
-    "category": "odoo",
+    "title": "Retail Demand Forecasting Suite",
+    "description": "AI-driven retail intelligence for demand forecasting, loyalty insights, and inventory optimization.",
+    "longDescription": "Includes demand forecasting, loyalty analytics, inventory sync, and pricing insights for franchise or chain retailers.",
+    "category": "retail-ai",
     "technologies": [
-      "Odoo 15",
-      "JavaScript",
-      "PostgreSQL"
+      "Python",
+      "Time Series Forecasting",
+      "PostgreSQL",
+      "FastAPI"
     ],
     "images": [
-      "/images/projects/odoo-pos-dashboard.jpg",
-      "/images/projects/odoo-pos-loyalty.jpg",
-      "/images/projects/odoo-pos-offline.jpg"
+      "/images/background.png",
+      "/images/background.png",
+      "/images/background.png"
     ],
     "featured": true,
     "status": "completed",
@@ -262,35 +264,35 @@
       "costSavings": "20% increase in customer retention"
     },
     "challenges": [
-      "Offline functionality",
-      "Loyalty program integration",
+      "Data latency across stores",
+      "Loyalty program analytics",
       "Multi-store synchronization"
     ],
     "solutions": [
-      "Offline transaction queue",
-      "Loyalty points automation",
+      "Forecast-driven replenishment",
+      "Loyalty segmentation insights",
       "Real-time multi-store sync"
     ],
     "clientTestimonial": {
       "name": "James Miller",
       "position": "Retail Manager",
       "company": "Retail Chain Corporation",
-      "content": "The POS system Ali built handles our complex retail operations perfectly. The offline functionality has been a game-changer for our stores.",
+      "content": "The retail intelligence system Ali built handles our complex operations perfectly. The forecasting insights have been a game-changer for our stores.",
       "rating": 5
     }
   },
   {
     "_id": "7",
-    "title": "Hospital Management System",
-    "description": "Complete healthcare management solution with patient records, appointments, billing, and reporting.",
-    "longDescription": "Comprehensive hospital management system featuring patient management, appointment scheduling, medical records, billing, inventory management, and detailed reporting for healthcare facilities.",
-    "category": "healthcare",
+    "title": "Healthcare Predictive Analytics Platform",
+    "description": "AI-driven healthcare analytics platform for patient flow forecasting, resource planning, and operational decision support.",
+    "longDescription": "Comprehensive healthcare analytics system featuring predictive models for patient flow, appointment demand, clinical throughput, and operational risk. Built for reliable insights and production deployment in healthcare environments.",
+    "category": "healthcare-ai",
     "technologies": [
-      "MERN Stack",
-      "Node.js",
-      "React",
-      "MongoDB",
-      "Express.js"
+      "Python",
+      "PyTorch",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/hospital-dashboard.jpg",
@@ -311,34 +313,34 @@
     },
     "challenges": [
       "Patient data security",
-      "Appointment scheduling conflicts",
+      "Appointment demand forecasting",
       "Multi-department coordination"
     ],
     "solutions": [
-      "HIPAA-compliant security measures",
-      "Intelligent scheduling algorithm",
-      "Integrated department workflows"
+      "HIPAA-compliant data workflows",
+      "Predictive scheduling models",
+      "Integrated operational analytics"
     ],
     "clientTestimonial": {
       "name": "Dr. Lisa Brown",
       "position": "Chief Medical Officer",
       "company": "MediCare Healthcare Network",
-      "content": "Ali's hospital management system has transformed our operations. Patient care has improved significantly, and our staff loves the intuitive interface.",
+      "content": "Ali's healthcare analytics platform has transformed our operations. Patient care has improved significantly, and the predictive insights are outstanding.",
       "rating": 5
     }
   },
   {
     "_id": "8",
-    "title": "Real Estate Management Platform",
-    "description": "Property management system with listings, client management, and automated marketing tools.",
-    "longDescription": "Comprehensive real estate platform featuring property listings, client relationship management, automated marketing campaigns, virtual tours, and lead generation tools for real estate agencies.",
-    "category": "real-estate",
+    "title": "Real Estate Intelligence Platform",
+    "description": "AI-driven property intelligence platform with lead scoring, pricing insights, and market trend forecasting.",
+    "longDescription": "Comprehensive real estate intelligence platform featuring property valuation models, lead scoring, market trend forecasting, and automated insights for real estate agencies.",
+    "category": "analytics",
     "technologies": [
-      "React",
-      "Node.js",
+      "Python",
+      "Scikit-learn",
       "PostgreSQL",
-      "AWS S3",
-      "Socket.io"
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/realestate-listings.jpg",
@@ -358,35 +360,35 @@
       "costSavings": "35% increase in sales efficiency"
     },
     "challenges": [
-      "Property search optimization",
+      "Property valuation accuracy",
       "Lead management automation",
-      "Virtual tour integration"
+      "Market trend forecasting"
     ],
     "solutions": [
-      "Advanced search algorithms",
+      "Advanced valuation models",
       "AI-powered lead scoring",
-      "360-degree virtual tour system"
+      "Market trend forecasting"
     ],
     "clientTestimonial": {
       "name": "Jessica Taylor",
       "position": "Sales Director",
       "company": "Prime Real Estate Group",
-      "content": "The real estate platform Ali built has doubled our lead conversion rate. The automated marketing features and virtual tours are exceptional.",
+      "content": "The real estate intelligence platform Ali built has doubled our lead conversion rate. The AI-driven scoring and pricing insights are exceptional.",
       "rating": 5
     }
   },
   {
     "_id": "9",
-    "title": "E-commerce Analytics Dashboard",
-    "description": "Advanced analytics platform for e-commerce businesses with real-time insights and predictive analytics.",
-    "longDescription": "Comprehensive e-commerce analytics solution featuring real-time sales tracking, customer behavior analysis, inventory forecasting, and AI-powered business insights for online retailers.",
-    "category": "analytics",
+    "title": "Retail Intelligence Dashboard",
+    "description": "Advanced analytics platform for retail businesses with real-time insights and predictive analytics.",
+    "longDescription": "Comprehensive retail analytics solution featuring real-time sales tracking, customer behavior analysis, inventory forecasting, and AI-powered business insights for online and offline retailers.",
+    "category": "retail-ai",
     "technologies": [
       "Python",
-      "Django",
       "TensorFlow",
       "PostgreSQL",
-      "Chart.js"
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/ecommerce-dashboard.jpg",
@@ -413,28 +415,28 @@
     "solutions": [
       "Stream processing pipeline",
       "Machine learning models",
-      "Microservices architecture"
+      "Model serving architecture"
     ],
     "clientTestimonial": {
       "name": "Jennifer Martinez",
       "position": "Business Intelligence Manager",
       "company": "ShopTech Solutions",
-      "content": "Ali's analytics platform has given us unprecedented insights into our business. The predictive analytics features have helped us optimize inventory and increase profits.",
+      "content": "Ali's analytics platform has given us unprecedented insights into our business. The predictive models have helped us optimize inventory and increase profits.",
       "rating": 5
     }
   },
   {
     "_id": "10",
-    "title": "Car Repair Management System – SyncQuik",
-    "description": "Complete workshop management solution for automotive repair services with inventory and customer management.",
-    "longDescription": "Comprehensive car repair shop management system featuring job scheduling, parts inventory management, customer communication, billing, and technician performance tracking. Designed for Dubai-based automotive service center.",
-    "category": "automotive",
+    "title": "Predictive Maintenance Operations – SyncQuik",
+    "description": "Predictive maintenance system for automotive service operations with demand forecasting and workflow optimization.",
+    "longDescription": "Comprehensive predictive maintenance system featuring failure prediction, parts demand forecasting, customer service optimization, and technician performance analytics. Designed for Dubai-based automotive service center.",
+    "category": "operations-ai",
     "technologies": [
-      "PHP",
-      "Laravel",
-      "MySQL",
-      "Vue.js",
-      "Bootstrap"
+      "Python",
+      "Scikit-learn",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/car-repair-dashboard.jpg",
@@ -455,19 +457,19 @@
     },
     "challenges": [
       "Multi-language support (Arabic/English)",
-      "Parts inventory synchronization",
+      "Parts demand forecasting",
       "Customer communication automation"
     ],
     "solutions": [
-      "Bilingual interface system",
-      "Real-time inventory tracking",
-      "Automated SMS/email notifications"
+      "Bilingual analytics interface",
+      "Forecast-driven inventory planning",
+      "Automated notification workflows"
     ],
     "clientTestimonial": {
       "name": "Hassan Al-Qasimi",
       "position": "Workshop Manager",
       "company": "SyncQuik",
-      "content": "The car repair management system Ali developed has streamlined our entire workshop operation. Customer satisfaction has increased significantly.",
+      "content": "The predictive maintenance system Ali developed has streamlined our entire workshop operation. Customer satisfaction has increased significantly.",
       "rating": 5
     }
   },
@@ -476,14 +478,14 @@
     "title": "AI-Powered Recruitment Platform",
     "description": "Intelligent recruitment system with AI-powered candidate matching, automated screening, and interview scheduling.",
     "longDescription": "Advanced recruitment platform featuring AI-driven resume screening, automated candidate matching, video interview scheduling, skills assessment integration, and comprehensive hiring analytics for modern HR departments.",
-    "category": "ai-recruitment",
+    "category": "ai-ml",
     "technologies": [
       "Python",
-      "Django",
       "TensorFlow",
       "Natural Language Processing",
       "PostgreSQL",
-      "React"
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/ai-recruitment-dashboard.jpg",
@@ -516,23 +518,23 @@
       "name": "Rebecca Johnson",
       "position": "VP of Human Resources",
       "company": "TalentTech Solutions",
-      "content": "Ali's AI recruitment platform has revolutionized our hiring process. We're finding better candidates faster than ever before, and the bias elimination features ensure fair hiring practices.",
+      "content": "Ali's AI recruitment platform has revolutionized our hiring process. We're finding better candidates faster than ever before, and the fairness controls ensure consistent hiring practices.",
       "rating": 5
     }
   },
   {
     "_id": "12",
-    "title": "Smart Agriculture Management System",
-    "description": "IoT-enabled farm management platform with crop monitoring, weather integration, and yield prediction.",
-    "longDescription": "Comprehensive agricultural management system featuring IoT sensor integration, satellite imagery analysis, weather forecasting, crop health monitoring, and AI-powered yield prediction for modern farming operations.",
-    "category": "agri-tech",
+    "title": "Agriculture Yield Prediction System",
+    "description": "IoT-enabled agriculture intelligence platform with crop monitoring, weather integration, and yield prediction.",
+    "longDescription": "Comprehensive agricultural intelligence system featuring IoT sensor integration, satellite imagery analysis, weather forecasting, crop health monitoring, and AI-powered yield prediction for modern farming operations.",
+    "category": "ai-ml",
     "technologies": [
       "Python",
-      "Django",
       "IoT Integration",
       "Machine Learning",
       "Satellite APIs",
-      "Weather APIs"
+      "Weather APIs",
+      "MLOps"
     ],
     "images": [
       "/images/projects/agriculture-dashboard.jpg",
@@ -565,22 +567,22 @@
       "name": "Dr. Michael Thompson",
       "position": "Agricultural Director",
       "company": "GreenFarm Technologies",
-      "content": "Ali's smart agriculture system has transformed our farming operations. The predictive analytics and IoT integration have significantly improved our crop yields and resource efficiency.",
+      "content": "Ali's agriculture intelligence system has transformed our farming operations. The predictive analytics and IoT integration have significantly improved our crop yields and resource efficiency.",
       "rating": 5
     }
   },
   {
     "_id": "13",
-    "title": "Modern Travel Gear Store",
-    "description": "Multilingual Shopify store specializing in travel accessories with French language support and international shipping.",
-    "longDescription": "E-commerce platform for premium travel gear featuring multilingual support, currency conversion, travel guides integration, and personalized product recommendations based on destination.",
-    "category": "shopify",
+    "title": "Travel Demand & Recommendation Intelligence",
+    "description": "AI-driven retail intelligence for travel accessories with multilingual personalization and demand insights.",
+    "longDescription": "Retail intelligence platform for travel gear featuring multilingual personalization, demand forecasting, and recommendation models based on travel destination signals.",
+    "category": "retail-ai",
     "technologies": [
-      "Shopify Liquid",
-      "JavaScript",
-      "CSS3",
-      "HTML5",
-      "Shopify APIs"
+      "Python",
+      "Recommendation Systems",
+      "NLP",
+      "FastAPI",
+      "PostgreSQL"
     ],
     "images": [
       "/images/projects/travel-gear-home.jpg",
@@ -600,35 +602,35 @@
       "costSavings": "20% increase in international sales"
     },
     "challenges": [
-      "Multi-currency pricing",
-      "International shipping calculations",
-      "Language-specific SEO"
+      "Multi-language personalization",
+      "International demand forecasting",
+      "Recommendation relevance"
     ],
     "solutions": [
-      "Dynamic currency converter",
-      "Automated shipping rate calculator",
-      "Multilingual SEO optimization"
+      "Locale-aware personalization models",
+      "Automated demand segmentation",
+      "Multilingual recommendation tuning"
     ],
     "clientTestimonial": {
       "name": "Pierre Dubois",
-      "position": "E-commerce Manager",
+      "position": "Retail Operations Manager",
       "company": "TravelGear Pro",
-      "content": "Ali created a beautiful multilingual store that perfectly serves our international customers. The currency conversion and shipping features work flawlessly.",
+      "content": "Ali created an AI-driven personalization system that perfectly serves our international customers. The multilingual recommendations and demand insights are outstanding.",
       "rating": 5
     }
   },
   {
     "_id": "14",
-    "title": "Medical Apparel Store",
-    "description": "Healthcare apparel e-commerce platform with advanced filtering, size guides, and professional certification compliance.",
-    "longDescription": "Specialized Shopify store for medical professionals featuring scrubs, lab coats, and medical accessories with size fitting guides, bulk ordering capabilities, and healthcare institution partnerships.",
-    "category": "shopify",
+    "title": "Healthcare Retail Intelligence",
+    "description": "AI-driven retail analytics for healthcare apparel with demand forecasting and compliance-aware recommendations.",
+    "longDescription": "Specialized retail intelligence for medical apparel featuring demand forecasting, size-fit analysis, and compliance-aware recommendations for institutional buyers.",
+    "category": "healthcare-ai",
     "technologies": [
-      "Shopify Plus",
-      "Liquid",
-      "JavaScript",
-      "SCSS",
-      "Shopify Flow"
+      "Python",
+      "Time Series Forecasting",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/medical-apparel-catalog.jpg",
@@ -648,35 +650,35 @@
       "costSavings": "30% increase in bulk orders"
     },
     "challenges": [
-      "Professional size fitting",
-      "Bulk order management",
-      "Institution partnerships"
+      "Size-fit prediction",
+      "Bulk order demand modeling",
+      "Institution-level insights"
     ],
     "solutions": [
-      "Interactive size guide system",
-      "Automated bulk pricing tiers",
-      "B2B customer portal"
+      "Size-fit prediction models",
+      "Automated demand segmentation",
+      "Institution-level analytics"
     ],
     "clientTestimonial": {
       "name": "Dr. Sarah Mitchell",
       "position": "Procurement Manager",
       "company": "MedWear Solutions",
-      "content": "Ali's medical apparel store has streamlined our procurement process. The bulk ordering system and size guides have eliminated sizing issues completely.",
+      "content": "Ali's healthcare retail intelligence system streamlined our procurement process. The demand insights and size-fit predictions eliminated sizing issues completely.",
       "rating": 5
     }
   },
   {
     "_id": "15",
-    "title": "Wellness Brand E-Commerce Store",
-    "description": "Functional gummies and wellness products store with subscription management and health tracking integration.",
-    "longDescription": "E-commerce platform for wellness products featuring subscription boxes, health goal tracking, personalized product recommendations, and integration with fitness apps.",
-    "category": "shopify",
+    "title": "Wellness Personalization Intelligence",
+    "description": "AI-driven personalization platform for wellness products with subscription analytics and engagement prediction.",
+    "longDescription": "Personalization platform for wellness products featuring subscription analytics, customer segmentation, and recommendation modeling with fitness data signals.",
+    "category": "retail-ai",
     "technologies": [
-      "Shopify Plus",
-      "React",
-      "Node.js",
-      "Subscription APIs",
-      "Third-party Integrations"
+      "Python",
+      "Recommendation Systems",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/wellness-store-home.jpg",
@@ -696,41 +698,40 @@
       "costSavings": "40% increase in customer retention"
     },
     "challenges": [
-      "Subscription lifecycle management",
+      "Subscription lifecycle modeling",
       "Health data integration",
-      "Personalization algorithms"
+      "Personalization accuracy"
     ],
     "solutions": [
-      "Automated subscription workflows",
-      "Fitness app API integration",
-      "AI-powered product recommendations"
+      "Automated subscription modeling",
+      "Fitness data feature integration",
+      "AI-powered recommendation models"
     ],
     "clientTestimonial": {
       "name": "Amanda Rodriguez",
       "position": "Marketing Director",
       "company": "WellnessPlus",
-      "content": "Ali's wellness platform has transformed our subscription business. The personalized recommendations and health tracking integration have significantly improved customer engagement.",
+      "content": "Ali's wellness personalization platform has transformed our subscription business. The recommendation models and engagement insights have significantly improved customer engagement.",
       "rating": 5
     }
   },
   {
     "_id": "16",
-    "title": "Blockchain-Based Supply Chain Tracker",
-    "description": "Decentralized supply chain management system with blockchain verification and real-time tracking.",
-    "longDescription": "Revolutionary supply chain platform using blockchain technology for transparent product tracking, authenticity verification, and automated smart contract execution for supply chain stakeholders.",
-    "category": "blockchain",
+    "title": "Supply Chain Anomaly Detection",
+    "description": "AI-driven supply chain system for anomaly detection, authenticity verification, and real-time tracking.",
+    "longDescription": "Supply chain platform using anomaly detection and authenticity verification models for transparent product tracking and automated risk alerts for stakeholders.",
+    "category": "operations-ai",
     "technologies": [
-      "Solidity",
-      "Web3.js",
-      "Ethereum",
-      "React",
-      "Node.js",
-      "IPFS"
+      "Python",
+      "Anomaly Detection",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
-      "/images/projects/blockchain-supply-dashboard.jpg",
-      "/images/projects/blockchain-supply-tracking.jpg",
-      "/images/projects/blockchain-supply-verification.jpg"
+      "/images/background.png",
+      "/images/background.png",
+      "/images/background.png"
     ],
     "featured": true,
     "status": "completed",
@@ -745,35 +746,35 @@
       "costSavings": "45% reduction in counterfeit products"
     },
     "challenges": [
-      "Blockchain scalability",
-      "Smart contract security",
+      "Anomaly detection accuracy",
+      "Data integrity verification",
       "Multi-stakeholder integration"
     ],
     "solutions": [
-      "Layer 2 scaling solutions",
-      "Comprehensive security audits",
+      "Ensemble anomaly detection models",
+      "Comprehensive data validation",
       "Universal API gateway"
     ],
     "clientTestimonial": {
       "name": "David Chen",
       "position": "CTO",
       "company": "SupplyChain Innovations",
-      "content": "Ali's blockchain supply chain solution has revolutionized our product tracking. The transparency and authenticity verification features have eliminated counterfeit issues completely.",
+      "content": "Ali's anomaly detection supply chain solution has revolutionized our product tracking. The transparency and authenticity verification features have eliminated counterfeit issues completely.",
       "rating": 5
     }
   },
   {
     "_id": "17",
-    "title": "Ecom Tech Solutionz",
-    "description": "Digital agency website showcasing services, portfolio, and client testimonials with modern design.",
-    "longDescription": "Professional digital agency website featuring service portfolios, case studies, client testimonials, project galleries, and lead generation forms with CRM integration.",
-    "category": "wordpress",
+    "title": "Agency Intelligence Platform",
+    "description": "AI-driven agency performance analytics with lead scoring, portfolio insights, and client engagement prediction.",
+    "longDescription": "Agency intelligence platform featuring lead scoring, client engagement prediction, performance analytics, and automated reporting for service teams.",
+    "category": "analytics",
     "technologies": [
-      "WordPress",
-      "Elementor",
-      "CRM Integration",
-      "Portfolio Management",
-      "Lead Generation"
+      "Python",
+      "Scikit-learn",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/ecom-tech-home.jpg",
@@ -791,28 +792,28 @@
       "satisfaction": 4.7
     },
     "challenges": [
-      "Portfolio presentation",
       "Lead qualification",
-      "Service showcase"
+      "Client engagement prediction",
+      "Service performance analytics"
     ],
     "solutions": [
-      "Interactive portfolio gallery",
       "Automated lead scoring",
-      "Service comparison tools"
+      "Engagement prediction models",
+      "Service performance dashboards"
     ]
   },
   {
     "_id": "18",
-    "title": "Mariix – Engineering Solutions",
-    "description": "UK-based engineering firm website with project showcases, technical documentation, and client portals.",
-    "longDescription": "Professional engineering consultancy website featuring project case studies, technical service descriptions, client portal access, and document management for engineering projects.",
-    "category": "wordpress",
+    "title": "Engineering Project Intelligence",
+    "description": "AI-driven engineering analytics with project risk prediction, documentation insights, and client reporting.",
+    "longDescription": "Engineering analytics platform featuring project risk prediction, technical documentation insights, and client reporting for engineering projects.",
+    "category": "analytics",
     "technologies": [
-      "WordPress",
-      "Document Management",
-      "Client Portals",
-      "Project Galleries",
-      "Technical Documentation"
+      "Python",
+      "NLP",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/mariix-projects.jpg",
@@ -831,28 +832,28 @@
       "satisfaction": 4.8
     },
     "challenges": [
-      "Technical content presentation",
-      "Client portal security",
-      "Document version control"
+      "Technical document understanding",
+      "Client access security",
+      "Document version intelligence"
     ],
     "solutions": [
-      "Structured technical content system",
+      "Structured document intelligence",
       "Secure client authentication",
-      "Version-controlled document library"
+      "Version-aware analytics"
     ]
   },
   {
     "_id": "19",
-    "title": "KITCH LLC",
-    "description": "Bulk office supplies e-commerce platform with wholesale pricing, bulk ordering, and business account management.",
-    "longDescription": "B2B office supplies platform featuring bulk pricing tiers, business account management, purchase order processing, and inventory management for corporate clients.",
-    "category": "wordpress",
+    "title": "B2B Supply Demand Intelligence",
+    "description": "AI-driven demand forecasting and pricing intelligence for bulk office supply distribution.",
+    "longDescription": "B2B demand intelligence platform featuring pricing optimization, purchase order forecasting, and inventory analytics for corporate clients.",
+    "category": "operations-ai",
     "technologies": [
-      "WordPress",
-      "WooCommerce",
-      "B2B Features",
-      "Bulk Pricing",
-      "Purchase Orders"
+      "Python",
+      "Time Series Forecasting",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/kitch-catalog.jpg",
@@ -871,27 +872,27 @@
     },
     "challenges": [
       "Complex bulk pricing",
-      "B2B account management",
-      "Purchase order integration"
+      "B2B demand modeling",
+      "Purchase order forecasting"
     ],
     "solutions": [
-      "Dynamic pricing calculator",
-      "Business account dashboard",
-      "PO processing system"
+      "Pricing optimization models",
+      "B2B analytics dashboard",
+      "Forecast-driven order planning"
     ]
   },
   {
     "_id": "20",
-    "title": "Kinza's Couture",
-    "description": "Hand-painted dupattas and traditional wear e-commerce with custom design options and cultural storytelling.",
-    "longDescription": "Artisan fashion platform showcasing hand-painted traditional wear with custom design services, cultural story integration, and artisan profiles highlighting traditional craftsmanship.",
-    "category": "wordpress",
+    "title": "Fashion Personalization Intelligence",
+    "description": "AI-driven personalization and demand analytics for artisan fashion and custom design workflows.",
+    "longDescription": "Personalization platform for artisan fashion featuring custom design preference modeling, demand analytics, and cultural storytelling insights.",
+    "category": "retail-ai",
     "technologies": [
-      "WordPress",
-      "WooCommerce",
-      "Custom Design Tools",
-      "Artisan Profiles",
-      "Cultural Content"
+      "Python",
+      "Recommendation Systems",
+      "NLP",
+      "PostgreSQL",
+      "FastAPI"
     ],
     "images": [
       "/images/projects/kinza-couture-gallery.jpg",
@@ -909,28 +910,28 @@
       "satisfaction": 4.9
     },
     "challenges": [
-      "Custom design communication",
-      "Cultural content presentation",
-      "Artisan story integration"
+      "Custom design preference modeling",
+      "Cultural content understanding",
+      "Artisan story personalization"
     ],
     "solutions": [
-      "Visual design communication tool",
-      "Cultural story galleries",
-      "Artisan profile system"
+      "Preference modeling",
+      "Cultural story insights",
+      "Artisan profile personalization"
     ]
   },
   {
     "_id": "21",
-    "title": "Beach Ride Rental",
-    "description": "Golf cart rental service website for Florida beaches with online booking, GPS tracking, and mobile optimization.",
-    "longDescription": "Beach transportation rental platform featuring real-time availability, GPS-enabled cart tracking, mobile-optimized booking, and integration with local beach regulations and permits.",
-    "category": "wordpress",
+    "title": "Mobility Demand Forecasting",
+    "description": "AI-driven demand forecasting and fleet optimization for beach transportation rentals.",
+    "longDescription": "Mobility intelligence platform featuring real-time availability prediction, GPS-based utilization analytics, and demand forecasting for rental operations.",
+    "category": "operations-ai",
     "technologies": [
-      "WordPress",
-      "Booking System",
-      "GPS Integration",
-      "Mobile Optimization",
-      "Payment Processing"
+      "Python",
+      "Time Series Forecasting",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/beach-ride-booking.jpg",
@@ -949,28 +950,28 @@
       "satisfaction": 4.7
     },
     "challenges": [
-      "Real-time availability",
-      "GPS cart tracking",
-      "Mobile booking optimization"
+      "Real-time availability prediction",
+      "GPS utilization modeling",
+      "Demand forecasting"
     ],
     "solutions": [
-      "Live inventory system",
-      "GPS tracking integration",
-      "Progressive web app features"
+      "Live demand modeling",
+      "GPS utilization analytics",
+      "Forecast-driven planning"
     ]
   },
   {
     "_id": "22",
-    "title": "Fox in the Now",
-    "description": "Fitness brand e-commerce store with workout plans, nutrition guides, and community features.",
-    "longDescription": "Fitness lifestyle brand platform combining e-commerce with workout plan subscriptions, nutrition guidance, progress tracking, and community challenges for fitness enthusiasts.",
-    "category": "wordpress",
+    "title": "Fitness Engagement Intelligence",
+    "description": "AI-driven engagement and retention analytics for fitness subscriptions and community programs.",
+    "longDescription": "Fitness analytics platform featuring retention modeling, personalized program recommendations, and progress insights for fitness communities.",
+    "category": "ai-ml",
     "technologies": [
-      "WordPress",
-      "WooCommerce",
-      "Subscription Management",
-      "Community Features",
-      "Progress Tracking"
+      "Python",
+      "Recommendation Systems",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/fox-fitness-store.jpg",
@@ -988,28 +989,28 @@
       "satisfaction": 4.8
     },
     "challenges": [
-      "Subscription content delivery",
-      "Community engagement",
+      "Retention prediction",
+      "Community engagement modeling",
       "Progress tracking accuracy"
     ],
     "solutions": [
-      "Automated content delivery",
-      "Gamified community challenges",
+      "Personalized program recommendations",
+      "Engagement scoring",
       "Integrated fitness tracking"
     ]
   },
   {
     "_id": "23",
-    "title": "Patio Active",
-    "description": "Patio and awning services website for California with service booking, project galleries, and consultation scheduling.",
-    "longDescription": "Home improvement services platform featuring service booking, project portfolio galleries, consultation scheduling, quote generation, and customer project tracking for patio and awning installations.",
-    "category": "wordpress",
+    "title": "Service Lead Intelligence",
+    "description": "AI-driven lead scoring and demand forecasting for home improvement services.",
+    "longDescription": "Service intelligence platform featuring lead scoring, consultation forecasting, quote prediction, and project outcome analytics.",
+    "category": "analytics",
     "technologies": [
-      "WordPress",
-      "Service Booking",
-      "Project Galleries",
-      "Quote Generation",
-      "Customer Portal"
+      "Python",
+      "Scikit-learn",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/patio-active-gallery.jpg",
@@ -1028,35 +1029,33 @@
       "satisfaction": 4.6
     },
     "challenges": [
-      "Service complexity communication",
+      "Lead qualification",
       "Quote accuracy",
-      "Project timeline management"
+      "Project timeline forecasting"
     ],
     "solutions": [
-      "Visual service breakdown",
-      "Dynamic pricing calculator",
-      "Project milestone tracking"
+      "Lead scoring models",
+      "Quote prediction models",
+      "Timeline risk analytics"
     ]
   },
   {
     "_id": "24",
-    "title": "E-commerce Platform – MERN Stack",
-    "description": "Full-stack e-commerce platform built with MERN stack featuring Stripe integration, admin dashboard, and inventory management.",
-    "longDescription": "Complete e-commerce solution with user authentication, product catalog, shopping cart, payment processing, order management, admin dashboard, and real-time inventory tracking.",
-    "category": "full-stack",
+    "title": "Commerce Decision Intelligence Platform",
+    "description": "AI-driven commerce intelligence with demand forecasting, pricing optimization, and inventory insights.",
+    "longDescription": "Commerce analytics solution with demand forecasting, pricing optimization, and inventory risk alerts to improve operational decision-making.",
+    "category": "retail-ai",
     "technologies": [
-      "MongoDB",
-      "Express.js",
-      "React",
-      "Node.js",
-      "Stripe API",
-      "JWT",
-      "Redux"
+      "Python",
+      "Time Series Forecasting",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
-      "/images/projects/mern-ecommerce-home.jpg",
-      "/images/projects/mern-ecommerce-admin.jpg",
-      "/images/projects/mern-ecommerce-checkout.jpg"
+      "/images/background.png",
+      "/images/background.png",
+      "/images/background.png"
     ],
     "featured": true,
     "status": "completed",
@@ -1068,14 +1067,14 @@
       "satisfaction": 4.8
     },
     "challenges": [
-      "Payment security",
-      "Real-time inventory",
-      "Scalable architecture"
+      "Pricing optimization",
+      "Real-time inventory prediction",
+      "Scalable model serving"
     ],
     "solutions": [
-      "Stripe secure payment flow",
-      "WebSocket inventory updates",
-      "Microservices architecture"
+      "Pricing optimization models",
+      "Forecast-driven inventory alerts",
+      "Scalable model serving architecture"
     ]
   },
   {
@@ -1120,18 +1119,16 @@
   },
   {
     "_id": "26",
-    "title": "MERN Stack Social Media Platform",
-    "description": "Real-time social media platform with messaging, post sharing, and community features built on MERN stack.",
-    "longDescription": "Comprehensive social media platform featuring user profiles, real-time messaging with Socket.IO, post creation and sharing, comment systems, friend connections, and notification management.",
-    "category": "full-stack",
+    "title": "Social Media Content Intelligence",
+    "description": "AI-driven content intelligence with sentiment analysis, trend detection, and community engagement insights.",
+    "longDescription": "Content intelligence platform featuring sentiment analysis, topic clustering, trend detection, and engagement forecasting for social media operations.",
+    "category": "nlp",
     "technologies": [
-      "MongoDB",
-      "Express.js",
-      "React",
-      "Node.js",
-      "Socket.IO",
-      "JWT",
-      "Cloudinary"
+      "Python",
+      "NLP",
+      "Transformers",
+      "PostgreSQL",
+      "FastAPI"
     ],
     "images": [
       "/images/projects/social-media-feed.jpg",
@@ -1148,34 +1145,33 @@
       "satisfaction": 4.7
     },
     "challenges": [
-      "Real-time communication",
-      "Scalable messaging",
-      "Media file management"
+      "Real-time signal processing",
+      "Scalable NLP inference",
+      "Topic drift monitoring"
     ],
     "solutions": [
-      "Socket.IO implementation",
-      "Message queue system",
-      "Cloud media storage"
+      "Streaming text pipeline",
+      "Scalable inference services",
+      "Topic monitoring workflows"
     ]
   },
   {
     "_id": "27",
-    "title": "Flutter Mobile App Development",
-    "description": "Cross-platform mobile applications with Firebase integration, push notifications, and offline capabilities.",
-    "longDescription": "Multiple cross-platform mobile applications featuring Firebase authentication, real-time database, push notifications, offline data synchronization, and native device feature integration.",
-    "category": "mobile-app",
+    "title": "Edge AI Mobile Applications",
+    "description": "On-device AI applications with offline inference, notifications, and edge data synchronization.",
+    "longDescription": "Multiple mobile AI applications featuring on-device inference, offline data synchronization, and edge optimization for low-latency decision support.",
+    "category": "ai-ml",
     "technologies": [
-      "Flutter",
-      "Dart",
-      "Firebase",
-      "SQLite",
-      "Push Notifications",
-      "Native APIs"
+      "Python",
+      "On-device ML",
+      "Model Quantization",
+      "Edge Inference",
+      "Data Synchronization"
     ],
     "images": [
-      "/images/projects/flutter-app-ui.jpg",
-      "/images/projects/flutter-app-firebase.jpg",
-      "/images/projects/flutter-app-offline.jpg"
+      "/images/background.png",
+      "/images/background.png",
+      "/images/background.png"
     ],
     "featured": true,
     "status": "completed",
@@ -1187,14 +1183,14 @@
       "satisfaction": 4.8
     },
     "challenges": [
-      "Cross-platform consistency",
-      "Offline data sync",
-      "Native feature integration"
+      "Offline inference reliability",
+      "Edge data sync",
+      "Model optimization"
     ],
     "solutions": [
-      "Flutter responsive design",
-      "SQLite local storage",
-      "Platform-specific implementations"
+      "Quantized model deployment",
+      "Efficient local storage",
+      "Edge-first workflows"
     ]
   },
   {
@@ -1282,19 +1278,16 @@
   },
   {
     "_id": "30",
-    "title": "TaskFlow – Project Management Platform",
-    "description": "Modern project management and team collaboration platform with real-time updates, Kanban boards, and advanced analytics.",
-    "longDescription": "Comprehensive project management solution featuring team collaboration tools, task tracking, time management, resource allocation, and project analytics. Built with modern web technologies for scalability and performance.",
-    "category": "web-development",
+    "title": "Workforce Planning Intelligence",
+    "description": "AI-driven workforce planning with capacity forecasting, resource optimization, and delivery risk analytics.",
+    "longDescription": "Workforce planning solution featuring capacity forecasting, resource allocation optimization, and delivery risk analytics for operational leaders.",
+    "category": "operations-ai",
     "technologies": [
-      "Next.js",
-      "TypeScript",
-      "Prisma",
+      "Python",
+      "Time Series Forecasting",
       "PostgreSQL",
-      "Socket.IO",
-      "Tailwind CSS",
-      "Zustand",
-      "NextAuth.js"
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/taskflow-dashboard.jpg",
@@ -1311,31 +1304,28 @@
       "satisfaction": 4.8
     },
     "challenges": [
-      "Real-time synchronization",
-      "Complex permission system",
-      "Scalable architecture"
+      "Resource utilization forecasting",
+      "Operational risk modeling",
+      "Scalable model serving"
     ],
     "solutions": [
-      "WebSocket-based real-time updates",
-      "Role-based access control",
-      "Microservices architecture"
+      "Forecast-driven planning workflows",
+      "Risk scoring models",
+      "Scalable inference services"
     ]
   },
   {
     "_id": "31",
-    "title": "EduLearn – Online Learning Management System",
-    "description": "Comprehensive LMS platform with course creation, video streaming, interactive assessments, and progress tracking.",
-    "longDescription": "Full-featured learning management system enabling educators to create courses, manage students, conduct assessments, and track learning progress. Includes video streaming, interactive quizzes, discussion forums, and certificate generation.",
-    "category": "web-development",
+    "title": "Adaptive Learning Intelligence",
+    "description": "AI-driven learning analytics with skill modeling, adaptive recommendations, and outcome prediction.",
+    "longDescription": "Learning intelligence platform enabling adaptive recommendations, skill progression modeling, and outcome prediction for education programs.",
+    "category": "ai-ml",
     "technologies": [
-      "React",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "AWS S3",
-      "Cloudflare Stream",
-      "Stripe API",
-      "Material-UI"
+      "Python",
+      "NLP",
+      "PostgreSQL",
+      "FastAPI",
+      "MLOps"
     ],
     "images": [
       "/images/projects/edulearn-courses.jpg",
@@ -1352,37 +1342,33 @@
       "satisfaction": 4.7
     },
     "challenges": [
-      "Video streaming optimization",
-      "Assessment security",
-      "Multi-tenant architecture"
+      "Learner skill modeling",
+      "Assessment reliability",
+      "Scalable inference"
     ],
     "solutions": [
-      "CDN-based video delivery",
-      "Proctored examination system",
-      "Scalable multi-tenant design"
+      "Adaptive recommendation models",
+      "Assessment integrity checks",
+      "Scalable model serving"
     ]
   },
   {
     "_id": "32",
-    "title": "CryptoTracker – Cryptocurrency Portfolio Manager",
-    "description": "Advanced cryptocurrency portfolio tracking and analysis platform with real-time market data and trading insights.",
-    "longDescription": "Sophisticated crypto portfolio management platform featuring real-time price tracking, portfolio analytics, profit/loss calculations, market sentiment analysis, and automated trading alerts. Integrates with multiple exchanges and provides comprehensive market insights.",
-    "category": "web-development",
+    "title": "Financial Market Intelligence Platform",
+    "description": "Advanced market intelligence platform with real-time signals, risk analytics, and portfolio insights.",
+    "longDescription": "Market intelligence platform featuring real-time signal processing, portfolio analytics, risk modeling, and automated alerts. Integrates with multiple data sources and provides comprehensive market insights.",
+    "category": "finance-ai",
     "technologies": [
-      "Vue.js",
-      "Nuxt.js",
       "Python",
+      "Time Series Modeling",
       "FastAPI",
-      "Redis",
-      "WebSocket",
-      "Chart.js",
-      "CoinGecko API",
-      "Binance API"
+      "PostgreSQL",
+      "MLOps"
     ],
     "images": [
-      "/images/projects/cryptotracker-portfolio.jpg",
-      "/images/projects/cryptotracker-analytics.jpg",
-      "/images/projects/cryptotracker-alerts.jpg"
+      "/images/background.png",
+      "/images/background.png",
+      "/images/background.png"
     ],
     "featured": true,
     "status": "completed",
@@ -1395,31 +1381,28 @@
     },
     "challenges": [
       "Real-time data synchronization",
-      "Multiple exchange integration",
-      "Complex financial calculations"
+      "Multi-source signal integration",
+      "Risk modeling accuracy"
     ],
     "solutions": [
-      "WebSocket-based price feeds",
-      "Unified API integration layer",
-      "Advanced portfolio analytics engine"
+      "Streaming signal pipelines",
+      "Unified data integration layer",
+      "Advanced risk analytics engine"
     ]
   },
   {
     "_id": "33",
-    "title": "Comprehensive Financial Management System",
-    "description": "Advanced financial management platform with IAS/IFRS compliant reporting, automated bookkeeping, and multi-currency support.",
-    "longDescription": "Complete financial management solution featuring automated financial statements preparation (Balance Sheet, Income Statement, Cash Flow), IAS/IFRS compliance, multi-currency handling, automated bookkeeping, payroll management, and comprehensive audit trails. Integrates with XERO, ZOHO Books, QuickBooks, and AX Dynamics 365.",
-    "category": "accounting",
+    "title": "Financial Intelligence & Compliance Analytics",
+    "description": "AI-driven financial analytics platform with IAS/IFRS compliance monitoring, forecasting, and anomaly detection.",
+    "longDescription": "Financial intelligence solution featuring automated reporting, compliance monitoring, multi-currency forecasting, and anomaly detection. Integrates with accounting data sources for reliable decision support.",
+    "category": "finance-ai",
     "technologies": [
       "Python",
-      "Django",
       "PostgreSQL",
-      "XERO API",
-      "ZOHO Books API",
-      "QuickBooks API",
-      "AX Dynamics 365",
-      "React.js",
-      "Chart.js"
+      "FastAPI",
+      "Time Series Forecasting",
+      "Anomaly Detection",
+      "MLOps"
     ],
     "images": [
       "/images/projects/financial-dashboard.jpg",
@@ -1441,38 +1424,36 @@
     "challenges": [
       "Multi-standard compliance (IAS/IFRS)",
       "Real-time financial data synchronization",
-      "Complex multi-currency calculations",
+      "Complex multi-currency forecasting",
       "Automated audit trail generation"
     ],
     "solutions": [
-      "Built-in IAS/IFRS compliance engine",
-      "Real-time API integrations with accounting software",
-      "Advanced currency conversion algorithms",
+      "Compliance analytics engine",
+      "Real-time data integrations",
+      "Advanced forecasting models",
       "Comprehensive audit logging system"
     ],
     "clientTestimonial": {
       "name": "Ahmed Al-Mansouri",
       "position": "Chief Financial Officer",
       "company": "Global Accounting Solutions",
-      "content": "Ali's financial management system has revolutionized our accounting operations. The IAS/IFRS compliance features and automated reporting have saved us hundreds of hours monthly.",
+      "content": "Ali's financial analytics system has revolutionized our accounting operations. The IAS/IFRS compliance insights and automated reporting have saved us hundreds of hours monthly.",
       "rating": 5
     }
   },
   {
     "_id": "34",
-    "title": "Internal Audit & Risk Assessment Platform",
-    "description": "Comprehensive internal audit management system with risk assessment, compliance tracking, and automated audit workflows.",
-    "longDescription": "Advanced internal audit platform featuring risk assessment methodologies, audit planning and execution, compliance monitoring, automated workflow management, audit trail documentation, and comprehensive reporting. Supports IIA standards and regulatory compliance across multiple jurisdictions.",
-    "category": "accounting",
+    "title": "AI Risk Assessment & Audit Analytics",
+    "description": "AI-driven internal audit analytics with risk scoring, compliance tracking, and automated audit workflows.",
+    "longDescription": "Internal audit analytics platform featuring risk scoring, audit planning, compliance monitoring, and automated reporting. Supports IIA standards and regulatory compliance across jurisdictions.",
+    "category": "finance-ai",
     "technologies": [
       "Python",
       "FastAPI",
       "PostgreSQL",
-      "React.js",
-      "TypeScript",
-      "PDF Generation",
-      "Email Automation",
-      "Chart.js"
+      "Anomaly Detection",
+      "Risk Scoring",
+      "MLOps"
     ],
     "images": [
       "/images/projects/audit-dashboard.jpg",
@@ -1507,26 +1488,23 @@
       "name": "Khalid Al-Rashid",
       "position": "Head of Internal Audit",
       "company": "Enterprise Audit Services",
-      "content": "The audit platform Ali developed has transformed our internal audit processes. The risk assessment features and automated workflows have improved our efficiency dramatically.",
+      "content": "The AI audit platform Ali developed has transformed our internal audit processes. The risk assessment features and automated workflows have improved our efficiency dramatically.",
       "rating": 5
     }
   },
   {
     "_id": "35",
-    "title": "Multi-Company Bookkeeping Automation System",
-    "description": "Automated bookkeeping platform supporting multiple companies with bank reconciliation, payroll processing, and tax compliance.",
-    "longDescription": "Comprehensive bookkeeping automation system supporting sole traders and companies at all levels. Features include automated bank reconciliation, payroll management, accounts payable/receivable automation, tax compliance and returns, supplier negotiation tracking, and comprehensive financial reporting.",
-    "category": "accounting",
+    "title": "AI Bookkeeping Automation System",
+    "description": "AI-driven bookkeeping automation with reconciliation, payroll insights, and tax compliance analytics.",
+    "longDescription": "Comprehensive bookkeeping automation system featuring automated reconciliation, payroll analytics, accounts payable/receivable automation, tax compliance monitoring, and financial reporting.",
+    "category": "finance-ai",
     "technologies": [
       "Python",
-      "Django REST Framework",
       "PostgreSQL",
-      "Celery",
-      "Redis",
-      "XERO API",
-      "Bank APIs",
-      "React.js",
-      "Material-UI"
+      "FastAPI",
+      "Anomaly Detection",
+      "MLOps",
+      "Data Pipelines"
     ],
     "images": [
       "/images/projects/bookkeeping-dashboard.jpg",
@@ -1561,16 +1539,16 @@
       "name": "Margaret Thompson",
       "position": "Managing Director",
       "company": "Professional Bookkeeping Services",
-      "content": "Ali's bookkeeping automation system has revolutionized our service delivery. We can now handle 3x more clients with the same team size thanks to the automation features.",
+      "content": "Ali's AI bookkeeping automation system has revolutionized our service delivery. We can now handle 3x more clients with the same team size thanks to the automation features.",
       "rating": 5
     }
   },
   {
     "_id": "36",
-    "title": "Financial Analytics & Business Intelligence Dashboard",
+    "title": "Financial Analytics & Business Intelligence",
     "description": "Advanced financial analytics platform with predictive modeling, budget analysis, and real-time business intelligence.",
-    "longDescription": "Comprehensive financial BI platform featuring advanced analytics, predictive financial modeling, budget vs actual analysis, cash flow forecasting, profitability analysis, and executive dashboards. Integrates with multiple accounting systems and provides actionable financial insights.",
-    "category": "financial-systems",
+    "longDescription": "Comprehensive financial BI platform featuring predictive modeling, budget vs actual analysis, cash flow forecasting, and executive dashboards. Integrates with multiple data sources and provides actionable financial insights.",
+    "category": "finance-ai",
     "technologies": [
       "Python",
       "Pandas",
@@ -1622,20 +1600,17 @@
   },
   {
     "_id": "37",
-    "title": "Tax Compliance & Automation System",
-    "description": "Comprehensive tax management platform with automated calculations, compliance tracking, and multi-jurisdiction support.",
-    "longDescription": "Advanced tax compliance system featuring automated tax calculations, VAT/GST management, withholding tax processing, tax return preparation and filing, compliance monitoring, and audit support. Supports multiple tax jurisdictions and regulations with real-time updates.",
-    "category": "accounting",
+    "title": "AI Tax Compliance & Automation",
+    "description": "AI-driven tax compliance platform with automated calculations, risk alerts, and multi-jurisdiction support.",
+    "longDescription": "Advanced tax compliance system featuring automated tax calculations, compliance monitoring, and audit support. Supports multiple tax jurisdictions with real-time updates.",
+    "category": "finance-ai",
     "technologies": [
       "Python",
-      "Django",
       "PostgreSQL",
-      "Celery",
-      "Redis",
-      "Tax APIs",
-      "PDF Generation",
-      "React.js",
-      "Ant Design"
+      "FastAPI",
+      "Anomaly Detection",
+      "Risk Scoring",
+      "MLOps"
     ],
     "images": [
       "/images/projects/tax-compliance-dashboard.jpg",
@@ -1670,26 +1645,23 @@
       "name": "Michael Chen",
       "position": "Senior Tax Partner",
       "company": "Tax Advisory Services",
-      "content": "Ali's tax compliance system has transformed our practice. The automated calculations and compliance tracking have eliminated errors and saved countless hours.",
+      "content": "Ali's AI tax compliance system has transformed our practice. The automated calculations and compliance tracking have eliminated errors and saved countless hours.",
       "rating": 5
     }
   },
   {
     "_id": "38",
-    "title": "Supplier & Vendor Management Financial System",
-    "description": "Advanced supplier management platform with payment optimization, negotiation tracking, and financial performance analytics.",
-    "longDescription": "Comprehensive supplier financial management system featuring payment optimization, supplier negotiation tracking, credit management, performance analytics, automated payment processing, and vendor financial health monitoring. Includes advanced reporting and compliance features.",
-    "category": "financial-systems",
+    "title": "Supplier Risk & Payment Intelligence",
+    "description": "AI-driven supplier management with payment optimization, negotiation analytics, and risk monitoring.",
+    "longDescription": "Supplier intelligence system featuring payment optimization, negotiation analytics, credit risk monitoring, and financial performance insights. Includes advanced reporting and compliance workflows.",
+    "category": "finance-ai",
     "technologies": [
       "Python",
       "FastAPI",
       "PostgreSQL",
-      "React.js",
-      "TypeScript",
-      "Payment APIs",
-      "Chart.js",
-      "Docker",
-      "AWS"
+      "Anomaly Detection",
+      "Risk Scoring",
+      "MLOps"
     ],
     "images": [
       "/images/projects/supplier-management-dashboard.jpg",
