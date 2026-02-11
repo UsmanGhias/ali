@@ -11,7 +11,7 @@ export const userData: User = {
   location: 'Pakistan',
   phone: '+923126912440', // Pakistan number
   phoneSecondary: '+92126912440', // Pakistan WhatsApp
-  website: '#',
+  website: 'https://codcrafters.org',
   avatar: '/images/me.png',
   resume: '/resume.pdf',
   socialLinks: {
@@ -20,7 +20,7 @@ export const userData: User = {
     facebook: '#',
     instagram: '#',
     youtube: '#',
-    whatsapp: '#',
+    whatsapp: '+923126912440',
   },
 }
 
@@ -551,7 +551,7 @@ export const stats = [
   { value: '22+', label: 'Happy Clients' },
   { value: '20+', label: 'Countries Served' },
   { value: '5/5', label: 'Client Satisfaction' },
-  { value: '5.2', label: 'Years Experience' },
+  { value: '4+', label: 'Years Experience' },
   { value: '100%', label: 'Job Success Rate' }
 ]
 
@@ -562,7 +562,7 @@ export const caseStudies = [
     subtitle: "Operational Intelligence for Healthcare Delivery",
     description: "A healthcare analytics platform that improves patient flow, resource planning, and operational efficiency through predictive modeling.",
     thumbnail: "/images/case-studies/hms-thumbnail.png",
-    pdf: "/case-studies/HMS-By-CODCrafters.pdf",
+    pdf: "/case-studies/HMS-CODCrafters.pdf",
     technologies: ["Python", "PyTorch", "PostgreSQL", "FastAPI", "MLflow"],
     features: [
       "Patient Flow Forecasting",
@@ -618,7 +618,7 @@ export const caseStudies = [
     subtitle: "Revenue and Occupancy Intelligence",
     description: "A hospitality analytics platform designed to forecast demand, optimize pricing, and improve occupancy planning.",
     thumbnail: "/images/case-studies/hotel-thumbnail.png",
-    pdf: "/case-studies/Hotel-Management-System.pdf",
+    pdf: "/case-studies/Hotel-Management-CODCrafters.pdf",
     technologies: ["Python", "Time Series Forecasting", "PostgreSQL", "FastAPI"],
     features: [
       "Occupancy Forecasting",
@@ -645,29 +645,29 @@ export const caseStudies = [
 export const additionalCaseStudies = [
   {
     id: 4,
-    title: "AI Systems Portfolio",
-    subtitle: "Applied Machine Learning Case Studies",
-    description: "Portfolio of applied AI/ML systems including predictive analytics, automation, and decision support.",
-    pdf: "/case-studies/AI-Systems-Portfolio.pdf",
-    technologies: ["Python", "Scikit-learn", "FastAPI", "PostgreSQL"],
-    category: "AI Systems"
+    title: "WordPress Portfolio",
+    subtitle: "Professional WordPress Development Showcase",
+    description: "Comprehensive WordPress development portfolio showcasing custom themes, plugins, and e-commerce solutions.",
+    pdf: "/case-studies/Ali-Wordpress-Portfolio.pdf",
+    technologies: ["WordPress", "PHP", "MySQL", "JavaScript", "CSS"],
+    category: "Web Development"
   },
   {
     id: 5,
-    title: "Retail Intelligence Portfolio",
-    subtitle: "Demand Forecasting & Personalization",
-    description: "Retail AI portfolio featuring demand forecasting, personalization, and operational analytics.",
-    pdf: "/case-studies/Retail-AI-Portfolio.pdf",
-    technologies: ["Python", "TensorFlow", "Feature Engineering", "MLOps"],
-    category: "Retail AI"
+    title: "Shopify Portfolio",
+    subtitle: "E-commerce Solutions & Store Development",
+    description: "Professional Shopify development portfolio featuring custom themes, apps, and e-commerce optimization.",
+    pdf: "/case-studies/Ali-Shopify-Developer-Portfolio.pdf",
+    technologies: ["Shopify", "Liquid", "JavaScript", "CSS", "API Integration"],
+    category: "E-commerce"
   },
   {
     id: 6,
-    title: "MLOps & Deployment Portfolio",
-    subtitle: "Production-Grade AI Delivery",
-    description: "Portfolio showcasing model deployment, monitoring, and scalable inference workflows.",
-    pdf: "/case-studies/MLOps-Portfolio.pdf",
-    technologies: ["Docker", "Kubernetes", "MLflow", "FastAPI"],
-    category: "MLOps"
+    title: "Odoo  Portfolio",
+    subtitle: "Enterprise Resource Planning Solutions",
+    description: "Comprehensive Odoo development portfolio showcasing custom modules, ERP implementations, and business solutions.",
+    pdf: "/case-studies/Ali-Odoo-Developer-Portfolio.pdf",
+    technologies: ["Odoo", "Python", "PostgreSQL", "XML", "OWL", "JavaScript"],
+    category: "ERP Development"
   }
 ] 

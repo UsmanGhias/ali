@@ -27,9 +27,8 @@ function TimelineItem({ item, type, index }: TimelineItemProps) {
     <div className={`flex ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'} items-center mb-8`}>
       {/* Icon */}
       <div className="hidden md:flex items-center mx-8">
-        <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
-          isExperience ? 'bg-primary text-primary-foreground' : 'bg-accent text-white'
-        }`}>
+        <div className={`w-12 h-12 rounded-full flex items-center justify-center ${isExperience ? 'bg-primary text-primary-foreground' : 'bg-accent text-white'
+          }`}>
           {isExperience ? <Briefcase size={20} /> : <GraduationCap size={20} />}
         </div>
       </div>
@@ -56,14 +55,14 @@ function TimelineItem({ item, type, index }: TimelineItemProps) {
                 </p>
               )}
             </div>
-            
+
             <div className={`text-sm text-foreground/60 ${index % 2 === 0 ? 'text-right' : 'text-left'}`}>
               <div className="flex items-center space-x-1">
                 <Calendar size={14} />
                 <span>
                   {formatDate(item.startDate)} - {
-                    item.current ? 'Present' : 
-                    item.endDate ? formatDate(item.endDate) : 'Present'
+                    item.current ? 'Present' :
+                      item.endDate ? formatDate(item.endDate) : 'Present'
                   }
                 </span>
               </div>
@@ -155,7 +154,7 @@ export function ExperienceSection() {
             <Briefcase className="text-primary" />
             <span>Professional Experience</span>
           </h3>
-          
+
           <div className="space-y-6 mb-12">
             {experiences.map((exp, index) => (
               <TimelineItem
@@ -175,7 +174,7 @@ export function ExperienceSection() {
             <GraduationCap className="text-accent" />
             <span>Education</span>
           </h3>
-          
+
           <div className="space-y-6">
             {education.map((edu, index) => (
               <TimelineItem
@@ -198,7 +197,7 @@ export function ExperienceSection() {
           </div>
           <div className="card p-6">
             <div className="text-3xl font-bold gradient-text mb-2">
-              5.1+
+              4+
             </div>
             <div className="text-foreground/60">Years Experience</div>
           </div>
