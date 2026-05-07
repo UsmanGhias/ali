@@ -36,32 +36,32 @@ export function HeroSection() {
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="space-y-6"
+            className="space-y-8"
           >
-            <div className="space-y-2">
+            <div className="space-y-4">
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.6 }}
-                className="text-lg text-foreground/80"
+                className="text-base text-muted-foreground font-medium"
               >
-                Hi, I'm
+                👋 Hello, I'm
               </motion.p>
 
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.6 }}
-                className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold gradient-text"
+                className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold"
               >
-                {settings.name}
+                <span className="gradient-text">{settings.name}</span>
               </motion.h1>
 
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6, duration: 0.6 }}
-                className="text-2xl md:text-3xl lg:text-4xl font-semibold text-foreground/90 min-h-[80px]"
+                className="text-xl md:text-2xl lg:text-3xl font-medium text-foreground/80 min-h-[60px]"
               >
                 <TypeAnimation
                   sequence={[
@@ -91,25 +91,24 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.6 }}
-              className="text-lg text-foreground/70 max-w-2xl leading-relaxed"
+              className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed"
             >
               Senior AI/ML engineer focused on end-to-end model development, deployment, and intelligent automation.
               Experienced in data pipelines, predictive analytics, NLP, and computer vision for production systems.
-
             </motion.p>
 
-            {/* Upwork Badge - Floating animated badge below description */}
+            {/* Upwork Badge */}
             <UpworkBadge variant="hero" />
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1, duration: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-wrap gap-4"
             >
               <Link
                 href="#projects"
-                className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all duration-300 glow-hover"
+                className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30"
                 onClick={handleProjectsClick}
               >
                 View Projects
@@ -117,33 +116,10 @@ export function HeroSection() {
               </Link>
 
               <Link
-                href="#"
-                target="_blank"
-                className="inline-flex items-center justify-center px-8 py-4 border border-border bg-background hover:bg-accent/10 rounded-lg font-semibold transition-all duration-300"
+                href="#contact"
+                className="inline-flex items-center justify-center px-8 py-4 border-2 border-border bg-background hover:bg-accent/50 rounded-xl font-semibold transition-all duration-300"
               >
-                Visit Site
-              </Link>
-
-              <Link
-                href="#"
-                target="_blank"
-                className="relative inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-green-600 to-green-500 text-white rounded-lg font-semibold hover:from-green-700 hover:to-green-600 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-green-500/50 group overflow-hidden"
-              >
-                {/* Animated background effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-green-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-
-                {/* Pulse animation ring */}
-                <div className="absolute inset-0 rounded-lg bg-green-400 opacity-75 animate-ping"></div>
-                <div className="absolute inset-0 rounded-lg bg-green-500 opacity-50"></div>
-
-                {/* Content */}
-                <div className="relative flex items-center gap-2">
-                  <MessageCircle className="h-5 w-5 animate-bounce" />
-                  <span>WhatsApp</span>
-                  <span title="Business Verified">
-                    <CheckCircle2 className="h-5 w-5 text-white fill-blue-500" />
-                  </span>
-                </div>
+                Get in Touch
               </Link>
             </motion.div>
 
@@ -152,46 +128,19 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.2, duration: 0.6 }}
-              className="space-y-4"
+              className="grid grid-cols-3 gap-6 pt-8"
             >
-              {/* Portfolio Last Updated Badge */}
-              {settings.portfolioLastUpdated && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1.4, duration: 0.6 }}
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 rounded-full px-4 py-2 text-sm font-medium"
-                >
-                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                  <span className="text-foreground/80">Portfolio updated</span>
-                  <span className="text-primary font-semibold">
-                    {new Date(settings.portfolioLastUpdated).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric'
-                    })}
-                  </span>
-                </motion.div>
-              )}
-
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-6 pt-4 border-t border-border/50">
-                <div className="text-center">
-                  <div className="text-3xl font-bold gradient-text">50+</div>
-                  <div className="text-sm text-foreground/60">Projects</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold gradient-text">22+</div>
-                  <div className="text-sm text-foreground/60">Happy Clients</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold gradient-text">3+</div>
-                  <div className="text-sm text-foreground/60">Years Experience</div>
-                </div>
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-bold gradient-text">50+</div>
+                <div className="text-sm text-muted-foreground mt-1">Projects</div>
               </div>
-
-              {/* Inline Upwork Badge below statistics */}
-              <div className="flex justify-center pt-4">
-                <UpworkBadge variant="inline" />
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-bold gradient-text">22+</div>
+                <div className="text-sm text-muted-foreground mt-1">Happy Clients</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-bold gradient-text">3+</div>
+                <div className="text-sm text-muted-foreground mt-1">Years Experience</div>
               </div>
             </motion.div>
           </motion.div>
@@ -204,12 +153,12 @@ export function HeroSection() {
             className="relative"
           >
             <div className="relative w-full max-w-lg mx-auto">
-              {/* Decorative elements */}
-              <div className="absolute -top-4 -left-4 w-24 h-24 bg-primary/20 rounded-full blur-xl"></div>
-              <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-accent/20 rounded-full blur-xl"></div>
+              {/* Decorative gradient orbs */}
+              <div className="absolute -top-8 -left-8 w-32 h-32 bg-primary/30 rounded-full blur-3xl animate-pulse"></div>
+              <div className="absolute -bottom-8 -right-8 w-40 h-40 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-300"></div>
 
-              {/* Main image */}
-              <div className="relative z-10 rounded-2xl overflow-hidden glow">
+              {/* Main image container */}
+              <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl shadow-primary/20 border border-border/50">
                 <Image
                   src={settings.heroImage}
                   alt={settings.name}
@@ -220,25 +169,25 @@ export function HeroSection() {
                 />
               </div>
 
-              {/* Floating badges - Only keeping the top two best ones */}
+              {/* Floating badges */}
               <motion.div
                 animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="absolute -left-8 top-8 bg-card border border-border rounded-lg p-3 shadow-lg"
+                transition={{ duration: 3, repeat: Infinity }}
+                className="absolute -left-6 top-12 glass rounded-2xl p-4 shadow-xl"
               >
-                <Database className="w-6 h-6 text-primary mb-2" />
-                <div className="text-sm font-semibold">AI/ML</div>
-                <div className="text-xs text-foreground/60">Expert</div>
+                <Database className="w-8 h-8 text-primary mb-2" />
+                <div className="text-sm font-bold">AI/ML</div>
+                <div className="text-xs text-muted-foreground">Expert</div>
               </motion.div>
 
               <motion.div
                 animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-                className="absolute -right-8 top-16 bg-card border border-border rounded-lg p-3 shadow-lg"
+                transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
+                className="absolute -right-6 bottom-24 glass rounded-2xl p-4 shadow-xl"
               >
-                <GraduationCap className="w-6 h-6 text-accent mb-2" />
-                <div className="text-sm font-semibold">AI Engineer</div>
-                <div className="text-xs text-foreground/60">Student</div>
+                <GraduationCap className="w-8 h-8 text-purple-500 mb-2" />
+                <div className="text-sm font-bold">Student</div>
+                <div className="text-xs text-muted-foreground">AI Engineer</div>
               </motion.div>
             </div>
           </motion.div>

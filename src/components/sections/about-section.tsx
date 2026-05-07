@@ -21,97 +21,38 @@ export function AboutSection() {
 
   return (
     <section id="about" className="section-padding relative overflow-hidden">
-      <NeuronsBackground className="absolute inset-0 z-0" />
-      <div className="container mx-auto container-padding">
+      <NeuronsBackground className="absolute inset-0 z-0 opacity-30" />
+      <div className="container mx-auto container-padding relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-section-title gradient-text mb-4">About Me</h2>
-          <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-section-title gradient-text mb-4"
+          >
+            About Me
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-lg text-muted-foreground max-w-2xl mx-auto"
+          >
             Get to know more about my journey, skills, and passion for creating innovative solutions
-          </p>
+          </motion.p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Content */}
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-2xl font-bold mb-4">Hello! I'm {userData.name}</h3>
-              <p className="text-foreground/80 leading-relaxed mb-6">
-                {userData.bio}
-              </p>
-              <p className="text-foreground/80 leading-relaxed">
-                I specialize in building AI/ML systems, from data pipelines and feature engineering to model deployment and monitoring.
-                My passion lies in solving complex problems through intelligent automation and reliable decision support.
-              </p>
-            </div>
-
-            {/* Contact Info */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="flex items-center space-x-3">
-                <MapPin className="w-5 h-5 text-primary" />
-                <span className="text-foreground/80">{userData.location}</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Phone className="w-5 h-5 text-primary" />
-                <span className="text-foreground/80">{userData.phoneSecondary}</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Mail className="w-5 h-5 text-primary" />
-                <span className="text-foreground/80">{userData.email}</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Calendar className="w-5 h-5 text-primary" />
-                <span className="text-foreground/80">Available for projects</span>
-              </div>
-            </div>
-
-            {/* Achievements */}
-            <div className="grid grid-cols-2 gap-4 pt-6 border-t border-border/50">
-              {/* Resume Last Updated */}
-              {settings.resumeLastUpdated && (
-                <div className="col-span-2">
-                  <div className="flex items-center justify-center gap-2 bg-card border border-border rounded-lg p-3">
-                    <Calendar className="w-4 h-4 text-primary" />
-                    <span className="text-sm text-foreground/70">Resume last updated:</span>
-                    <span className="text-sm font-semibold">{new Date(settings.resumeLastUpdated as any).toLocaleDateString()}</span>
-                  </div>
-                </div>
-              )}
-              <div className="flex items-center space-x-3">
-                <GraduationCap className="w-5 h-5 text-accent" />
-                <div>
-                  <div className="font-semibold">BS Software Engineering</div>
-                  <div className="text-sm text-foreground/60">PUCIT Graduate</div>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Award className="w-5 h-5 text-accent" />
-                <div>
-                  <div className="font-semibold">AI Research Project</div>
-                  <div className="text-sm text-foreground/60">Deep Learning Framework</div>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Users className="w-5 h-5 text-accent" />
-                <div>
-                  <div className="font-semibold">Software Engineer</div>
-                  <div className="text-sm text-foreground/60">Tech Startup</div>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Code className="w-5 h-5 text-accent" />
-                <div>
-                  <div className="font-semibold">Top Rated Professional</div>
-                  <div className="text-sm text-foreground/60">100% Job Success</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Image & Stats */}
-          <div className="space-y-8">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="space-y-8"
+          >
             {/* Profile Image */}
-            <div className="relative">
-              <div className="relative w-80 h-80 mx-auto rounded-2xl overflow-hidden glow">
+            <div className="relative mx-auto lg:mx-0 w-fit">
+              <div className="relative w-80 h-80 rounded-3xl overflow-hidden shadow-2xl shadow-primary/20 border-2 border-border/50">
                 <Image
                   src={settings.aboutImage}
                   alt="Ali Raza - About"
@@ -120,43 +61,127 @@ export function AboutSection() {
                 />
               </div>
 
-              {/* Floating Stats */}
-              <div className="absolute -top-4 -left-4 bg-card border border-border rounded-lg p-4 shadow-lg">
-                <Globe className="w-6 h-6 text-primary mb-2" />
-                <div className="text-sm font-semibold">ML Systems</div>
-                <div className="text-xs text-foreground/60">Engineer</div>
-              </div>
+              {/* Floating Stats Cards */}
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 3, repeat: Infinity }}
+                className="absolute -top-6 -right-6 glass rounded-2xl p-4 shadow-xl"
+              >
+                <Globe className="w-7 h-7 text-primary mb-2" />
+                <div className="text-sm font-bold">ML Systems</div>
+                <div className="text-xs text-muted-foreground">Engineer</div>
+              </motion.div>
 
-              <div className="absolute top-1/2 -right-4 bg-card border border-border rounded-lg p-4 shadow-lg">
-                <Database className="w-6 h-6 text-accent mb-2" />
-                <div className="text-sm font-semibold">MLOps</div>
-                <div className="text-xs text-foreground/60">Deployment</div>
-              </div>
-
-              <div className="absolute -bottom-4 -left-4 bg-card border border-border rounded-lg p-4 shadow-lg">
-                <Brain className="w-6 h-6 text-primary mb-2" />
-                <div className="text-sm font-semibold">AI & ML</div>
-                <div className="text-xs text-foreground/60">Enthusiast</div>
-              </div>
+              <motion.div
+                animate={{ y: [0, 8, 0] }}
+                transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
+                className="absolute -bottom-6 -left-6 glass rounded-2xl p-4 shadow-xl"
+              >
+                <Brain className="w-7 h-7 text-purple-500 mb-2" />
+                <div className="text-sm font-bold">AI & ML</div>
+                <div className="text-xs text-muted-foreground">Enthusiast</div>
+              </motion.div>
             </div>
 
-            {/* Statistics */}
+            {/* Statistics Grid */}
             <div className="grid grid-cols-2 gap-4">
               {stats.slice(0, 4).map((stat, index) => (
-                <div
+                <motion.div
                   key={stat.label}
-                  className="text-center p-4 card hover:shadow-lg transition-shadow"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="text-center p-6 card"
                 >
-                  <div className="text-2xl font-bold gradient-text mb-1">
+                  <div className="text-3xl font-bold gradient-text mb-2">
                     {stat.value}
                   </div>
-                  <div className="text-sm text-foreground/60">
+                  <div className="text-sm text-muted-foreground">
                     {stat.label}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
+
+          {/* Content */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="space-y-6"
+          >
+            <div className="space-y-4">
+              <h3 className="text-3xl font-bold">Hello! I'm {userData.name}</h3>
+              <p className="text-muted-foreground leading-relaxed text-lg">
+                {userData.bio}
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                I specialize in building AI/ML systems, from data pipelines and feature engineering to model deployment and monitoring.
+                My passion lies in solving complex problems through intelligent automation and reliable decision support.
+              </p>
+            </div>
+
+            {/* Contact Info Cards */}
+            <div className="grid sm:grid-cols-2 gap-3">
+              <div className="flex items-center space-x-3 p-4 card">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <MapPin className="w-5 h-5 text-primary" />
+                </div>
+                <span className="text-sm font-medium">{userData.location}</span>
+              </div>
+              <div className="flex items-center space-x-3 p-4 card">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Phone className="w-5 h-5 text-primary" />
+                </div>
+                <span className="text-sm font-medium">{userData.phoneSecondary}</span>
+              </div>
+              <div className="flex items-center space-x-3 p-4 card">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Mail className="w-5 h-5 text-primary" />
+                </div>
+                <span className="text-sm font-medium">{userData.email}</span>
+              </div>
+              <div className="flex items-center space-x-3 p-4 card">
+                <div className="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center">
+                  <Calendar className="w-5 h-5 text-green-500" />
+                </div>
+                <span className="text-sm font-medium">Available for projects</span>
+              </div>
+            </div>
+
+            {/* Achievements */}
+            <div className="grid grid-cols-2 gap-4 pt-4">
+              <div className="flex items-start space-x-3 p-4 card">
+                <GraduationCap className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+                <div>
+                  <div className="font-semibold text-sm">BS Software Engineering</div>
+                  <div className="text-xs text-muted-foreground">PUCIT Graduate</div>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3 p-4 card">
+                <Award className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+                <div>
+                  <div className="font-semibold text-sm">AI Research Project</div>
+                  <div className="text-xs text-muted-foreground">Deep Learning Framework</div>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3 p-4 card">
+                <Users className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+                <div>
+                  <div className="font-semibold text-sm">Software Engineer</div>
+                  <div className="text-xs text-muted-foreground">Tech Startup</div>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3 p-4 card">
+                <Code className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+                <div>
+                  <div className="font-semibold text-sm">Top Rated Professional</div>
+                  <div className="text-xs text-muted-foreground">100% Job Success</div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

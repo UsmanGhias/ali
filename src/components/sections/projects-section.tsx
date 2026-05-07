@@ -135,87 +135,104 @@ export function ProjectsSection({ initialProjects = [] }: ProjectsSectionProps) 
 
         {/* Projects Grid */}
         {filteredProjects.length > 0 ? (
-          <div className="bg-card border border-border rounded-xl p-6 max-h-[600px] overflow-y-auto">
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredProjects.map((project, index) => (
-                <div
-                  key={project._id || project.title}
-                  className="project-card card overflow-hidden group cursor-pointer hover:shadow-xl transition-all duration-300"
-                  onClick={() => handleProjectClick(project)}
-                >
-                  {/* Project Header with Gradient Background */}
-                  <div className="relative h-52 overflow-hidden bg-gradient-to-br from-primary/20 via-primary/10 to-secondary/20 flex items-center justify-center">
-                    <div className="text-center p-6">
-                      <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
-                        <span className="text-2xl font-bold text-white">
-                          {project.title.charAt(0)}
-                        </span>
-                      </div>
-                      <div className="text-sm text-foreground/60 uppercase tracking-wider font-medium">
-                        {project.category.replace('-', ' ')}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                key={project._id || project.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="image-card bg-card border border-border/50 shadow-lg"
+                onClick={() => handleProjectClick(project)}
+              >
+                {/* Project Image/Visual */}
+                <div className="relative h-64 bg-gradient-to-br from-primary/20 via-purple-500/10 to-primary/20 overflow-hidden">
+                  {project.images && project.images.length > 0 ? (
+                    <Image
+                      src={project.images[0]}
+                      alt={project.title}
+                      fill
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="text-center">
+                        <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center shadow-xl">
+                          <span className="text-3xl font-bold text-white">
+                            {project.title.charAt(0)}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  </div>
+                  )}
 
-                  {/* Project Content */}
-                  <div className="p-6">
-                    <div className="flex items-start justify-between mb-3">
-                      <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
+                  {/* Overlay */}
+                  <div className="image-card-overlay flex items-end p-6">
+                    <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                      <div className="flex gap-2 mb-3">
+                        <span className={`px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm ${
+                          project.status === 'completed'
+                            ? 'bg-green-500/90 text-white'
+                            : project.status === 'in-progress'
+                            ? 'bg-yellow-500/90 text-white'
+                            : 'bg-gray-500/90 text-white'
+                        }`}>
+                          {project.status.replace('-', ' ')}
+                        </span>
+                        {project.featured && (
+                          <span className="px-3 py-1 bg-primary/90 backdrop-blur-sm text-white text-xs rounded-full font-semibold">
+                            ⭐ Featured
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-xl font-bold text-white mb-2">
                         {project.title}
                       </h3>
-                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${project.status === 'completed' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
-                          project.status === 'in-progress' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' :
-                            'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400'
-                        }`}>
-                        {project.status.replace('-', ' ')}
-                      </span>
-                    </div>
-
-                    <p className="text-foreground/70 text-sm mb-4 line-clamp-3">
-                      {project.description}
-                    </p>
-
-                    {/* Technologies */}
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.technologies.slice(0, 3).map((tech, techIndex) => (
-                        <span
-                          key={techIndex}
-                          className="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full font-medium"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 3 && (
-                        <span className="px-2 py-1 bg-accent text-foreground/60 text-xs rounded-full font-medium">
-                          +{project.technologies.length - 3} more
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Project Meta */}
-                    <div className="flex items-center justify-between text-sm text-foreground/60">
-                      <div className="flex items-center space-x-4">
-                        {project.client && (
-                          <span className="flex items-center">
-                            <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                            {project.client}
+                      <p className="text-sm text-white/90 line-clamp-2 mb-3">
+                        {project.description}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {project.technologies.slice(0, 3).map((tech, techIndex) => (
+                          <span
+                            key={techIndex}
+                            className="px-2 py-1 bg-white/20 backdrop-blur-sm text-white text-xs rounded-lg font-medium"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.technologies.length > 3 && (
+                          <span className="px-2 py-1 bg-white/20 backdrop-blur-sm text-white text-xs rounded-lg font-medium">
+                            +{project.technologies.length - 3}
                           </span>
                         )}
-                        {project.featured && (
-                          <span className="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full font-medium">
-                            Featured
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-xs">
-                        {new Date(project.startDate).getFullYear()}
                       </div>
                     </div>
                   </div>
+
+                  {/* Category Badge */}
+                  <div className="absolute top-4 left-4 px-3 py-1 bg-white/90 dark:bg-black/90 backdrop-blur-sm rounded-full">
+                    <span className="text-xs font-semibold text-foreground uppercase tracking-wider">
+                      {project.category.replace('-', ' ')}
+                    </span>
+                  </div>
                 </div>
-              ))}
-            </div>
+
+                {/* Project Meta Info */}
+                <div className="p-6">
+                  <div className="flex items-center justify-between text-sm text-muted-foreground">
+                    {project.client && (
+                      <span className="flex items-center gap-2 font-medium">
+                        <span className="w-2 h-2 bg-primary rounded-full"></span>
+                        {project.client}
+                      </span>
+                    )}
+                    <span className="text-xs font-medium">
+                      {new Date(project.startDate).getFullYear()}
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
         ) : (
           <div className="text-center text-foreground/60 py-12">
