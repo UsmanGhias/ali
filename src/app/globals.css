@@ -133,15 +133,23 @@
 
   /* Modern card with image */
   .image-card {
-    @apply relative overflow-hidden rounded-2xl group cursor-pointer;
+    @apply relative overflow-hidden rounded-2xl cursor-pointer;
   }
 
   .image-card-overlay {
-    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500;
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 transition-all duration-500;
+  }
+
+  .image-card:hover .image-card-overlay {
+    @apply opacity-100;
   }
 
   .image-card img {
-    @apply transition-transform duration-700 group-hover:scale-110;
+    @apply transition-transform duration-700;
+  }
+
+  .image-card:hover img {
+    @apply scale-110;
   }
 
   /* Animated underline */

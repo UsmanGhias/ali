@@ -147,9 +147,9 @@ export function ProjectsSection({ initialProjects = [] }: ProjectsSectionProps) 
               >
                 {/* Project Image/Visual */}
                 <div className="relative h-64 bg-gradient-to-br from-primary/20 via-purple-500/10 to-primary/20 overflow-hidden">
-                  {project.image ? (
+                  {project.images && project.images.length > 0 ? (
                     <Image
-                      src={project.image}
+                      src={project.images[0]}
                       alt={project.title}
                       fill
                       className="object-cover"
