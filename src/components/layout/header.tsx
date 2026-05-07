@@ -42,29 +42,29 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-border ${isScrolled
-        ? 'bg-background/95 backdrop-blur-md shadow-sm'
-        : 'bg-background/80 backdrop-blur-sm'
-        }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-background/80 backdrop-blur-xl shadow-sm border-b border-border/50'
+          : 'bg-transparent'
+      }`}
     >
       <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center space-x-2 text-xl font-bold gradient-text"
+            className="flex items-center space-x-2 text-xl font-bold"
           >
-            <span>Ali</span>
-            <span className="text-accent">Raza</span>
+            <span className="gradient-text">Ali Raza</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navigation.map((item) => (
+          <div className="hidden md:flex items-center space-x-1">
+            {navigation.slice(0, 7).map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-foreground/80 hover:text-foreground transition-colors animated-underline"
+                className="px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-accent/50 rounded-lg transition-all duration-200"
                 onClick={() => {
                   const element = document.querySelector(item.href)
                   element?.scrollIntoView({ behavior: 'smooth' })
@@ -75,27 +75,18 @@ export function Header() {
             ))}
           </div>
 
-          {/* Social Links & Theme Toggle */}
-          <div className="hidden md:flex items-center space-x-4">
-            {socialLinks.map((link) => {
-              const Icon = link.icon
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-foreground/60 hover:text-foreground transition-colors"
-                  aria-label={link.name}
-                >
-                  <Icon size={20} />
-                </Link>
-              )
-            })}
+          {/* Actions */}
+          <div className="hidden md:flex items-center space-x-3">
+            <Link
+              href="#contact"
+              className="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-medium text-sm hover:bg-primary/90 transition-all duration-200 shadow-lg shadow-primary/20"
+            >
+              Contact Me
+            </Link>
 
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2 rounded-lg hover:bg-accent/10 transition-colors"
+              className="p-2 rounded-lg hover:bg-accent/50 transition-colors"
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
@@ -105,7 +96,7 @@ export function Header() {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-accent/10 transition-colors mr-2"
+            className="md:hidden p-2 rounded-lg hover:bg-accent/50 transition-colors"
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -114,13 +105,13 @@ export function Header() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden absolute top-16 left-0 right-0 bg-background/95 backdrop-blur-md border-b border-border">
-            <div className="px-4 py-6 space-y-4">
+          <div className="md:hidden absolute top-16 left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 shadow-xl">
+            <div className="px-4 py-6 space-y-2">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="block text-foreground/80 hover:text-foreground transition-colors py-2"
+                  className="block px-4 py-3 text-foreground/80 hover:text-foreground hover:bg-accent/50 rounded-lg transition-all duration-200 font-medium"
                   onClick={() => {
                     setIsOpen(false)
                     const element = document.querySelector(item.href)
@@ -131,28 +122,18 @@ export function Header() {
                 </Link>
               ))}
 
-              <div className="flex items-center justify-between pt-4 border-t border-border">
-                <div className="flex items-center space-x-4">
-                  {socialLinks.map((link) => {
-                    const Icon = link.icon
-                    return (
-                      <Link
-                        key={link.name}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-foreground/60 hover:text-foreground transition-colors"
-                        aria-label={link.name}
-                      >
-                        <Icon size={20} />
-                      </Link>
-                    )
-                  })}
-                </div>
+              <div className="flex items-center justify-between pt-4 border-t border-border/50 mt-4">
+                <Link
+                  href="#contact"
+                  className="flex-1 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium text-sm hover:bg-primary/90 transition-all duration-200 text-center"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Contact Me
+                </Link>
 
                 <button
                   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                  className="p-2 rounded-lg hover:bg-accent/10 transition-colors"
+                  className="ml-3 p-3 rounded-lg hover:bg-accent/50 transition-colors"
                   aria-label="Toggle theme"
                 >
                   {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
