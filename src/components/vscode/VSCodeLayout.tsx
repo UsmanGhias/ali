@@ -99,7 +99,7 @@ function FileIcon({ ext, color }: { ext: string; color: string }) {
 function ExplorerIcon({ active }: { active: boolean }) {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill={active ? '#ffffff' : '#858585'}>
-      <path d="M3 3h8v2H5v14h14v-6h2v8H3V3zm18 0v8h-2V6.414l-9.293 9.293-1.414-1.414L17.586 5H13V3h8z" />
+      <path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" />
     </svg>
   )
 }
