@@ -21,7 +21,7 @@ import { Analytics } from '@vercel/analytics/react'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Ali Raza - Senior AI/ML Engineer | Data Science & MLOps',
+    default: 'Ali Raza - Senior AI/ML Engineer | VS Code Portfolio',
     template: '%s | Ali Raza Portfolio'
   },
   description: 'Senior AI/ML Engineer delivering production-grade machine learning systems, predictive analytics, and intelligent automation. Serving global clients with end-to-end ML delivery and MLOps.',
@@ -94,7 +94,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="dark">
       <head>
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -103,7 +103,7 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content="#b5976e" />
       </head>
-      <body className="font-sans antialiased">
+      <body className="font-mono antialiased overflow-hidden" style={{ background: '#1e1e1e' }}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
