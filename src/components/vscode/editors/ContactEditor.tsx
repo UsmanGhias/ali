@@ -1,95 +1,145 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 
-const C = {
-  comment:  '#6a9955',
-  keyword:  '#569cd6',
-  string:   '#ce9178',
-  variable: '#9cdcfe',
-  type:     '#4ec9b0',
-  number:   '#b5cea8',
-  text:     '#d4d4d4',
-  linenum:  '#858585',
-  prop:     '#9cdcfe',
-  bracket:  '#ffd700',
-  fn:       '#dcdcaa',
-}
-
-const k = (t: string) => <span style={{ color: C.keyword }}>{t}</span>
-const s = (t: string) => <span style={{ color: C.string }}>{t}</span>
-const c = (t: string) => <span style={{ color: C.comment }}>{t}</span>
-const v = (t: string) => <span style={{ color: C.variable }}>{t}</span>
-const ty = (t: string) => <span style={{ color: C.type }}>{t}</span>
-const p = (t: string) => <span style={{ color: C.prop }}>{t}</span>
-const br = (t: string) => <span style={{ color: C.bracket }}>{t}</span>
-const tx = (t: string) => <span style={{ color: C.text }}>{t}</span>
-const fn = (t: string) => <span style={{ color: C.fn }}>{t}</span>
-
-interface LineProps { num: number; children?: React.ReactNode }
-const L = ({ num, children }: LineProps) => (
-  <div className="flex group hover:bg-[#2a2d2e]/40 min-h-[21px] leading-[21px]">
-    <span className="select-none w-12 text-right pr-5 text-[13px] flex-shrink-0 font-mono" style={{ color: C.linenum }}>{num}</span>
-    <span className="text-[13px] font-mono whitespace-pre">{children ?? ' '}</span>
-  </div>
-)
+const socials = [
+  { label: 'Email',    value: 'ali.raza@gmail.com',        href: 'mailto:ali.raza@gmail.com',               icon: '📧', color: '#007acc' },
+  { label: 'WhatsApp', value: '+92 312 6912440',            href: 'https://wa.me/923126912440',              icon: '💬', color: '#25d366' },
+  { label: 'Upwork',   value: 'upwork.com/fl/ali-raza-ml', href: 'https://upwork.com/fl/ali-raza-ml',       icon: '💼', color: '#3fb950' },
+  { label: 'LinkedIn', value: 'linkedin.com/in/ali-raza',  href: 'https://linkedin.com/in/ali-raza',        icon: '🔗', color: '#569cd6' },
+  { label: 'GitHub',   value: 'github.com/aliraza',        href: 'https://github.com/aliraza',              icon: '🐱', color: '#cccccc' },
+]
 
 export function ContactEditor() {
+  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [sent, setSent] = useState(false)
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    const subject = encodeURIComponent(`Portfolio Contact from ${form.name}`)
+    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`)
+    window.open(`mailto:ali.raza@gmail.com?subject=${subject}&body=${body}`)
+    setSent(true)
+    setTimeout(() => setSent(false), 4000)
+  }
+
   return (
-    <div className="py-2">
-      <L num={1}>{c('// Contact — Ali Raza')}</L>
-      <L num={2}>{c('// Available for freelance & full-time AI/ML roles')}</L>
-      <L num={3} />
-      <L num={4}>{k('interface')} {ty('ContactInfo')} {br('{')}</L>
-      <L num={5}>{tx('  ')}{p('email')}    {tx(': ')} {ty('string')}</L>
-      <L num={6}>{tx('  ')}{p('phone')}    {tx(': ')} {ty('string')}</L>
-      <L num={7}>{tx('  ')}{p('location')} {tx(': ')} {ty('string')}</L>
-      <L num={8}>{tx('  ')}{p('socials')}  {tx(': ')} {ty('Record<string, string>')}</L>
-      <L num={9}>{tx('  ')}{p('schedule')} {tx(': ')} {ty('Schedule')}</L>
-      <L num={10}>{br('}')}</L>
-      <L num={11} />
-      <L num={12}>{k('const')} {v('contact')}{tx(': ')}{ty('ContactInfo')} {tx('= ')} {br('{')}</L>
-      <L num={13}>{tx('  ')}{p('name')}    {tx(': ')} {s('"Ali Raza"')}{tx(',')}</L>
-      <L num={14}>{tx('  ')}{p('email')}   {tx(': ')} {s('"ali.raza@gmail.com"')}{tx(',')}</L>
-      <L num={15}>{tx('  ')}{p('phone')}   {tx(': ')} {s('"+92 312 6912440"')}{tx(',')}</L>
-      <L num={16}>{tx('  ')}{p('whatsapp')}{tx(': ')} {s('"+92 312 6912440"')}{tx(',')}</L>
-      <L num={17}>{tx('  ')}{p('location')}{tx(': ')} {s('"Pakistan 🇵🇰 (Open to Remote Worldwide)"')}{tx(',')}</L>
-      <L num={18} />
-      <L num={19}>{tx('  ')}{p('socials')}{tx(': ')} {br('{')}</L>
-      <L num={20}>{tx('    ')}{p('github')}  {tx(': ')} {s('"github.com/aliraza"')}{tx(',')}</L>
-      <L num={21}>{tx('    ')}{p('linkedin')}{tx(': ')} {s('"linkedin.com/in/ali-raza"')}{tx(',')}</L>
-      <L num={22}>{tx('    ')}{p('upwork')}  {tx(': ')} {s('"upwork.com/fl/ali-raza-ml"')}{tx(',')}</L>
-      <L num={23}>{tx('    ')}{p('website')} {tx(': ')} {s('"codcrafters.org"')}{tx(',')}</L>
-      <L num={24}>{tx('  ')}{br('}')}{tx(',')}</L>
-      <L num={25} />
-      <L num={26}>{tx('  ')}{p('schedule')}{tx(': ')} {br('{')}</L>
-      <L num={27}>{tx('    ')}{p('availability')} {tx(': ')} {s('"Open to new projects"')}{tx(',')}</L>
-      <L num={28}>{tx('    ')}{p('responseTime')} {tx(': ')} {s('"< 24 hours"')}{tx(',')}</L>
-      <L num={29}>{tx('    ')}{p('timezone')}     {tx(': ')} {s('"PKT (UTC+5)"')}{tx(',')}</L>
-      <L num={30}>{tx('    ')}{p('preferredWork')}{tx(': ')} {s('"Remote / Contract / Full-time"')}{tx(',')}</L>
-      <L num={31}>{tx('  ')}{br('}')}{tx(',')}</L>
-      <L num={32}>{br('}')}</L>
-      <L num={33} />
-      <L num={34}>{c('// ──────────────────────────────────────────')}</L>
-      <L num={35}>{c('// SEND A MESSAGE')}</L>
-      <L num={36}>{c('// ──────────────────────────────────────────')}</L>
-      <L num={37} />
-      <L num={38}>{k('async function')} {fn('sendMessage')} {br('(')}{v('message')}{tx(': ')}{ty('Message')}{br(')')} {tx(': ')}{ty('Promise<Response>')} {br('{')}</L>
-      <L num={39}>{tx('  ')}{k('const')} {v('response')} {tx('= ')} {k('await')} {fn('fetch')}{br('(')}{s('"mailto:ali.raza@gmail.com"')}{tx(', ')}{br('{')}</L>
-      <L num={40}>{tx('    ')}{p('method')}{tx(': ')} {s('"POST"')}{tx(',')}</L>
-      <L num={41}>{tx('    ')}{p('body')}{tx(': ')} {ty('JSON')}{tx('.')}{fn('stringify')}{br('(')}{v('message')}{br(')')}{tx(',')}</L>
-      <L num={42}>{tx('  ')}{br('}')}{br(')')}</L>
-      <L num={43}>{tx('  ')}{k('return')} {v('response')}</L>
-      <L num={44}>{br('}')}</L>
-      <L num={45} />
-      <L num={46}>{c('// Quick Contact Options:')}</L>
-      <L num={47}>{c('// 📧  ali.raza@gmail.com')}</L>
-      <L num={48}>{c('// 💬  WhatsApp: +92 312 6912440')}</L>
-      <L num={49}>{c('// 💼  Upwork: upwork.com/fl/ali-raza-ml')}</L>
-      <L num={50}>{c('// 🔗  LinkedIn: linkedin.com/in/ali-raza')}</L>
-      <L num={51} />
-      <L num={52}>{k('export default')} {v('contact')}</L>
-      <L num={53} />
+    <div className="p-6 space-y-7" style={{ color: '#d4d4d4' }}>
+
+      {/* ── Availability Banner ── */}
+      <div
+        className="flex items-center gap-3 p-4 rounded-xl"
+        style={{ background: 'rgba(63,185,80,0.08)', border: '1px solid rgba(63,185,80,0.3)' }}
+      >
+        <span className="text-2xl">✅</span>
+        <div>
+          <div className="text-sm font-semibold" style={{ color: '#3fb950' }}>Available for New Projects</div>
+          <div className="text-xs mt-0.5" style={{ color: '#858585' }}>
+            Response time &lt; 24 hours · PKT (UTC+5) · Remote / Contract / Full-time
+          </div>
+        </div>
+      </div>
+
+      {/* ── Social Links ── */}
+      <div>
+        <h3 className="text-xs uppercase tracking-widest font-semibold mb-3" style={{ color: '#858585' }}>
+          Quick Contact
+        </h3>
+        <div className="space-y-2">
+          {socials.map(s => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3 rounded-lg transition-all hover:scale-[1.01]"
+              style={{ background: '#252526', border: '1px solid #3e3e42', textDecoration: 'none' }}
+            >
+              <div
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-lg flex-shrink-0"
+                style={{ background: `${s.color}18`, border: `1px solid ${s.color}44` }}
+              >
+                {s.icon}
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="text-xs font-semibold" style={{ color: s.color }}>{s.label}</div>
+                <div className="text-xs truncate mt-0.5" style={{ color: '#858585' }}>{s.value}</div>
+              </div>
+              <span className="text-xs flex-shrink-0" style={{ color: '#6c6c6c' }}>↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Contact Form ── */}
+      <div>
+        <h3 className="text-xs uppercase tracking-widest font-semibold mb-3" style={{ color: '#858585' }}>
+          Send a Message
+        </h3>
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs mb-1" style={{ color: '#858585' }}>Your Name</label>
+              <input
+                type="text"
+                required
+                value={form.name}
+                onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                placeholder="John Smith"
+                className="w-full px-3 py-2 rounded-lg text-sm outline-none focus:ring-1"
+                style={{
+                  background: '#2d2d2d',
+                  border: '1px solid #3e3e42',
+                  color: '#d4d4d4',
+                  fontFamily: 'inherit',
+                }}
+              />
+            </div>
+            <div>
+              <label className="block text-xs mb-1" style={{ color: '#858585' }}>Your Email</label>
+              <input
+                type="email"
+                required
+                value={form.email}
+                onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+                placeholder="you@example.com"
+                className="w-full px-3 py-2 rounded-lg text-sm outline-none"
+                style={{
+                  background: '#2d2d2d',
+                  border: '1px solid #3e3e42',
+                  color: '#d4d4d4',
+                  fontFamily: 'inherit',
+                }}
+              />
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs mb-1" style={{ color: '#858585' }}>Message</label>
+            <textarea
+              required
+              rows={4}
+              value={form.message}
+              onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
+              placeholder="Tell me about your project..."
+              className="w-full px-3 py-2 rounded-lg text-sm outline-none resize-none"
+              style={{
+                background: '#2d2d2d',
+                border: '1px solid #3e3e42',
+                color: '#d4d4d4',
+                fontFamily: 'inherit',
+              }}
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full py-2.5 rounded-lg text-sm font-semibold transition-all hover:opacity-90 active:scale-[0.98]"
+            style={{ background: sent ? '#2ea043' : '#007acc', color: '#fff' }}
+          >
+            {sent ? '✅ Opening your mail app...' : '📨 Send Message'}
+          </button>
+        </form>
+      </div>
+
     </div>
   )
 }

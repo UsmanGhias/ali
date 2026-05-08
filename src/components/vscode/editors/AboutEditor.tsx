@@ -2,93 +2,118 @@
 
 import React from 'react'
 
-const C = {
-  comment:  '#6a9955',
-  keyword:  '#569cd6',
-  string:   '#ce9178',
-  variable: '#9cdcfe',
-  type:     '#4ec9b0',
-  number:   '#b5cea8',
-  text:     '#d4d4d4',
-  linenum:  '#858585',
-  prop:     '#9cdcfe',
-  bracket:  '#ffd700',
-}
+const bio = [
+  'End-to-end ML system builder & deployer with 3+ years of hands-on experience.',
+  'Production AI deployment specialist — from research to scalable cloud infrastructure.',
+  'Data pipeline architect & MLOps practitioner serving global clients via Upwork.',
+  'Experienced in NLP, Computer Vision, and Large Language Models.',
+]
 
-const k = (t: string) => <span style={{ color: C.keyword }}>{t}</span>
-const s = (t: string) => <span style={{ color: C.string }}>{t}</span>
-const c = (t: string) => <span style={{ color: C.comment }}>{t}</span>
-const v = (t: string) => <span style={{ color: C.variable }}>{t}</span>
-const ty = (t: string) => <span style={{ color: C.type }}>{t}</span>
-const p = (t: string) => <span style={{ color: C.prop }}>{t}</span>
-const br = (t: string) => <span style={{ color: C.bracket }}>{t}</span>
-const tx = (t: string) => <span style={{ color: C.text }}>{t}</span>
-
-interface LineProps { num: number; children?: React.ReactNode }
-const L = ({ num, children }: LineProps) => (
-  <div className="flex group hover:bg-[#2a2d2e]/40 min-h-[21px] leading-[21px]">
-    <span className="select-none w-12 text-right pr-5 text-[13px] flex-shrink-0 font-mono" style={{ color: C.linenum }}>{num}</span>
-    <span className="text-[13px] font-mono whitespace-pre">{children ?? ' '}</span>
-  </div>
-)
+const interests = [
+  'Machine Learning Research',
+  'Open Source Contributions',
+  'AI for Healthcare & Real Estate',
+  'Autonomous & Intelligent Systems',
+]
 
 export function AboutEditor() {
   return (
-    <div className="py-2">
-      <L num={1}>{c('// Profile: Ali Raza')}</L>
-      <L num={2}>{c('// Senior AI/ML Engineer | Data Science & MLOps')}</L>
-      <L num={3} />
-      <L num={4}>{k('interface')} {ty('Developer')} {br('{')}</L>
-      <L num={5}>{tx('  ')}{p('fullName')}   {tx(': ')} {ty('string')}</L>
-      <L num={6}>{tx('  ')}{p('title')}      {tx(': ')} {ty('string')}</L>
-      <L num={7}>{tx('  ')}{p('education')}  {tx(': ')} {ty('Education')}</L>
-      <L num={8}>{tx('  ')}{p('bio')}        {tx(': ')} {ty('string[]')}</L>
-      <L num={9}>{tx('  ')}{p('interests')}  {tx(': ')} {ty('string[]')}</L>
-      <L num={10}>{br('}')}</L>
-      <L num={11} />
-      <L num={12}>{k('interface')} {ty('Education')} {br('{')}</L>
-      <L num={13}>{tx('  ')}{p('degree')}     {tx(': ')} {ty('string')}</L>
-      <L num={14}>{tx('  ')}{p('institution')}{tx(': ')} {ty('string')}</L>
-      <L num={15}>{tx('  ')}{p('year')}       {tx(': ')} {ty('number')}</L>
-      <L num={16}>{br('}')}</L>
-      <L num={17} />
-      <L num={18}>{c('// ──────────────────────────────────────────')}</L>
-      <L num={19}>{c('// DEVELOPER PROFILE')}</L>
-      <L num={20}>{c('// ──────────────────────────────────────────')}</L>
-      <L num={21} />
-      <L num={22}>{k('const')} {v('profile')}{tx(': ')}{ty('Developer')} {tx('= ')} {br('{')}</L>
-      <L num={23}>{tx('  ')}{p('fullName')}{tx(': ')} {s('"Ali Raza"')}{tx(',')}</L>
-      <L num={24}>{tx('  ')}{p('title')}   {tx(': ')} {s('"Senior AI/ML Engineer"')}{tx(',')}</L>
-      <L num={25} />
-      <L num={26}>{tx('  ')}{p('education')}{tx(': ')} {br('{')}</L>
-      <L num={27}>{tx('    ')}{p('degree')}     {tx(': ')} {s('"BS Software Engineering"')}{tx(',')}</L>
-      <L num={28}>{tx('    ')}{p('institution')}{tx(': ')} {s('"PUCIT (Punjab University College of IT)"')}{tx(',')}</L>
-      <L num={29}>{tx('    ')}{p('year')}       {tx(': ')} <span style={{ color: C.number }}>2023</span>{tx(',')}</L>
-      <L num={30}>{tx('  ')}{br('}')}{tx(',')}</L>
-      <L num={31} />
-      <L num={32}>{tx('  ')}{p('bio')}{tx(': ')} {br('[')}</L>
-      <L num={33}>{tx('    ')} {s('"End-to-end ML system builder & deployer"')}{tx(',')}</L>
-      <L num={34}>{tx('    ')} {s('"Production AI deployment specialist"')}{tx(',')}</L>
-      <L num={35}>{tx('    ')} {s('"Data pipeline architect & MLOps practitioner"')}{tx(',')}</L>
-      <L num={36}>{tx('    ')} {s('"Experienced in NLP, CV, and LLMs"')}{tx(',')}</L>
-      <L num={37}>{tx('    ')} {s('"Global freelancer on Upwork — Top Rated"')}{tx(',')}</L>
-      <L num={38}>{tx('  ')}{br(']')}{tx(',')}</L>
-      <L num={39} />
-      <L num={40}>{tx('  ')}{p('location')}{tx(':   ')} {s('"Pakistan"')}{tx(',')}</L>
-      <L num={41}>{tx('  ')}{p('languages')}{tx(':  ')} {br('[')}{s('"Urdu"')}{tx(', ')}{s('"English"')}{br(']')}{tx(',')}</L>
-      <L num={42}>{tx('  ')}{p('workStatus')}{tx(': ')} {s('"Available for projects ✅"')}{tx(',')}</L>
-      <L num={43}>{tx('  ')}{p('upworkRating')}{tx(': ')} {s('"Top Rated — 100% Job Success Score"')}{tx(',')}</L>
-      <L num={44} />
-      <L num={45}>{tx('  ')}{p('interests')}{tx(': ')} {br('[')}</L>
-      <L num={46}>{tx('    ')} {s('"Machine Learning Research"')}{tx(',')}</L>
-      <L num={47}>{tx('    ')} {s('"Open Source Contributions"')}{tx(',')}</L>
-      <L num={48}>{tx('    ')} {s('"AI for Healthcare & Real Estate"')}{tx(',')}</L>
-      <L num={49}>{tx('    ')} {s('"Autonomous & Intelligent Systems"')}{tx(',')}</L>
-      <L num={50}>{tx('  ')}{br(']')}{tx(',')}</L>
-      <L num={51}>{br('}')}</L>
-      <L num={52} />
-      <L num={53}>{k('export default')} {v('profile')}</L>
-      <L num={54} />
+    <div className="p-6 space-y-7" style={{ color: '#d4d4d4' }}>
+
+      {/* ── Profile Card ── */}
+      <div
+        className="flex flex-col md:flex-row gap-6 p-5 rounded-xl"
+        style={{ background: '#252526', border: '1px solid #3e3e42' }}
+      >
+        <div
+          className="w-24 h-24 rounded-full flex items-center justify-center text-4xl flex-shrink-0 self-center"
+          style={{ background: 'linear-gradient(135deg, #007acc 0%, #4ec9b0 100%)', boxShadow: '0 0 20px rgba(0,122,204,0.35)' }}
+        >
+          👨‍💻
+        </div>
+        <div className="flex-1">
+          <h2 className="text-xl font-bold" style={{ color: '#4ec9b0' }}>Ali Raza</h2>
+          <p className="text-sm mb-2" style={{ color: '#569cd6' }}>Senior AI/ML Engineer</p>
+          <div className="flex flex-wrap gap-2 text-xs">
+            <span className="px-2 py-0.5 rounded" style={{ background: 'rgba(0,122,204,0.12)', color: '#9cdcfe', border: '1px solid rgba(0,122,204,0.3)' }}>
+              📍 Pakistan 🇵🇰
+            </span>
+            <span className="px-2 py-0.5 rounded" style={{ background: 'rgba(63,185,80,0.12)', color: '#3fb950', border: '1px solid rgba(63,185,80,0.3)' }}>
+              ✅ Available for Projects
+            </span>
+            <span className="px-2 py-0.5 rounded" style={{ background: 'rgba(220,188,68,0.12)', color: '#dcdcaa', border: '1px solid rgba(220,188,68,0.3)' }}>
+              ⭐ Top Rated · 100% JSS
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Bio ── */}
+      <div>
+        <h3 className="text-xs uppercase tracking-widest font-semibold mb-3" style={{ color: '#858585' }}>About Me</h3>
+        <ul className="space-y-2">
+          {bio.map((line, i) => (
+            <li key={i} className="flex items-start gap-3 text-sm leading-relaxed">
+              <span style={{ color: '#007acc', marginTop: '2px' }}>▸</span>
+              <span style={{ color: '#cccccc' }}>{line}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* ── Education ── */}
+      <div>
+        <h3 className="text-xs uppercase tracking-widest font-semibold mb-3" style={{ color: '#858585' }}>Education</h3>
+        <div
+          className="flex items-center gap-4 p-4 rounded-lg"
+          style={{ background: '#252526', border: '1px solid #3e3e42' }}
+        >
+          <div
+            className="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0"
+            style={{ background: 'rgba(0,122,204,0.15)', border: '1px solid rgba(0,122,204,0.3)' }}
+          >
+            🎓
+          </div>
+          <div>
+            <div className="font-semibold text-sm" style={{ color: '#d4d4d4' }}>BS Software Engineering</div>
+            <div className="text-xs mt-0.5" style={{ color: '#569cd6' }}>PUCIT — Punjab University College of IT</div>
+            <div className="text-xs mt-0.5" style={{ color: '#858585' }}>Graduate 2023 · GPA 3.8 / 4.0</div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Languages ── */}
+      <div>
+        <h3 className="text-xs uppercase tracking-widest font-semibold mb-3" style={{ color: '#858585' }}>Languages</h3>
+        <div className="flex gap-3">
+          {['Urdu 🇵🇰', 'English 🇺🇸'].map(lang => (
+            <span
+              key={lang}
+              className="px-3 py-1 rounded-full text-sm"
+              style={{ background: '#2d2d2d', border: '1px solid #3e3e42', color: '#cccccc' }}
+            >
+              {lang}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Interests ── */}
+      <div>
+        <h3 className="text-xs uppercase tracking-widest font-semibold mb-3" style={{ color: '#858585' }}>Interests</h3>
+        <div className="flex flex-wrap gap-2">
+          {interests.map(item => (
+            <span
+              key={item}
+              className="px-3 py-1 rounded-full text-sm transition-colors hover:border-[#4ec9b0] cursor-default"
+              style={{ background: 'rgba(78,201,176,0.08)', border: '1px solid rgba(78,201,176,0.25)', color: '#4ec9b0' }}
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
     </div>
   )
 }
