@@ -281,6 +281,27 @@
     @apply px-4 sm:px-6 lg:px-8;
   }
 
+  /* Portfolio header shimmer */
+  @keyframes shimmer {
+    0%   { background-position: 0% center; }
+    50%  { background-position: 100% center; }
+    100% { background-position: 0% center; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+  }
+
+  .shimmer-text {
+    background: linear-gradient(90deg, #569cd6 0%, #4ec9b0 30%, #9cdcfe 60%, #569cd6 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+
   /* Responsive text sizes */
   .text-hero {
     @apply text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold;
