@@ -1,113 +1,203 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 
-const C = {
-  comment:  '#6a9955',
-  keyword:  '#569cd6',
-  string:   '#ce9178',
-  variable: '#9cdcfe',
-  type:     '#4ec9b0',
-  number:   '#b5cea8',
-  text:     '#d4d4d4',
-  linenum:  '#858585',
-  prop:     '#9cdcfe',
-  bracket:  '#ffd700',
+interface Project {
+  title: string
+  client: string
+  description: string
+  stack: string[]
+  metrics: { label: string; value: string }[]
+  status: 'completed' | 'ongoing'
+  icon: string
+  color: string
 }
 
-const k = (t: string) => <span style={{ color: C.keyword }}>{t}</span>
-const s = (t: string) => <span style={{ color: C.string }}>{t}</span>
-const c = (t: string) => <span style={{ color: C.comment }}>{t}</span>
-const v = (t: string) => <span style={{ color: C.variable }}>{t}</span>
-const ty = (t: string) => <span style={{ color: C.type }}>{t}</span>
-const p = (t: string) => <span style={{ color: C.prop }}>{t}</span>
-const br = (t: string) => <span style={{ color: C.bracket }}>{t}</span>
-const tx = (t: string) => <span style={{ color: C.text }}>{t}</span>
-const n = (t: string) => <span style={{ color: C.number }}>{t}</span>
-
-interface LineProps { num: number; children?: React.ReactNode }
-const L = ({ num, children }: LineProps) => (
-  <div className="flex group hover:bg-[#2a2d2e]/40 min-h-[21px] leading-[21px]">
-    <span className="select-none w-12 text-right pr-5 text-[13px] flex-shrink-0 font-mono" style={{ color: C.linenum }}>{num}</span>
-    <span className="text-[13px] font-mono whitespace-pre">{children ?? ' '}</span>
-  </div>
-)
+const projects: Project[] = [
+  {
+    title: 'Healthcare Predictive Analytics Platform',
+    client: 'Multiple Healthcare Providers',
+    description: 'Patient flow forecasting & resource planning system. Real-time dashboards for hospital management with 99.9% uptime.',
+    icon: '🏥',
+    color: '#4ec9b0',
+    status: 'completed',
+    stack: ['Python', 'PyTorch', 'PostgreSQL', 'FastAPI', 'MLflow', 'Docker'],
+    metrics: [
+      { label: 'Uptime',       value: '99.9%' },
+      { label: 'Active Users', value: '500+'  },
+      { label: 'Satisfaction', value: '4.8/5' },
+    ],
+  },
+  {
+    title: 'Real Estate AI — Lead Intelligence System',
+    client: 'Dispo Genius, USA',
+    description: 'AI-powered real estate automation platform with lead scoring, predictive market analytics, and automated workflows.',
+    icon: '🏠',
+    color: '#569cd6',
+    status: 'completed',
+    stack: ['Python', 'AI/ML', 'FastAPI', 'Property Management'],
+    metrics: [
+      { label: 'Client Engagement', value: '+30%' },
+    ],
+  },
+  {
+    title: 'Inventory Demand Forecasting — Automotive',
+    client: 'Partsnord Europe AB',
+    description: 'Time-series forecasting for automotive parts inventory. Reduced stock-outs and overstock using advanced ML models.',
+    icon: '🚗',
+    color: '#dcdcaa',
+    status: 'ongoing',
+    stack: ['Python', 'Time Series', 'PyTorch', 'MLOps'],
+    metrics: [],
+  },
+  {
+    title: 'NLP Text Classification Pipeline',
+    client: 'Global Client',
+    description: 'Multi-class document classification system using fine-tuned Transformer models with sub-100ms inference latency.',
+    icon: '📄',
+    color: '#c586c0',
+    status: 'completed',
+    stack: ['Python', 'Hugging Face', 'Transformers', 'FastAPI'],
+    metrics: [
+      { label: 'Accuracy', value: '94.2%' },
+      { label: 'Latency',  value: '<100ms' },
+    ],
+  },
+  {
+    title: 'Computer Vision Quality Inspector',
+    client: 'Manufacturing Client',
+    description: 'Automated defect detection for manufacturing lines using custom CNN architecture. Near-perfect precision & recall.',
+    icon: '👁️',
+    color: '#ce9178',
+    status: 'completed',
+    stack: ['Python', 'PyTorch', 'OpenCV', 'Docker'],
+    metrics: [
+      { label: 'Precision',   value: '97.8%' },
+      { label: 'Recall Rate', value: '96.5%' },
+    ],
+  },
+]
 
 export function ProjectsEditor() {
+  const [active, setActive] = useState<number | null>(null)
+
   return (
-    <div className="py-2">
-      <L num={1}>{c('// Projects — Ali Raza')}</L>
-      <L num={2}>{c('// Production-grade AI/ML systems delivered for global clients')}</L>
-      <L num={3} />
-      <L num={4}>{k('interface')} {ty('Project')} {br('{')}</L>
-      <L num={5}>{tx('  ')}{p('title')}      {tx(': ')} {ty('string')}</L>
-      <L num={6}>{tx('  ')}{p('description')}{tx(': ')} {ty('string')}</L>
-      <L num={7}>{tx('  ')}{p('stack')}      {tx(': ')} {ty('string[]')}</L>
-      <L num={8}>{tx('  ')}{p('metrics')}    {tx(': ')} {ty('Record<string, string>')}</L>
-      <L num={9}>{tx('  ')}{p('status')}     {tx(': ')} {s('"completed"')} {tx('| ')} {s('"ongoing"')}</L>
-      <L num={10}>{br('}')}</L>
-      <L num={11} />
-      <L num={12}>{k('const')} {v('projects')}{tx(': ')}{ty('Project[]')} {tx('= ')} {br('[')}</L>
-      <L num={13} />
-      <L num={14}>{tx('  ')}{c('// ── Project 1 ────────────────────────')}</L>
-      <L num={15}>{tx('  ')}{br('{')}</L>
-      <L num={16}>{tx('    ')}{p('title')}{tx(': ')} {s('"Healthcare Predictive Analytics Platform"')}{tx(',')}</L>
-      <L num={17}>{tx('    ')}{p('client')}{tx(': ')} {s('"Multiple Healthcare Providers"')}{tx(',')}</L>
-      <L num={18}>{tx('    ')}{p('description')}{tx(': ')} {s('"Patient flow forecasting & resource planning"')}{tx(',')}</L>
-      <L num={19}>{tx('    ')}{p('stack')}{tx(': ')} {br('[')}</L>
-      <L num={20}>{tx('      ')} {s('"Python"')}{tx(', ')}{s('"PyTorch"')}{tx(', ')}{s('"PostgreSQL"')}{tx(', ')}</L>
-      <L num={21}>{tx('      ')} {s('"FastAPI"')}{tx(', ')}{s('"MLflow"')}{tx(', ')}{s('"Docker"')}</L>
-      <L num={22}>{tx('    ')}{br(']')}{tx(',')}</L>
-      <L num={23}>{tx('    ')}{p('metrics')}{tx(': ')} {br('{')}</L>
-      <L num={24}>{tx('      ')}{p('uptime')}{tx(': ')} {s('"99.9%"')}{tx(', ')}{p('users')}{tx(': ')} {n('500')}{tx(', ')}{p('satisfaction')}{tx(': ')} {n('4.8')}{tx('/')}{n('5')}</L>
-      <L num={25}>{tx('    ')}{br('}')}{tx(',')}</L>
-      <L num={26}>{tx('    ')}{p('status')}{tx(': ')} {s('"completed"')}{tx(',')}</L>
-      <L num={27}>{tx('  ')}{br('}')}{tx(',')}</L>
-      <L num={28} />
-      <L num={29}>{tx('  ')}{c('// ── Project 2 ────────────────────────')}</L>
-      <L num={30}>{tx('  ')}{br('{')}</L>
-      <L num={31}>{tx('    ')}{p('title')}{tx(': ')} {s('"Real Estate AI — Lead Intelligence System"')}{tx(',')}</L>
-      <L num={32}>{tx('    ')}{p('client')}{tx(': ')} {s('"Dispo Genius, USA"')}{tx(',')}</L>
-      <L num={33}>{tx('    ')}{p('description')}{tx(': ')} {s('"AI-powered real estate automation platform"')}{tx(',')}</L>
-      <L num={34}>{tx('    ')}{p('stack')}{tx(': ')} {br('[')}{s('"Python"')}{tx(', ')}{s('"AI/ML"')}{tx(', ')}{s('"FastAPI"')}{tx(', ')}{s('"Property Management"')}{br(']')}{tx(',')}</L>
-      <L num={35}>{tx('    ')}{p('metrics')}{tx(': ')} {br('{')}{p('clientEngagement')}{tx(': ')} {s('"30% increase"')}{br('}')}{tx(',')}</L>
-      <L num={36}>{tx('    ')}{p('status')}{tx(': ')} {s('"completed"')}{tx(',')}</L>
-      <L num={37}>{tx('  ')}{br('}')}{tx(',')}</L>
-      <L num={38} />
-      <L num={39}>{tx('  ')}{c('// ── Project 3 ────────────────────────')}</L>
-      <L num={40}>{tx('  ')}{br('{')}</L>
-      <L num={41}>{tx('    ')}{p('title')}{tx(': ')} {s('"Inventory Demand Forecasting — Automotive"')}{tx(',')}</L>
-      <L num={42}>{tx('    ')}{p('client')}{tx(': ')} {s('"Partsnord Europe AB"')}{tx(',')}</L>
-      <L num={43}>{tx('    ')}{p('description')}{tx(': ')} {s('"Time-series forecasting for automotive parts"')}{tx(',')}</L>
-      <L num={44}>{tx('    ')}{p('stack')}{tx(': ')} {br('[')}{s('"Python"')}{tx(', ')}{s('"Time Series"')}{tx(', ')}{s('"PyTorch"')}{tx(', ')}{s('"MLOps"')}{br(']')}{tx(',')}</L>
-      <L num={45}>{tx('    ')}{p('status')}{tx(': ')} {s('"ongoing"')}{tx(',')}</L>
-      <L num={46}>{tx('  ')}{br('}')}{tx(',')}</L>
-      <L num={47} />
-      <L num={48}>{tx('  ')}{c('// ── Project 4 ────────────────────────')}</L>
-      <L num={49}>{tx('  ')}{br('{')}</L>
-      <L num={50}>{tx('    ')}{p('title')}{tx(': ')} {s('"NLP Text Classification Pipeline"')}{tx(',')}</L>
-      <L num={51}>{tx('    ')}{p('description')}{tx(': ')} {s('"Multi-class document classification system"')}{tx(',')}</L>
-      <L num={52}>{tx('    ')}{p('stack')}{tx(': ')} {br('[')}{s('"Python"')}{tx(', ')}{s('"Hugging Face"')}{tx(', ')}{s('"Transformers"')}{tx(', ')}{s('"FastAPI"')}{br(']')}{tx(',')}</L>
-      <L num={53}>{tx('    ')}{p('metrics')}{tx(': ')} {br('{')}{p('accuracy')}{tx(': ')} {s('"94.2%"')}{tx(', ')}{p('latency')}{tx(': ')} {s('"< 100ms"')}{br('}')}{tx(',')}</L>
-      <L num={54}>{tx('    ')}{p('status')}{tx(': ')} {s('"completed"')}{tx(',')}</L>
-      <L num={55}>{tx('  ')}{br('}')}{tx(',')}</L>
-      <L num={56} />
-      <L num={57}>{tx('  ')}{c('// ── Project 5 ────────────────────────')}</L>
-      <L num={58}>{tx('  ')}{br('{')}</L>
-      <L num={59}>{tx('    ')}{p('title')}{tx(': ')} {s('"Computer Vision Quality Inspector"')}{tx(',')}</L>
-      <L num={60}>{tx('    ')}{p('description')}{tx(': ')} {s('"Automated defect detection for manufacturing"')}{tx(',')}</L>
-      <L num={61}>{tx('    ')}{p('stack')}{tx(': ')} {br('[')}{s('"Python"')}{tx(', ')}{s('"PyTorch"')}{tx(', ')}{s('"OpenCV"')}{tx(', ')}{s('"Docker"')}{br(']')}{tx(',')}</L>
-      <L num={62}>{tx('    ')}{p('metrics')}{tx(': ')} {br('{')}{p('precision')}{tx(': ')} {s('"97.8%"')}{tx(', ')}{p('recallRate')}{tx(': ')} {s('"96.5%"')}{br('}')}{tx(',')}</L>
-      <L num={63}>{tx('    ')}{p('status')}{tx(': ')} {s('"completed"')}{tx(',')}</L>
-      <L num={64}>{tx('  ')}{br('}')}{tx(',')}</L>
-      <L num={65} />
-      <L num={66}>{br(']')}</L>
-      <L num={67} />
-      <L num={68}>{c('// Total: 50+ projects delivered across Healthcare, Finance,')}</L>
-      <L num={69}>{c('//        Real Estate, E-commerce, Manufacturing, and more.')}</L>
-      <L num={70} />
-      <L num={71}>{k('export default')} {v('projects')}</L>
-      <L num={72} />
+    <div className="p-6 space-y-5" style={{ color: '#d4d4d4' }}>
+
+      <div className="flex items-center justify-between flex-wrap gap-2">
+        <h2 className="text-xs uppercase tracking-widest font-semibold" style={{ color: '#858585' }}>
+          Projects — 50+ Delivered Globally
+        </h2>
+        <span
+          className="text-xs px-2 py-0.5 rounded"
+          style={{ background: 'rgba(63,185,80,0.12)', color: '#3fb950', border: '1px solid rgba(63,185,80,0.3)' }}
+        >
+          Healthcare · Finance · Real Estate · Manufacturing
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {projects.map((p, i) => (
+          <div
+            key={i}
+            className="rounded-xl overflow-hidden cursor-pointer transition-all hover:scale-[1.02]"
+            style={{
+              background: '#252526',
+              border: `1px solid ${active === i ? p.color + '88' : '#3e3e42'}`,
+              boxShadow: active === i ? `0 0 16px ${p.color}22` : 'none',
+            }}
+            onClick={() => setActive(active === i ? null : i)}
+          >
+            {/* Card header */}
+            <div
+              className="p-4"
+              style={{ borderBottom: active === i ? `1px solid ${p.color}33` : '1px solid transparent' }}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0"
+                    style={{ background: `${p.color}18`, border: `1px solid ${p.color}44` }}
+                  >
+                    {p.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold leading-tight" style={{ color: p.color }}>{p.title}</h3>
+                    <span className="text-xs mt-0.5" style={{ color: '#858585' }}>{p.client}</span>
+                  </div>
+                </div>
+                <span
+                  className="text-xs px-2 py-0.5 rounded-full flex-shrink-0"
+                  style={
+                    p.status === 'ongoing'
+                      ? { background: 'rgba(220,188,68,0.12)', color: '#dcdcaa', border: '1px solid rgba(220,188,68,0.3)' }
+                      : { background: 'rgba(63,185,80,0.12)', color: '#3fb950', border: '1px solid rgba(63,185,80,0.3)' }
+                  }
+                >
+                  {p.status === 'ongoing' ? '🔄 Ongoing' : '✅ Done'}
+                </span>
+              </div>
+
+              <p className="text-xs mt-3 leading-relaxed" style={{ color: '#cccccc' }}>{p.description}</p>
+            </div>
+
+            {/* Expanded details */}
+            {active === i && (
+              <div className="px-4 pb-4 pt-3 space-y-3">
+                {p.metrics.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {p.metrics.map(m => (
+                      <div
+                        key={m.label}
+                        className="rounded-lg px-3 py-1.5 text-center"
+                        style={{ background: `${p.color}11`, border: `1px solid ${p.color}33` }}
+                      >
+                        <div className="text-sm font-bold" style={{ color: p.color }}>{m.value}</div>
+                        <div className="text-xs" style={{ color: '#858585' }}>{m.label}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-1.5">
+                  {p.stack.map(t => (
+                    <span
+                      key={t}
+                      className="text-xs px-2 py-0.5 rounded"
+                      style={{ background: '#2d2d2d', color: '#9cdcfe', border: '1px solid #3e3e42' }}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Collapsed footer */}
+            {active !== i && (
+              <div className="px-4 pb-3 flex flex-wrap gap-1.5">
+                {p.stack.slice(0, 3).map(t => (
+                  <span
+                    key={t}
+                    className="text-xs px-2 py-0.5 rounded"
+                    style={{ background: '#2d2d2d', color: '#858585', border: '1px solid #3e3e42' }}
+                  >
+                    {t}
+                  </span>
+                ))}
+                {p.stack.length > 3 && (
+                  <span className="text-xs px-2 py-0.5 rounded" style={{ color: '#6c6c6c' }}>
+                    +{p.stack.length - 3} more
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <p className="text-xs text-center pt-2" style={{ color: '#6c6c6c' }}>
+        Click a card to expand details · 50+ total projects across all industries
+      </p>
     </div>
   )
 }
