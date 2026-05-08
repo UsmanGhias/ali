@@ -144,6 +144,7 @@ export function VSCodeLayout() {
   const [outlineOpen, setOutlineOpen] = useState(true)
   const [isMobile, setIsMobile] = useState(false)
   const [currentTime, setCurrentTime] = useState('')
+  const [currentLine, setCurrentLine] = useState(1)
   const editorRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -165,6 +166,7 @@ export function VSCodeLayout() {
 
   const openFile = (id: FileId) => {
     setActiveFile(id)
+    setCurrentLine(1)
     if (!openFiles.includes(id)) {
       setOpenFiles(prev => [...prev, id])
     }
@@ -499,6 +501,13 @@ export function VSCodeLayout() {
             ref={editorRef}
             className="flex-1 overflow-y-auto vscode-scrollbar"
             style={{ background: '#1e1e1e' }}
+            onScroll={(e) => {
+              const el = e.currentTarget
+              const lineHeight = 21
+              const scrollTop = el.scrollTop
+              const estimated = Math.max(1, Math.floor(scrollTop / lineHeight) + 1)
+              setCurrentLine(Math.min(estimated, curFile.lines))
+            }}
           >
             <EditorContent fileId={activeFile} />
           </div>
@@ -534,7 +543,7 @@ export function VSCodeLayout() {
         {/* Center */}
         <div className="hidden md:flex items-center gap-3">
           <span>{curFile.name}</span>
-          <span>Ln {curFile.lines}, Col 1</span>
+          <span>Ln {currentLine}, Col 1</span>
           <span>UTF-8</span>
           <span>CRLF</span>
         </div>
