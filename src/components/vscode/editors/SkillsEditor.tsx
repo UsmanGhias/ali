@@ -36,7 +36,7 @@ const skillGroups = [
       { name: 'PostgreSQL',      level: 95 },
       { name: 'MongoDB',         level: 85 },
       { name: 'MySQL',           level: 85 },
-      { name: 'Vector Databases',level: 80 },
+      { name: 'Vector Databases', level: 80 },
     ],
   },
   {
@@ -62,7 +62,7 @@ const skillGroups = [
       { name: 'NLP',               level: 88 },
       { name: 'Computer Vision',   level: 88 },
       { name: 'LLMs / Gen AI',     level: 85 },
-      { name: 'Feature Engineering',level: 95 },
+      { name: 'Feature Engineering', level: 95 },
     ],
   },
 ]
