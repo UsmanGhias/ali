@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { SkillsBall } from '../SkillsBall'
 
 const C = {
   comment:  '#6a9955',
@@ -36,6 +37,21 @@ const L = ({ num, children }: LineProps) => (
 export function SkillsEditor() {
   return (
     <div className="py-2">
+
+      {/* ── Interactive Skills Ball ─────────────────────────────────────── */}
+      <div
+        className="flex flex-col items-center py-6 mb-2"
+        style={{ borderBottom: '1px solid #3e3e42', background: 'linear-gradient(180deg, #1a1a2e 0%, #1e1e1e 100%)' }}
+      >
+        <div className="text-[11px] font-mono mb-1" style={{ color: '#6a9955' }}>
+          {'// Interactive Skills Sphere — drag to rotate'}
+        </div>
+        <div className="text-[10px] font-mono mb-4" style={{ color: '#4e4e4e' }}>
+          {'// Powered by: 3D tag cloud | mouse & touch support'}
+        </div>
+        <SkillsBall />
+      </div>
+
       <L num={1}>{c('// Skills & Technologies — Ali Raza')}</L>
       <L num={2}>{c('// Last updated: 2025')}</L>
       <L num={3} />

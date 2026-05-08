@@ -1,22 +1,21 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from 'react'
-import { HeroEditor } from './editors/HeroEditor'
-import { AboutEditor } from './editors/AboutEditor'
-import { SkillsEditor } from './editors/SkillsEditor'
+import { HeroEditor }       from './editors/HeroEditor'
+import { AboutEditor }      from './editors/AboutEditor'
+import { SkillsEditor }     from './editors/SkillsEditor'
 import { ExperienceEditor } from './editors/ExperienceEditor'
-import { ProjectsEditor } from './editors/ProjectsEditor'
-import { ContactEditor } from './editors/ContactEditor'
+import { ProjectsEditor }   from './editors/ProjectsEditor'
+import { ContactEditor }    from './editors/ContactEditor'
 
-// ─── File definitions ────────────────────────────────────────────────────────
-
-type FileId = 'hero' | 'about' | 'skills' | 'experience' | 'projects' | 'contact'
+type FileId     = 'hero' | 'about' | 'skills' | 'experience' | 'projects' | 'contact'
+type ActivityId = 'explorer' | 'search' | 'git' | 'run' | 'ext'
 
 interface VSFile {
   id: FileId
   name: string
   ext: 'tsx' | 'ts'
-  icon: string   // SVG path fill color
+  icon: string
   lines: number
 }
 
@@ -29,17 +28,61 @@ const FILES: VSFile[] = [
   { id: 'contact',    name: 'contact.tsx',     ext: 'tsx', icon: '#3178c6', lines: 53 },
 ]
 
-// ─── Icons ───────────────────────────────────────────────────────────────────
-
-function TsIcon({ color = '#3178c6' }: { color?: string }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="32" height="32" rx="3" fill={color} />
-      <text x="5" y="24" fill="white" fontSize="17" fontWeight="bold" fontFamily="monospace">
-        {color === '#3178c6' ? 'TS' : 'JS'}
-      </text>
-    </svg>
-  )
+const SEARCH_INDEX: Record<FileId, { line: string; lineNo: number }[]> = {
+  hero: [
+    { line: 'name: "Ali Raza"', lineNo: 15 },
+    { line: 'role: "Senior AI/ML Engineer"', lineNo: 16 },
+    { line: 'location: "Pakistan"', lineNo: 17 },
+    { line: 'projectsCompleted: 50', lineNo: 22 },
+    { line: 'happyClients: 22', lineNo: 23 },
+    { line: 'yearsExperience: 3', lineNo: 24 },
+    { line: 'email: "ali.raza@gmail.com"', lineNo: 39 },
+    { line: 'upwork: "upwork.com/fl/ali-raza-ml"', lineNo: 41 },
+    { line: '"Machine Learning"', lineNo: 30 },
+    { line: '"Generative AI & LLMs"', lineNo: 35 },
+  ],
+  about: [
+    { line: 'fullName: "Ali Raza"', lineNo: 23 },
+    { line: 'degree: "BS Software Engineering"', lineNo: 27 },
+    { line: 'institution: "PUCIT"', lineNo: 28 },
+    { line: 'upworkRating: "Top Rated 100% Job Success"', lineNo: 43 },
+    { line: '"Machine Learning Research"', lineNo: 46 },
+    { line: '"AI for Healthcare & Real Estate"', lineNo: 48 },
+  ],
+  skills: [
+    { line: 'name: "Python", level: "expert"', lineNo: 14 },
+    { line: 'name: "PyTorch", level: "expert"', lineNo: 22 },
+    { line: 'name: "TensorFlow", level: "advanced"', lineNo: 23 },
+    { line: 'name: "PostgreSQL", level: "expert"', lineNo: 32 },
+    { line: 'name: "Docker", level: "advanced"', lineNo: 40 },
+    { line: 'name: "MLflow", level: "advanced"', lineNo: 41 },
+    { line: 'name: "AWS", level: "advanced"', lineNo: 44 },
+    { line: 'name: "Hugging Face", level: "advanced"', lineNo: 25 },
+  ],
+  experience: [
+    { line: 'company: "Partsnord Europe AB"', lineNo: 17 },
+    { line: 'role: "Senior AI/ML Engineer"', lineNo: 18 },
+    { line: 'company: "TechSolutions", role: "CEO"', lineNo: 32 },
+    { line: 'company: "Upwork (Freelance)"', lineNo: 46 },
+    { line: '"50+ AI/ML projects with 5-star ratings"', lineNo: 51 },
+    { line: 'gpa: 3.8', lineNo: 80 },
+  ],
+  projects: [
+    { line: '"Healthcare Predictive Analytics Platform"', lineNo: 16 },
+    { line: '"Real Estate AI Lead Intelligence System"', lineNo: 31 },
+    { line: '"Inventory Demand Forecasting Automotive"', lineNo: 41 },
+    { line: '"NLP Text Classification Pipeline"', lineNo: 50 },
+    { line: '"Computer Vision Quality Inspector"', lineNo: 59 },
+    { line: 'accuracy: "94.2%"', lineNo: 53 },
+  ],
+  contact: [
+    { line: 'email: "ali.raza@gmail.com"', lineNo: 14 },
+    { line: 'phone: "+92 312 6912440"', lineNo: 15 },
+    { line: 'linkedin: "linkedin.com/in/ali-raza"', lineNo: 21 },
+    { line: 'github: "github.com/aliraza"', lineNo: 20 },
+    { line: 'availability: "Open to new projects"', lineNo: 27 },
+    { line: 'timezone: "PKT (UTC+5)"', lineNo: 29 },
+  ],
 }
 
 function FileIcon({ ext, color }: { ext: string; color: string }) {
@@ -53,12 +96,10 @@ function FileIcon({ ext, color }: { ext: string; color: string }) {
   )
 }
 
-// ─── Activity Bar Icons ───────────────────────────────────────────────────────
-
 function ExplorerIcon({ active }: { active: boolean }) {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill={active ? '#ffffff' : '#858585'}>
-      <path d="M20 6h-2.18c.07-.44.18-.86.18-1.3C18 2.1 15.9 0 13.3 0c-1.4 0-2.5.6-3.3 1.53L9 3 7.98 1.51C7.18.6 6.08 0 4.68 0 2.1 0 0 2.1 0 4.7c0 .44.11.86.18 1.3H0v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-4.3c1.2 0 2.3.82 2.3 2C15.3 4.9 14.2 6 13 6H9.5l1.6-2.2c.45-.6 1.15-.1 1.9-2.1zM2 4.7C2 3.2 3.2 2 4.68 2c.72 0 1.4.31 1.88.86L8.5 5.5C8 5.8 7.5 6 7 6H2V4.7zM20 20H2V8h18v12z" />
+      <path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" />
     </svg>
   )
 }
@@ -66,7 +107,7 @@ function ExplorerIcon({ active }: { active: boolean }) {
 function SearchIcon({ active }: { active: boolean }) {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill={active ? '#ffffff' : '#858585'}>
-      <path d="M15.25 0a8.25 8.25 0 0 0-6.18 13.72L1 21.88l1.12 1.12 8.06-8.06A8.25 8.25 0 1 0 15.25 0zm0 15a6.75 6.75 0 1 1 0-13.5 6.75 6.75 0 0 1 0 13.5z" />
+      <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
     </svg>
   )
 }
@@ -79,10 +120,18 @@ function GitIcon({ active }: { active: boolean }) {
   )
 }
 
+function RunDebugIcon({ active }: { active: boolean }) {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill={active ? '#ffffff' : '#858585'}>
+      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 14.5v-9l6 4.5z" />
+    </svg>
+  )
+}
+
 function ExtIcon({ active }: { active: boolean }) {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill={active ? '#ffffff' : '#858585'}>
-      <path d="M16.67 13.13C18.04 13.13 19 14.16 19 15.4v3.47C19 20 17.95 21 16.67 21H3.33C2.04 21 1 20 1 18.87V15.4c0-1.24.96-2.27 2.33-2.27h.88V8.27c0-1.24.96-2.27 2.13-2.27h1.25L9 4h8l1.42 2H20c1.1 0 2 .9 2 2v8h-2.5l-1.5-2.77c-.25-.45-.96-.1-.63.37l1.6 2.4H16.67zM3 18.8h14v-3.4H3v3.4z" />
+      <path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7s2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z" />
     </svg>
   )
 }
@@ -103,7 +152,531 @@ function SettingsIcon({ active }: { active: boolean }) {
   )
 }
 
-// ─── Editor content router ───────────────────────────────────────────────────
+function PortfolioHeader() {
+  return (
+    <div
+      style={{
+        height: '52px',
+        background: 'linear-gradient(90deg, #0a0a0f 0%, #0d1117 20%, #1a1a2e 50%, #0d1117 80%, #0a0a0f 100%)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderBottom: '1px solid rgba(0,122,204,0.25)',
+        position: 'relative',
+        overflow: 'hidden',
+        flexShrink: 0,
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: '400px',
+          height: '100%',
+          background: 'radial-gradient(ellipse at center, rgba(0,122,204,0.18) 0%, transparent 70%)',
+          pointerEvents: 'none',
+        }}
+      />
+      <div
+        className="shimmer-text"
+        style={{
+          fontFamily: "'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace",
+          fontWeight: 700,
+          fontSize: '20px',
+          letterSpacing: '8px',
+          textTransform: 'uppercase',
+          position: 'relative',
+        }}
+      >
+        {'⬡  ALI RAZA  ⬡'}
+      </div>
+      <div
+        style={{
+          fontFamily: 'monospace',
+          fontSize: '10px',
+          color: '#6a9955',
+          letterSpacing: '3px',
+          marginTop: '2px',
+          position: 'relative',
+        }}
+      >
+        {'// Senior AI/ML Engineer · Pakistan'}
+      </div>
+    </div>
+  )
+}
+
+interface ExplorerProps {
+  activeFile: FileId
+  openFiles: FileId[]
+  explorerOpen: boolean
+  outlineOpen: boolean
+  setExplorerOpen: (v: boolean) => void
+  setOutlineOpen: (v: boolean) => void
+  openFile: (id: FileId) => void
+  closeFile: (id: FileId, e: React.MouseEvent) => void
+  outlineMap: Record<FileId, string[]>
+}
+
+function ExplorerSidebar({
+  activeFile, openFiles, explorerOpen, outlineOpen,
+  setExplorerOpen, setOutlineOpen, openFile, closeFile, outlineMap,
+}: ExplorerProps) {
+  return (
+    <div className="overflow-y-auto flex-1 vscode-scrollbar">
+      <div className="mb-1">
+        <button
+          className="w-full flex items-center gap-1 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider hover:bg-white/5 transition-colors"
+          style={{ color: '#bbbbbb' }}
+        >
+          <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M5 4l6 4-6 4V4z" /></svg>
+          Open Editors
+        </button>
+        <div className="ml-2">
+          {openFiles.map(fid => {
+            const f = FILES.find(x => x.id === fid)!
+            return (
+              <button
+                key={fid}
+                className="w-full flex items-center justify-between px-4 py-0.5 text-[13px] group rounded-sm transition-colors"
+                style={{
+                  background: activeFile === fid ? '#37373d' : 'transparent',
+                  color: activeFile === fid ? '#ffffff' : '#9d9d9d',
+                }}
+                onClick={() => openFile(fid)}
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <FileIcon ext={f.ext} color={f.icon} />
+                  <span className="truncate">{f.name}</span>
+                </div>
+                <span
+                  className="opacity-0 group-hover:opacity-100 flex-shrink-0 w-4 h-4 flex items-center justify-center rounded hover:bg-white/20 transition-opacity"
+                  onClick={e => closeFile(fid, e)}
+                  style={{ fontSize: '12px' }}
+                >
+                  ×
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="mb-1">
+        <button
+          className="w-full flex items-center gap-1 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider hover:bg-white/5 transition-colors"
+          style={{ color: '#bbbbbb' }}
+          onClick={() => setExplorerOpen(!explorerOpen)}
+        >
+          <svg
+            width="10" height="10" viewBox="0 0 16 16" fill="currentColor"
+            style={{ transform: explorerOpen ? 'rotate(90deg)' : 'none', transition: 'transform 0.15s' }}
+          >
+            <path d="M5 4l6 4-6 4V4z" />
+          </svg>
+          Portfolio
+        </button>
+        {explorerOpen && (
+          <div className="ml-2">
+            <div className="flex items-center gap-1 px-2 py-0.5" style={{ color: '#e8c07d' }}>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M1.5 14h13l.5-.5V5l-.5-.5H7.71l-.86-.85L6.5 3.5h-5l-.5.5v10l.5.5z" fill="#dcb67a" />
+              </svg>
+              <span className="text-[13px]">src</span>
+            </div>
+            {FILES.map(f => (
+              <button
+                key={f.id}
+                className="w-full flex items-center gap-2 pl-6 pr-2 py-0.5 text-[13px] rounded-sm transition-colors"
+                style={{
+                  background: activeFile === f.id ? '#37373d' : 'transparent',
+                  color: activeFile === f.id ? '#ffffff' : '#cccccc',
+                }}
+                onClick={() => openFile(f.id)}
+              >
+                <FileIcon ext={f.ext} color={f.icon} />
+                <span>{f.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="mb-1">
+        <button
+          className="w-full flex items-center gap-1 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider hover:bg-white/5 transition-colors"
+          style={{ color: '#bbbbbb' }}
+          onClick={() => setOutlineOpen(!outlineOpen)}
+        >
+          <svg
+            width="10" height="10" viewBox="0 0 16 16" fill="currentColor"
+            style={{ transform: outlineOpen ? 'rotate(90deg)' : 'none', transition: 'transform 0.15s' }}
+          >
+            <path d="M5 4l6 4-6 4V4z" />
+          </svg>
+          Outline
+        </button>
+        {outlineOpen && (
+          <div className="ml-4">
+            {(outlineMap[activeFile] ?? []).map((symbol, i) => (
+              <div
+                key={i}
+                className="flex items-center gap-2 px-2 py-0.5 text-[12px] hover:bg-white/5 rounded-sm cursor-pointer"
+                style={{ color: '#cccccc' }}
+              >
+                <span style={{ color: '#75beff', fontSize: '10px' }}>⬡</span>
+                {symbol}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="mb-1">
+        <button
+          className="w-full flex items-center gap-1 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider hover:bg-white/5 transition-colors"
+          style={{ color: '#bbbbbb' }}
+        >
+          <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M5 4l6 4-6 4V4z" /></svg>
+          Timeline
+        </button>
+        <div className="ml-4 px-2 py-1 text-[11px]" style={{ color: '#6c6c6c' }}>
+          Local History • {new Date().toLocaleDateString()}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function SearchSidebar({ openFile }: { openFile: (id: FileId) => void }) {
+  const [query, setQuery] = useState('')
+
+  type Result = { fileId: FileId; line: string; lineNo: number }
+  const results: Result[] = query.length > 1
+    ? (Object.entries(SEARCH_INDEX) as [FileId, { line: string; lineNo: number }[]][])
+        .flatMap(([fileId, items]) =>
+          items
+            .filter(i => i.line.toLowerCase().includes(query.toLowerCase()))
+            .map(i => ({ fileId, line: i.line, lineNo: i.lineNo }))
+        )
+    : []
+
+  const highlightMatch = (text: string, q: string) => {
+    const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const parts = text.split(new RegExp(`(${escaped})`, 'gi'))
+    return parts.map((part, j) =>
+      part.toLowerCase() === q.toLowerCase()
+        ? <mark key={j} style={{ background: '#613315', color: '#f48771', borderRadius: '2px' }}>{part}</mark>
+        : <span key={j}>{part}</span>
+    )
+  }
+
+  return (
+    <div className="flex flex-col overflow-hidden flex-1">
+      <div className="p-2 flex-shrink-0">
+        <input
+          type="text"
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+          placeholder="Search"
+          autoFocus
+          className="w-full px-2 py-1 text-[13px] rounded outline-none"
+          style={{
+            background: '#3c3c3c',
+            border: '1px solid #5a5a5a',
+            color: '#cccccc',
+            fontFamily: "'JetBrains Mono', monospace",
+          }}
+        />
+        <div className="text-[10px] mt-1 px-1" style={{ color: '#6c6c6c' }}>
+          {query.length > 1
+            ? `${results.length} result${results.length !== 1 ? 's' : ''}`
+            : 'Type to search across all files'}
+        </div>
+      </div>
+      <div className="overflow-y-auto flex-1 vscode-scrollbar">
+        {results.map((r, i) => {
+          const f = FILES.find(x => x.id === r.fileId)!
+          return (
+            <button
+              key={i}
+              className="w-full flex flex-col px-3 py-1.5 hover:bg-white/5 text-left transition-colors"
+              onClick={() => openFile(r.fileId)}
+            >
+              <div className="flex items-center gap-1 mb-0.5">
+                <FileIcon ext={f.ext} color={f.icon} />
+                <span style={{ color: '#858585', fontSize: '11px' }}>{f.name}</span>
+                <span style={{ color: '#4e4e4e', fontSize: '10px', marginLeft: '4px' }}>:{r.lineNo}</span>
+              </div>
+              <span className="text-[12px] font-mono pl-4 truncate w-full text-left" style={{ color: '#cccccc' }}>
+                {highlightMatch(r.line, query)}
+              </span>
+            </button>
+          )
+        })}
+        {query.length > 1 && results.length === 0 && (
+          <div className="px-4 py-3 text-[12px]" style={{ color: '#6c6c6c' }}>
+            No results for &ldquo;{query}&rdquo;
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function SourceControlSidebar() {
+  const [commitMsg, setCommitMsg] = useState('')
+  const [committed, setCommitted] = useState(false)
+
+  const handleCommit = () => {
+    if (!commitMsg.trim()) return
+    setCommitted(true)
+    setCommitMsg('')
+    setTimeout(() => setCommitted(false), 3000)
+  }
+
+  const recentCommits = [
+    { hash: 'a3f9e12', msg: 'feat: add 3D skills ball component', time: 'just now' },
+    { hash: 'b7c2d45', msg: 'refactor: enhance VS Code UI panels', time: '2 min ago' },
+    { hash: 'c1a8f67', msg: 'style: improve portfolio header design', time: '5 min ago' },
+    { hash: 'd4e5b89', msg: 'feat: add functional activity bar panels', time: '10 min ago' },
+    { hash: 'e9f0c23', msg: 'init: VS Code portfolio layout', time: '1 day ago' },
+  ]
+
+  return (
+    <div className="flex flex-col overflow-hidden flex-1 text-[13px]">
+      <div className="p-2 flex-shrink-0" style={{ borderBottom: '1px solid #3e3e42' }}>
+        <input
+          value={commitMsg}
+          onChange={e => setCommitMsg(e.target.value)}
+          onKeyDown={e => { if (e.key === 'Enter') handleCommit() }}
+          placeholder="Message (Enter to commit)"
+          className="w-full px-2 py-1 text-[12px] rounded outline-none mb-1.5"
+          style={{ background: '#3c3c3c', border: '1px solid #5a5a5a', color: '#cccccc', fontFamily: 'monospace' }}
+        />
+        <button
+          onClick={handleCommit}
+          className="w-full py-0.5 text-[12px] rounded transition-colors"
+          style={{ background: committed ? '#2ea043' : '#007acc', color: '#fff' }}
+        >
+          {committed ? '✓ Committed to main' : '↑ Commit to main'}
+        </button>
+      </div>
+      <div className="overflow-y-auto flex-1 vscode-scrollbar">
+        <div className="px-2 py-1">
+          <div className="flex items-center gap-1 text-[11px] mb-1 uppercase tracking-wider" style={{ color: '#bbbbbb' }}>
+            <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M5 4l6 4-6 4V4z" /></svg>
+            Changes ({FILES.length})
+          </div>
+          {FILES.map(f => (
+            <div key={f.id} className="flex items-center justify-between pl-4 pr-2 py-0.5 hover:bg-white/5 rounded-sm cursor-default">
+              <div className="flex items-center gap-2">
+                <FileIcon ext={f.ext} color={f.icon} />
+                <span style={{ color: '#cccccc', fontSize: '12px' }}>{f.name}</span>
+              </div>
+              <span style={{ color: '#73c991', fontSize: '11px', fontFamily: 'monospace' }}>M</span>
+            </div>
+          ))}
+        </div>
+        <div className="px-2 py-1 mt-2">
+          <div className="text-[11px] uppercase tracking-wider mb-1 px-2" style={{ color: '#bbbbbb' }}>
+            Recent Commits
+          </div>
+          {recentCommits.map((c, i) => (
+            <div key={i} className="pl-4 pr-2 py-1.5 hover:bg-white/5 rounded-sm cursor-default">
+              <div className="flex items-center gap-2">
+                <span style={{ color: '#569cd6', fontSize: '10px', fontFamily: 'monospace' }}>{c.hash}</span>
+                <span style={{ color: '#6c6c6c', fontSize: '10px' }}>{c.time}</span>
+              </div>
+              <div style={{ color: '#cccccc', fontSize: '12px', marginTop: '1px' }}>{c.msg}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function RunDebugSidebar() {
+  const [running, setRunning] = useState(false)
+  const [output, setOutput] = useState<string[]>([])
+
+  const handleRun = () => {
+    if (running) return
+    setRunning(true)
+    setOutput([])
+    const lines = [
+      '▶ Starting Next.js development server...',
+      '✓ Compiled successfully',
+      '✓ Ready on http://localhost:3000',
+      '✓ Portfolio loaded: hero.tsx',
+      '✓ SkillsBall initialized',
+      '✓ All 6 modules loaded',
+      '⚡ Build time: 1.24s',
+    ]
+    lines.forEach((line, i) => {
+      setTimeout(() => {
+        setOutput(prev => [...prev, line])
+        if (i === lines.length - 1) setRunning(false)
+      }, i * 350)
+    })
+  }
+
+  const configs = [
+    { name: 'Launch Dev Server', env: 'Next.js', color: '#4ec9b0' },
+    { name: 'Build Production',  env: 'Node.js', color: '#569cd6' },
+    { name: 'Debug API Routes',  env: 'Node.js', color: '#c586c0' },
+    { name: 'Run Unit Tests',    env: 'Jest',    color: '#dcdcaa' },
+  ]
+
+  return (
+    <div className="flex flex-col overflow-hidden flex-1 text-[13px]">
+      <div className="p-2 flex-shrink-0" style={{ borderBottom: '1px solid #3e3e42' }}>
+        <button
+          onClick={handleRun}
+          disabled={running}
+          className="flex items-center gap-2 px-3 py-1 rounded text-[12px] transition-colors w-full justify-center"
+          style={{
+            background: running ? '#3a3a3a' : '#007acc',
+            color: running ? '#6c6c6c' : '#fff',
+            cursor: running ? 'not-allowed' : 'pointer',
+          }}
+        >
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6V2z" /></svg>
+          {running ? 'Running...' : 'Run Portfolio'}
+        </button>
+      </div>
+      <div className="overflow-y-auto flex-1 vscode-scrollbar">
+        <div className="px-2 py-1">
+          <div className="text-[11px] uppercase tracking-wider mb-1 px-2" style={{ color: '#bbbbbb' }}>
+            Launch Configurations
+          </div>
+          {configs.map((cfg, i) => (
+            <div
+              key={i}
+              className="flex items-center gap-2 px-3 py-1.5 hover:bg-white/5 rounded-sm cursor-pointer"
+              onClick={handleRun}
+            >
+              <svg width="12" height="12" viewBox="0 0 16 16" fill={cfg.color}><path d="M4 2l10 6-10 6V2z" /></svg>
+              <div>
+                <div style={{ color: '#cccccc', fontSize: '12px' }}>{cfg.name}</div>
+                <div style={{ color: '#858585', fontSize: '10px' }}>{cfg.env}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        {output.length > 0 && (
+          <div className="mx-2 mt-2 mb-2 p-2 rounded" style={{ background: '#0d1117', border: '1px solid #30363d' }}>
+            <div className="text-[10px] mb-1 uppercase tracking-wider" style={{ color: '#6c6c6c' }}>
+              Debug Console
+            </div>
+            {output.map((line, i) => (
+              <div
+                key={i}
+                className="text-[11px] font-mono"
+                style={{
+                  color: line.startsWith('✓') ? '#73c991' : line.startsWith('⚡') ? '#ffd700' : '#cccccc',
+                }}
+              >
+                {line}
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="px-2 py-1 mt-1">
+          <div className="text-[11px] uppercase tracking-wider mb-1 px-2" style={{ color: '#bbbbbb' }}>
+            Breakpoints
+          </div>
+          <div className="px-4 py-1 text-[11px]" style={{ color: '#6c6c6c' }}>
+            No breakpoints set
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ExtensionsSidebar() {
+  const [extSearch, setExtSearch] = useState('')
+
+  const installed = [
+    { name: 'ES7+ React/Redux Snippets',   publisher: 'dsznajder',     version: '4.4.3',  icon: '⚛', active: true  },
+    { name: 'Tailwind CSS IntelliSense',   publisher: 'bradlc',         version: '0.11.3', icon: '💨', active: true  },
+    { name: 'TypeScript Essentials',       publisher: 'ms-vscode',      version: '5.3.2',  icon: '🔷', active: true  },
+    { name: 'GitLens — Supercharged',      publisher: 'eamodio',        version: '14.9.0', icon: '🔍', active: true  },
+    { name: 'Prettier - Code formatter',  publisher: 'esbenp',          version: '10.1.0', icon: '✨', active: true  },
+    { name: 'Auto Rename Tag',             publisher: 'formulahendry',  version: '0.1.10', icon: '🏷', active: true  },
+    { name: 'Path Intellisense',           publisher: 'christian',      version: '2.8.5',  icon: '📂', active: false },
+  ]
+
+  const recommended = [
+    { name: 'Error Lens',   publisher: 'usernamehw', icon: '🔴' },
+    { name: 'Import Cost',  publisher: 'wix',         icon: '📦' },
+    { name: 'REST Client',  publisher: 'humao',        icon: '🌐' },
+  ]
+
+  const filteredInstalled = installed.filter(
+    e => !extSearch || e.name.toLowerCase().includes(extSearch.toLowerCase())
+  )
+
+  return (
+    <div className="flex flex-col overflow-hidden flex-1 text-[13px]">
+      <div className="p-2 flex-shrink-0">
+        <input
+          value={extSearch}
+          onChange={e => setExtSearch(e.target.value)}
+          placeholder="Search Extensions in Marketplace"
+          className="w-full px-2 py-1 text-[12px] rounded outline-none"
+          style={{ background: '#3c3c3c', border: '1px solid #5a5a5a', color: '#cccccc', fontFamily: 'monospace' }}
+        />
+      </div>
+      <div className="overflow-y-auto flex-1 vscode-scrollbar">
+        <div className="px-3 py-1 text-[11px] uppercase tracking-wider" style={{ color: '#6c6c6c' }}>
+          Installed — {filteredInstalled.length}
+        </div>
+        {filteredInstalled.map((ext, i) => (
+          <div key={i} className="flex items-start gap-2 px-3 py-1.5 hover:bg-white/5 cursor-pointer">
+            <div className="text-lg flex-shrink-0 leading-none mt-0.5">{ext.icon}</div>
+            <div className="min-w-0 flex-1">
+              <div className="text-[12px] truncate" style={{ color: '#cccccc' }}>{ext.name}</div>
+              <div className="text-[10px]" style={{ color: '#858585' }}>{ext.publisher} · v{ext.version}</div>
+            </div>
+            <div
+              className="flex-shrink-0 w-2.5 h-2.5 rounded-full mt-1.5"
+              style={{ background: ext.active ? '#3fb950' : '#6c6c6c' }}
+              title={ext.active ? 'Enabled' : 'Disabled'}
+            />
+          </div>
+        ))}
+        {!extSearch && (
+          <>
+            <div className="px-3 py-1 text-[11px] uppercase tracking-wider mt-2" style={{ color: '#6c6c6c' }}>
+              Recommended
+            </div>
+            {recommended.map((ext, i) => (
+              <div key={i} className="flex items-start gap-2 px-3 py-1.5 hover:bg-white/5 cursor-pointer">
+                <div className="text-lg flex-shrink-0 leading-none mt-0.5">{ext.icon}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[12px] truncate" style={{ color: '#cccccc' }}>{ext.name}</div>
+                  <div className="text-[10px]" style={{ color: '#858585' }}>{ext.publisher}</div>
+                </div>
+                <button
+                  className="text-[10px] px-1.5 py-0.5 rounded flex-shrink-0"
+                  style={{ background: 'rgba(0,122,204,0.15)', color: '#007acc', border: '1px solid rgba(0,122,204,0.4)' }}
+                >
+                  Install
+                </button>
+              </div>
+            ))}
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
 
 function EditorContent({ fileId }: { fileId: FileId }) {
   switch (fileId) {
@@ -116,16 +689,13 @@ function EditorContent({ fileId }: { fileId: FileId }) {
   }
 }
 
-// ─── Breadcrumb ──────────────────────────────────────────────────────────────
-
 function Breadcrumb({ fileId }: { fileId: FileId }) {
   const f = FILES.find(f => f.id === fileId)!
   return (
-    <div className="flex items-center gap-1 px-4 py-1 border-b text-xs" style={{
-      borderColor: '#3e3e42',
-      color: '#cccccc',
-      background: '#1e1e1e',
-    }}>
+    <div
+      className="flex items-center gap-1 px-4 py-1 border-b text-xs flex-shrink-0"
+      style={{ borderColor: '#3e3e42', color: '#cccccc', background: '#1e1e1e' }}
+    >
       <span style={{ color: '#858585' }}>portfolio</span>
       <span style={{ color: '#858585' }}> › </span>
       <span style={{ color: '#cccccc' }}>{f.name}</span>
@@ -133,18 +703,41 @@ function Breadcrumb({ fileId }: { fileId: FileId }) {
   )
 }
 
-// ─── Main VS Code Layout ─────────────────────────────────────────────────────
+const OUTLINE_MAP: Record<FileId, string[]> = {
+  hero:       ['developer', 'stats', 'specializations', 'contact', 'tagline'],
+  about:      ['Developer', 'Education', 'profile', 'bio', 'interests'],
+  skills:     ['SkillLevel', 'Skill', 'languages', 'mlFrameworks', 'databases', 'mlopsTools', 'aiAreas'],
+  experience: ['Experience', 'experience[]', 'education'],
+  projects:   ['Project', 'projects[]'],
+  contact:    ['ContactInfo', 'contact', 'sendMessage'],
+}
+
+const ACTIVITY_ITEMS: { id: ActivityId; Icon: React.FC<{ active: boolean }>; label: string }[] = [
+  { id: 'explorer', Icon: ExplorerIcon, label: 'Explorer' },
+  { id: 'search',   Icon: SearchIcon,   label: 'Search' },
+  { id: 'git',      Icon: GitIcon,      label: 'Source Control' },
+  { id: 'run',      Icon: RunDebugIcon, label: 'Run and Debug' },
+  { id: 'ext',      Icon: ExtIcon,      label: 'Extensions' },
+]
+
+const SIDEBAR_TITLE: Record<ActivityId, string> = {
+  explorer: 'Explorer',
+  search:   'Search',
+  git:      'Source Control',
+  run:      'Run and Debug',
+  ext:      'Extensions',
+}
 
 export function VSCodeLayout() {
-  const [activeFile, setActiveFile] = useState<FileId>('hero')
-  const [openFiles, setOpenFiles] = useState<FileId[]>(['hero', 'about', 'skills'])
-  const [sidebarOpen, setSidebarOpen] = useState(true)
-  const [activeActivity, setActiveActivity] = useState<'explorer' | 'search' | 'git' | 'ext'>('explorer')
-  const [explorerOpen, setExplorerOpen] = useState(true)
-  const [outlineOpen, setOutlineOpen] = useState(true)
-  const [isMobile, setIsMobile] = useState(false)
-  const [currentTime, setCurrentTime] = useState('')
-  const [currentLine, setCurrentLine] = useState(1)
+  const [activeFile,     setActiveFile]     = useState<FileId>('hero')
+  const [openFiles,      setOpenFiles]      = useState<FileId[]>(['hero', 'about', 'skills'])
+  const [sidebarOpen,    setSidebarOpen]    = useState(true)
+  const [activeActivity, setActiveActivity] = useState<ActivityId>('explorer')
+  const [explorerOpen,   setExplorerOpen]   = useState(true)
+  const [outlineOpen,    setOutlineOpen]    = useState(true)
+  const [isMobile,       setIsMobile]       = useState(false)
+  const [currentTime,    setCurrentTime]    = useState('')
+  const [currentLine,    setCurrentLine]    = useState(1)
   const editorRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -167,9 +760,7 @@ export function VSCodeLayout() {
   const openFile = (id: FileId) => {
     setActiveFile(id)
     setCurrentLine(1)
-    if (!openFiles.includes(id)) {
-      setOpenFiles(prev => [...prev, id])
-    }
+    if (!openFiles.includes(id)) setOpenFiles(prev => [...prev, id])
     if (isMobile) setSidebarOpen(false)
     editorRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -178,21 +769,18 @@ export function VSCodeLayout() {
     e.stopPropagation()
     const next = openFiles.filter(f => f !== id)
     setOpenFiles(next)
-    if (activeFile === id) {
-      setActiveFile(next[next.length - 1] ?? 'hero')
-    }
+    if (activeFile === id) setActiveFile(next[next.length - 1] ?? 'hero')
   }
 
   const curFile = FILES.find(f => f.id === activeFile)!
 
-  // ── Outline entries per file ─────────────────────────────────────────────
-  const outlineMap: Record<FileId, string[]> = {
-    hero:       ['developer', 'stats', 'specializations', 'contact', 'tagline'],
-    about:      ['Developer', 'Education', 'profile', 'bio', 'interests'],
-    skills:     ['SkillLevel', 'Skill', 'languages', 'mlFrameworks', 'databases', 'mlopsTools', 'aiAreas'],
-    experience: ['Experience', 'experience[]', 'education'],
-    projects:   ['Project', 'projects[]'],
-    contact:    ['ContactInfo', 'contact', 'sendMessage'],
+  const handleActivityClick = (id: ActivityId) => {
+    if (activeActivity === id) {
+      setSidebarOpen(!sidebarOpen)
+    } else {
+      setActiveActivity(id)
+      setSidebarOpen(true)
+    }
   }
 
   return (
@@ -205,31 +793,25 @@ export function VSCodeLayout() {
         fontFamily: "'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace",
       }}
     >
-      {/* ─── Title Bar ─────────────────────────────────────────────────────── */}
+      {/* ─── Portfolio Name Header ────────────────────────────────────────── */}
+      <PortfolioHeader />
+
+      {/* ─── VS Code Title Bar ────────────────────────────────────────────── */}
       <div
         className="flex items-center justify-between flex-shrink-0 px-3"
         style={{ height: '30px', background: '#3c3c3c', borderBottom: '1px solid #2d2d2d' }}
       >
-        {/* macOS-style traffic lights */}
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full" style={{ background: '#ff5f57' }} />
           <div className="w-3 h-3 rounded-full" style={{ background: '#febc2e' }} />
           <div className="w-3 h-3 rounded-full" style={{ background: '#28c840' }} />
         </div>
-
-        {/* Menu bar */}
         <div className="hidden md:flex items-center gap-4 text-xs" style={{ color: '#cccccc' }}>
           {['File', 'Edit', 'Selection', 'View', 'Go', 'Run', 'Terminal', 'Help'].map(m => (
-            <span key={m} className="hover:bg-white/10 px-2 py-0.5 rounded cursor-default">{m}</span>
+            <span key={m} className="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition-colors">{m}</span>
           ))}
         </div>
-
-        {/* Center title */}
-        <div className="text-xs" style={{ color: '#cccccc' }}>
-          ali-raza-portfolio — Visual Studio Code
-        </div>
-
-        {/* Right: time + mobile menu */}
+        <div className="text-xs" style={{ color: '#cccccc' }}>portfolio — Visual Studio Code</div>
         <div className="flex items-center gap-3">
           <span className="text-xs hidden md:block" style={{ color: '#858585' }}>{currentTime}</span>
           <button
@@ -244,7 +826,7 @@ export function VSCodeLayout() {
         </div>
       </div>
 
-      {/* ─── Main Area ─────────────────────────────────────────────────────── */}
+      {/* ─── Main Area ────────────────────────────────────────────────────── */}
       <div className="flex flex-1 overflow-hidden">
 
         {/* ─── Activity Bar ────────────────────────────────────────────────── */}
@@ -252,37 +834,33 @@ export function VSCodeLayout() {
           className="hidden md:flex flex-col items-center py-2 flex-shrink-0"
           style={{ width: '48px', background: '#333333', borderRight: '1px solid #2d2d2d' }}
         >
-          {/* Top icons */}
           <div className="flex flex-col items-center gap-1 flex-1">
-            {[
-              { id: 'explorer' as const, Icon: ExplorerIcon },
-              { id: 'search'   as const, Icon: SearchIcon },
-              { id: 'git'      as const, Icon: GitIcon },
-              { id: 'ext'      as const, Icon: ExtIcon },
-            ].map(({ id, Icon }) => (
+            {ACTIVITY_ITEMS.map(({ id, Icon, label }) => (
               <button
                 key={id}
-                className="w-10 h-10 flex items-center justify-center rounded transition-colors relative"
+                title={label}
+                className="w-10 h-10 flex items-center justify-center rounded transition-colors relative group"
                 style={{
-                  color: activeActivity === id ? '#ffffff' : '#858585',
-                  borderLeft: activeActivity === id ? '2px solid #ffffff' : '2px solid transparent',
+                  color: activeActivity === id && sidebarOpen ? '#ffffff' : '#858585',
+                  borderLeft: activeActivity === id && sidebarOpen ? '2px solid #ffffff' : '2px solid transparent',
                 }}
-                onClick={() => {
-                  setActiveActivity(id)
-                  setSidebarOpen(activeActivity !== id || !sidebarOpen)
-                }}
+                onClick={() => handleActivityClick(id)}
               >
-                <Icon active={activeActivity === id} />
+                <Icon active={activeActivity === id && sidebarOpen} />
+                <span
+                  className="absolute left-full ml-2 px-2 py-0.5 text-[11px] rounded pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity z-50 whitespace-nowrap"
+                  style={{ background: '#252526', color: '#cccccc', border: '1px solid #454545' }}
+                >
+                  {label}
+                </span>
               </button>
             ))}
           </div>
-
-          {/* Bottom icons */}
           <div className="flex flex-col items-center gap-1">
-            <button className="w-10 h-10 flex items-center justify-center">
+            <button className="w-10 h-10 flex items-center justify-center" title="Account">
               <AccountIcon active={false} />
             </button>
-            <button className="w-10 h-10 flex items-center justify-center">
+            <button className="w-10 h-10 flex items-center justify-center" title="Settings">
               <SettingsIcon active={false} />
             </button>
           </div>
@@ -298,170 +876,47 @@ export function VSCodeLayout() {
               borderRight: '1px solid #3e3e42',
               zIndex: isMobile ? 50 : undefined,
               position: isMobile ? 'absolute' : undefined,
-              top: isMobile ? '30px' : undefined,
+              top: isMobile ? '82px' : undefined,
               left: isMobile ? '0' : undefined,
               bottom: isMobile ? '22px' : undefined,
             }}
           >
-            {/* Sidebar Title */}
             <div
-              className="px-4 py-2 text-[11px] font-bold tracking-widest uppercase flex-shrink-0"
+              className="px-4 py-2 text-[11px] font-bold tracking-widest uppercase flex-shrink-0 flex items-center justify-between"
               style={{ color: '#bbbbbb', letterSpacing: '0.1em' }}
             >
-              Explorer
+              <span>{SIDEBAR_TITLE[activeActivity]}</span>
+              {isMobile && (
+                <button onClick={() => setSidebarOpen(false)} style={{ color: '#858585' }}>×</button>
+              )}
             </div>
 
-            <div className="overflow-y-auto flex-1 vscode-scrollbar">
-
-              {/* OPEN EDITORS */}
-              <div className="mb-1">
-                <button
-                  className="w-full flex items-center gap-1 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider hover:bg-white/5 transition-colors"
-                  style={{ color: '#bbbbbb' }}
-                  onClick={() => {}}
-                >
-                  <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M5 4l6 4-6 4V4z" />
-                  </svg>
-                  Open Editors
-                </button>
-                <div className="ml-2">
-                  {openFiles.map(fid => {
-                    const f = FILES.find(x => x.id === fid)!
-                    return (
-                      <button
-                        key={fid}
-                        className="w-full flex items-center justify-between px-4 py-0.5 text-[13px] group rounded-sm transition-colors"
-                        style={{
-                          background: activeFile === fid ? '#37373d' : 'transparent',
-                          color: activeFile === fid ? '#ffffff' : '#9d9d9d',
-                        }}
-                        onClick={() => openFile(fid)}
-                      >
-                        <div className="flex items-center gap-2 min-w-0">
-                          <FileIcon ext={f.ext} color={f.icon} />
-                          <span className="truncate">{f.name}</span>
-                        </div>
-                        <span
-                          className="opacity-0 group-hover:opacity-100 flex-shrink-0 w-4 h-4 flex items-center justify-center rounded hover:bg-white/20 transition-opacity"
-                          onClick={(e) => closeFile(fid, e)}
-                          style={{ fontSize: '12px' }}
-                        >
-                          ×
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              {/* PORTFOLIO */}
-              <div className="mb-1">
-                <button
-                  className="w-full flex items-center gap-1 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider hover:bg-white/5 transition-colors"
-                  style={{ color: '#bbbbbb' }}
-                  onClick={() => setExplorerOpen(!explorerOpen)}
-                >
-                  <svg
-                    width="10" height="10" viewBox="0 0 16 16" fill="currentColor"
-                    style={{ transform: explorerOpen ? 'rotate(90deg)' : 'none', transition: 'transform 0.15s' }}
-                  >
-                    <path d="M5 4l6 4-6 4V4z" />
-                  </svg>
-                  Portfolio
-                </button>
-
-                {explorerOpen && (
-                  <div className="ml-2">
-                    {/* src folder */}
-                    <div className="flex items-center gap-1 px-2 py-0.5" style={{ color: '#e8c07d' }}>
-                      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-                        <path d="M1.5 14h13l.5-.5V5l-.5-.5H7.71l-.86-.85L6.5 3.5h-5l-.5.5v10l.5.5z" fill="#dcb67a" />
-                      </svg>
-                      <span className="text-[13px]">src</span>
-                    </div>
-
-                    {/* Files */}
-                    {FILES.map(f => (
-                      <button
-                        key={f.id}
-                        className="w-full flex items-center gap-2 pl-6 pr-2 py-0.5 text-[13px] rounded-sm transition-colors"
-                        style={{
-                          background: activeFile === f.id ? '#37373d' : 'transparent',
-                          color: activeFile === f.id ? '#ffffff' : '#cccccc',
-                        }}
-                        onClick={() => openFile(f.id)}
-                      >
-                        <FileIcon ext={f.ext} color={f.icon} />
-                        <span>{f.name}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* OUTLINE */}
-              <div className="mb-1">
-                <button
-                  className="w-full flex items-center gap-1 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider hover:bg-white/5 transition-colors"
-                  style={{ color: '#bbbbbb' }}
-                  onClick={() => setOutlineOpen(!outlineOpen)}
-                >
-                  <svg
-                    width="10" height="10" viewBox="0 0 16 16" fill="currentColor"
-                    style={{ transform: outlineOpen ? 'rotate(90deg)' : 'none', transition: 'transform 0.15s' }}
-                  >
-                    <path d="M5 4l6 4-6 4V4z" />
-                  </svg>
-                  Outline
-                </button>
-
-                {outlineOpen && (
-                  <div className="ml-4">
-                    {(outlineMap[activeFile] ?? []).map((symbol, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center gap-2 px-2 py-0.5 text-[12px] hover:bg-white/5 rounded-sm cursor-default"
-                        style={{ color: '#cccccc' }}
-                      >
-                        <span style={{ color: '#75beff', fontSize: '10px' }}>⬡</span>
-                        {symbol}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* TIMELINE */}
-              <div className="mb-1">
-                <button
-                  className="w-full flex items-center gap-1 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider hover:bg-white/5 transition-colors"
-                  style={{ color: '#bbbbbb' }}
-                >
-                  <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M5 4l6 4-6 4V4z" />
-                  </svg>
-                  Timeline
-                </button>
-                <div className="ml-4 px-2 py-1 text-[11px]" style={{ color: '#6c6c6c' }}>
-                  Local History • {new Date().toLocaleDateString()}
-                </div>
-              </div>
-            </div>
+            {activeActivity === 'explorer' && (
+              <ExplorerSidebar
+                activeFile={activeFile}
+                openFiles={openFiles}
+                explorerOpen={explorerOpen}
+                outlineOpen={outlineOpen}
+                setExplorerOpen={setExplorerOpen}
+                setOutlineOpen={setOutlineOpen}
+                openFile={openFile}
+                closeFile={closeFile}
+                outlineMap={OUTLINE_MAP}
+              />
+            )}
+            {activeActivity === 'search' && <SearchSidebar openFile={openFile} />}
+            {activeActivity === 'git'    && <SourceControlSidebar />}
+            {activeActivity === 'run'    && <RunDebugSidebar />}
+            {activeActivity === 'ext'    && <ExtensionsSidebar />}
           </div>
         )}
 
         {/* ─── Editor Area ─────────────────────────────────────────────────── */}
         <div className="flex flex-col flex-1 overflow-hidden" style={{ background: '#1e1e1e' }}>
-
           {/* Tab Bar */}
           <div
             className="flex items-end flex-shrink-0 overflow-x-auto vscode-tabs-scroll"
-            style={{
-              background: '#252526',
-              borderBottom: '1px solid #3e3e42',
-              minHeight: '35px',
-            }}
+            style={{ background: '#252526', borderBottom: '1px solid #3e3e42', minHeight: '35px' }}
           >
             {openFiles.map(fid => {
               const f = FILES.find(x => x.id === fid)!
@@ -484,7 +939,7 @@ export function VSCodeLayout() {
                   <span
                     className="opacity-0 group-hover:opacity-100 w-4 h-4 flex items-center justify-center rounded hover:bg-white/20 transition-opacity ml-1"
                     style={{ fontSize: '13px' }}
-                    onClick={(e) => closeFile(fid, e)}
+                    onClick={e => closeFile(fid, e)}
                   >
                     ×
                   </span>
@@ -501,11 +956,9 @@ export function VSCodeLayout() {
             ref={editorRef}
             className="flex-1 overflow-y-auto vscode-scrollbar"
             style={{ background: '#1e1e1e' }}
-            onScroll={(e) => {
-              const el = e.currentTarget
+            onScroll={e => {
               const lineHeight = 21
-              const scrollTop = el.scrollTop
-              const estimated = Math.max(1, Math.floor(scrollTop / lineHeight) + 1)
+              const estimated = Math.max(1, Math.floor(e.currentTarget.scrollTop / lineHeight) + 1)
               setCurrentLine(Math.min(estimated, curFile.lines))
             }}
           >
@@ -514,16 +967,11 @@ export function VSCodeLayout() {
         </div>
       </div>
 
-      {/* ─── Status Bar ──────────────────────────────────────────────────────── */}
+      {/* ─── Status Bar ────────────────────────────────────────────────────── */}
       <div
         className="flex items-center justify-between px-3 flex-shrink-0 text-[11px]"
-        style={{
-          height: '22px',
-          background: '#007acc',
-          color: '#ffffff',
-        }}
+        style={{ height: '22px', background: '#007acc', color: '#ffffff' }}
       >
-        {/* Left */}
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1">
             <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
@@ -533,22 +981,16 @@ export function VSCodeLayout() {
           </span>
           <span className="hidden sm:block">⟳ Sync</span>
           <span className="hidden sm:flex items-center gap-1">
-            <span>⚠</span>
-            <span>0</span>
-            <span className="ml-1">✕</span>
-            <span>0</span>
+            <span>⚠</span><span>0</span>
+            <span className="ml-1">✕</span><span>0</span>
           </span>
         </div>
-
-        {/* Center */}
         <div className="hidden md:flex items-center gap-3">
           <span>{curFile.name}</span>
           <span>Ln {currentLine}, Col 1</span>
           <span>UTF-8</span>
           <span>CRLF</span>
         </div>
-
-        {/* Right */}
         <div className="flex items-center gap-3">
           <span className="hidden sm:block">TypeScript React</span>
           <span className="flex items-center gap-1">
