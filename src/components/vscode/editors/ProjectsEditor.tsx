@@ -2,6 +2,58 @@
 
 import React, { useState } from 'react'
 
+function HealthcareIcon({ color }: { color: string }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" fill={color} fillOpacity="0.15" stroke={color} strokeWidth="1.5" />
+      <path d="M12 8v8M8 12h8" stroke={color} strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function RealEstateIcon({ color }: { color: string }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 21h18M3 7l9-4 9 4" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M3 21V7M21 21V7" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+      <rect x="9" y="13" width="6" height="8" rx="0.5" fill={color} fillOpacity="0.2" stroke={color} strokeWidth="1.5" />
+      <rect x="6" y="10" width="12" height="3" rx="0.5" fill={color} fillOpacity="0.15" stroke={color} strokeWidth="1.2" />
+    </svg>
+  )
+}
+
+function AutomotiveIcon({ color }: { color: string }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="9" stroke={color} strokeWidth="1.5" fill={color} fillOpacity="0.08" />
+      <circle cx="12" cy="12" r="4" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="1.2" />
+      <circle cx="12" cy="12" r="1.5" fill={color} />
+      <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function NLPIcon({ color }: { color: string }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="5" width="18" height="14" rx="2" fill={color} fillOpacity="0.1" stroke={color} strokeWidth="1.5" />
+      <path d="M7 9h10M7 12h7M7 15h5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function VisionIcon({ color }: { color: string }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill={color} fillOpacity="0.1" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="3.5" fill={color} fillOpacity="0.25" stroke={color} strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="1" fill={color} />
+    </svg>
+  )
+}
+
+type ProjectIcon = React.FC<{ color: string }>
+
 interface Project {
   title: string
   client: string
@@ -9,7 +61,7 @@ interface Project {
   stack: string[]
   metrics: { label: string; value: string }[]
   status: 'completed' | 'ongoing'
-  icon: string
+  Icon: ProjectIcon
   color: string
 }
 
@@ -18,7 +70,7 @@ const projects: Project[] = [
     title: 'Healthcare Predictive Analytics Platform',
     client: 'Multiple Healthcare Providers',
     description: 'Patient flow forecasting & resource planning system. Real-time dashboards for hospital management with 99.9% uptime.',
-    icon: '🏥',
+    Icon: HealthcareIcon,
     color: '#4ec9b0',
     status: 'completed',
     stack: ['Python', 'PyTorch', 'PostgreSQL', 'FastAPI', 'MLflow', 'Docker'],
@@ -32,7 +84,7 @@ const projects: Project[] = [
     title: 'Real Estate AI — Lead Intelligence System',
     client: 'Dispo Genius, USA',
     description: 'AI-powered real estate automation platform with lead scoring, predictive market analytics, and automated workflows.',
-    icon: '🏠',
+    Icon: RealEstateIcon,
     color: '#569cd6',
     status: 'completed',
     stack: ['Python', 'AI/ML', 'FastAPI', 'Property Management'],
@@ -44,7 +96,7 @@ const projects: Project[] = [
     title: 'Inventory Demand Forecasting — Automotive',
     client: 'Partsnord Europe AB',
     description: 'Time-series forecasting for automotive parts inventory. Reduced stock-outs and overstock using advanced ML models.',
-    icon: '🚗',
+    Icon: AutomotiveIcon,
     color: '#dcdcaa',
     status: 'ongoing',
     stack: ['Python', 'Time Series', 'PyTorch', 'MLOps'],
@@ -54,7 +106,7 @@ const projects: Project[] = [
     title: 'NLP Text Classification Pipeline',
     client: 'Global Client',
     description: 'Multi-class document classification system using fine-tuned Transformer models with sub-100ms inference latency.',
-    icon: '📄',
+    Icon: NLPIcon,
     color: '#c586c0',
     status: 'completed',
     stack: ['Python', 'Hugging Face', 'Transformers', 'FastAPI'],
@@ -67,7 +119,7 @@ const projects: Project[] = [
     title: 'Computer Vision Quality Inspector',
     client: 'Manufacturing Client',
     description: 'Automated defect detection for manufacturing lines using custom CNN architecture. Near-perfect precision & recall.',
-    icon: '👁️',
+    Icon: VisionIcon,
     color: '#ce9178',
     status: 'completed',
     stack: ['Python', 'PyTorch', 'OpenCV', 'Docker'],
@@ -116,10 +168,10 @@ export function ProjectsEditor() {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0"
+                    className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
                     style={{ background: `${p.color}18`, border: `1px solid ${p.color}44` }}
                   >
-                    {p.icon}
+                    <p.Icon color={p.color} />
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold leading-tight" style={{ color: p.color }}>{p.title}</h3>
@@ -134,7 +186,7 @@ export function ProjectsEditor() {
                       : { background: 'rgba(63,185,80,0.12)', color: '#3fb950', border: '1px solid rgba(63,185,80,0.3)' }
                   }
                 >
-                  {p.status === 'ongoing' ? '🔄 Ongoing' : '✅ Done'}
+                  {p.status === 'ongoing' ? '↻ Ongoing' : '✓ Done'}
                 </span>
               </div>
 
@@ -201,3 +253,4 @@ export function ProjectsEditor() {
     </div>
   )
 }
+
