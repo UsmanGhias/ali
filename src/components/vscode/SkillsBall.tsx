@@ -25,7 +25,7 @@ const SKILLS_DATA: SkillDef[] = [
   { text: 'TensorFlow',      Icon: SiTensorflow,     color: '#FF6F00' },
   { text: 'Scikit-learn',    Icon: SiScikitlearn,    color: '#F7931E' },
   { text: 'Hugging Face',    Icon: SiHuggingface,    color: '#FFD21E' },
-  { text: 'Machine Learning',Icon: TbBrain,          color: '#4ec9b0' },
+  { text: 'Machine Learning', Icon: TbBrain,          color: '#4ec9b0' },
   { text: 'Deep Learning',   Icon: TbBrain,          color: '#c586c0' },
   { text: 'NLP',             Icon: TbRobot,          color: '#9cdcfe' },
   { text: 'Computer Vision', Icon: TbEye,            color: '#569cd6' },
