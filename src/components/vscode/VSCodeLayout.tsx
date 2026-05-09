@@ -728,6 +728,14 @@ const SIDEBAR_TITLE: Record<ActivityId, string> = {
   ext:      'Extensions',
 }
 
+type StatusPanel = 'notifications' | 'problems' | 'language' | 'encoding' | null
+
+const ALL_NOTIFICATIONS = [
+  { id: 1, icon: '✅', title: 'Portfolio deployed', time: 'just now',   color: '#3fb950' },
+  { id: 2, icon: '⚡', title: 'Build succeeded in 1.24s', time: '2 min', color: '#ffd700' },
+  { id: 3, icon: '🔵', title: 'AI/ML Engineer — Available for hire', time: '5 min', color: '#007acc' },
+]
+
 export function VSCodeLayout() {
   const [activeFile,     setActiveFile]     = useState<FileId>('hero')
   const [openFiles,      setOpenFiles]      = useState<FileId[]>(['hero', 'about', 'skills'])
@@ -738,6 +746,9 @@ export function VSCodeLayout() {
   const [isMobile,       setIsMobile]       = useState(false)
   const [currentTime,    setCurrentTime]    = useState('')
   const [currentLine,    setCurrentLine]    = useState(1)
+  const [statusPanel,    setStatusPanel]    = useState<StatusPanel>(null)
+  const [syncing,        setSyncing]        = useState(false)
+  const [notifications,  setNotifications]  = useState(ALL_NOTIFICATIONS)
   const editorRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -756,6 +767,15 @@ export function VSCodeLayout() {
     const t = setInterval(tick, 1000)
     return () => clearInterval(t)
   }, [])
+
+  const handleSync = () => {
+    if (syncing) return
+    setSyncing(true)
+    setTimeout(() => setSyncing(false), 1500)
+  }
+
+  const toggleStatusPanel = (panel: StatusPanel) =>
+    setStatusPanel(prev => prev === panel ? null : panel)
 
   const openFile = (id: FileId) => {
     setActiveFile(id)
@@ -811,9 +831,7 @@ export function VSCodeLayout() {
             <span key={m} className="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition-colors">{m}</span>
           ))}
         </div>
-        <div className="text-xs" style={{ color: '#cccccc' }}>portfolio — Visual Studio Code</div>
         <div className="flex items-center gap-3">
-          <span className="text-xs hidden md:block" style={{ color: '#858585' }}>{currentTime}</span>
           <button
             className="md:hidden p-1 rounded hover:bg-white/10 transition-colors"
             onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -968,41 +986,196 @@ export function VSCodeLayout() {
       </div>
 
       {/* ─── Status Bar ────────────────────────────────────────────────────── */}
-      <div
-        className="flex items-center justify-between px-3 flex-shrink-0 text-[11px]"
-        style={{ height: '22px', background: '#007acc', color: '#ffffff' }}
-      >
-        <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1">
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
-              <path d="M15.145 0L8 5.934 2.147 0H0v.439l5.864 5.899-5.864 5.964V13h2.147L8 7.933 13.853 13H16v-.698L10.136 6.338 16 .439V0h-.855z" />
-            </svg>
-            main
-          </span>
-          <span className="hidden sm:block">⟳ Sync</span>
-          <span className="hidden sm:flex items-center gap-1">
-            <span>⚠</span><span>0</span>
-            <span className="ml-1">✕</span><span>0</span>
-          </span>
-        </div>
-        <div className="hidden md:flex items-center gap-3">
-          <span>{curFile.name}</span>
-          <span>Ln {currentLine}, Col 1</span>
-          <span>UTF-8</span>
-          <span>CRLF</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="hidden sm:block">TypeScript React</span>
-          <span className="flex items-center gap-1">
-            <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
-              <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M8 4v5l3 3" stroke="currentColor" strokeWidth="1.5" fill="none" />
-            </svg>
-            {currentTime}
-          </span>
-          <span className="hidden sm:block">🔔</span>
+      <div className="relative flex-shrink-0">
+        {/* Notification popover */}
+        {statusPanel === 'notifications' && (
+          <div
+            className="absolute bottom-full right-0 mb-1 rounded-lg overflow-hidden shadow-2xl z-50"
+            style={{ width: '320px', background: '#252526', border: '1px solid #3e3e42' }}
+          >
+            <div
+              className="flex items-center justify-between px-3 py-2"
+              style={{ borderBottom: '1px solid #3e3e42', color: '#cccccc', fontSize: '12px' }}
+            >
+              <span className="font-semibold">Notifications ({notifications.length})</span>
+              <button
+                onClick={() => { setNotifications([]); setStatusPanel(null) }}
+                className="text-[10px] hover:text-white transition-colors"
+                style={{ color: '#858585' }}
+              >
+                Clear all
+              </button>
+            </div>
+            {notifications.length === 0 ? (
+              <div className="px-4 py-4 text-[12px] text-center" style={{ color: '#858585' }}>
+                No notifications
+              </div>
+            ) : notifications.map(n => (
+              <div
+                key={n.id}
+                className="flex items-start gap-3 px-3 py-2.5 hover:bg-white/5 cursor-pointer group"
+                style={{ borderBottom: '1px solid #3e3e42' }}
+              >
+                <span style={{ fontSize: '16px', lineHeight: 1 }}>{n.icon}</span>
+                <div className="flex-1 min-w-0">
+                  <div className="text-[12px]" style={{ color: '#cccccc' }}>{n.title}</div>
+                  <div className="text-[10px] mt-0.5" style={{ color: '#858585' }}>{n.time} ago</div>
+                </div>
+                <button
+                  className="opacity-0 group-hover:opacity-100 text-[12px] hover:text-white transition-all flex-shrink-0"
+                  style={{ color: '#858585' }}
+                  onClick={e => { e.stopPropagation(); setNotifications(prev => prev.filter(x => x.id !== n.id)) }}
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Problems popover */}
+        {statusPanel === 'problems' && (
+          <div
+            className="absolute bottom-full left-0 mb-1 rounded-lg overflow-hidden shadow-2xl z-50"
+            style={{ width: '280px', background: '#252526', border: '1px solid #3e3e42' }}
+          >
+            <div
+              className="flex items-center px-3 py-2"
+              style={{ borderBottom: '1px solid #3e3e42', color: '#cccccc', fontSize: '12px' }}
+            >
+              <span className="font-semibold">Problems</span>
+            </div>
+            <div className="px-4 py-4 text-[12px] text-center" style={{ color: '#858585' }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="mx-auto mb-2" stroke="#3fb950" strokeWidth="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              No problems found in workspace
+            </div>
+          </div>
+        )}
+
+        {/* Language popover */}
+        {statusPanel === 'language' && (
+          <div
+            className="absolute bottom-full right-12 mb-1 rounded-lg overflow-hidden shadow-2xl z-50"
+            style={{ width: '200px', background: '#252526', border: '1px solid #3e3e42' }}
+          >
+            <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider" style={{ color: '#858585', borderBottom: '1px solid #3e3e42' }}>
+              Select Language Mode
+            </div>
+            {['TypeScript React', 'TypeScript', 'JavaScript', 'JSON', 'CSS'].map(lang => (
+              <div
+                key={lang}
+                className="px-3 py-1.5 text-[12px] hover:bg-white/10 cursor-pointer flex items-center gap-2"
+                style={{ color: lang === 'TypeScript React' ? '#007acc' : '#cccccc' }}
+                onClick={() => setStatusPanel(null)}
+              >
+                {lang === 'TypeScript React' && (
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="#007acc"><circle cx="4" cy="4" r="4" /></svg>
+                )}
+                {lang}
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div
+          className="flex items-center justify-between px-3 flex-shrink-0 text-[11px]"
+          style={{ height: '22px', background: '#007acc', color: '#ffffff' }}
+        >
+          <div className="flex items-center gap-3">
+            <button className="flex items-center gap-1 hover:bg-white/20 px-1 rounded transition-colors cursor-pointer">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M15.145 0L8 5.934 2.147 0H0v.439l5.864 5.899-5.864 5.964V13h2.147L8 7.933 13.853 13H16v-.698L10.136 6.338 16 .439V0h-.855z" />
+              </svg>
+              main
+            </button>
+            <button
+              className="hidden sm:flex items-center gap-1 hover:bg-white/20 px-1 rounded transition-colors"
+              onClick={handleSync}
+              title="Sync changes"
+            >
+              <svg
+                width="11" height="11" viewBox="0 0 24 24" fill="currentColor"
+                className={syncing ? 'animate-spin' : ''}
+              >
+                <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z" />
+              </svg>
+              {syncing ? 'Syncing…' : 'Sync'}
+            </button>
+            <button
+              className="hidden sm:flex items-center gap-1 hover:bg-white/20 px-1 rounded transition-colors"
+              onClick={() => toggleStatusPanel('problems')}
+              title="Problems"
+            >
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+              </svg>
+              0
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" className="ml-1">
+                <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z" />
+              </svg>
+              0
+            </button>
+          </div>
+          <div className="hidden md:flex items-center gap-3">
+            <button
+              className="hover:bg-white/20 px-1 rounded transition-colors"
+              title="Active file"
+            >
+              {curFile.name}
+            </button>
+            <button className="hover:bg-white/20 px-1 rounded transition-colors" title="Go to line">
+              Ln {currentLine}, Col 1
+            </button>
+            <button
+              className="hover:bg-white/20 px-1 rounded transition-colors"
+              title="Select encoding"
+              onClick={() => toggleStatusPanel('encoding')}
+            >
+              UTF-8
+            </button>
+            <button className="hover:bg-white/20 px-1 rounded transition-colors" title="Select line ending">
+              CRLF
+            </button>
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              className="hidden sm:block hover:bg-white/20 px-1 rounded transition-colors"
+              title="Select language mode"
+              onClick={() => toggleStatusPanel('language')}
+            >
+              TypeScript React
+            </button>
+            <span className="flex items-center gap-1">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
+                <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M8 4v5l3 3" stroke="currentColor" strokeWidth="1.5" fill="none" />
+              </svg>
+              {currentTime}
+            </span>
+            <button
+              className="hidden sm:flex items-center justify-center w-5 h-full hover:bg-white/20 rounded transition-colors relative"
+              title="Notifications"
+              onClick={() => toggleStatusPanel('notifications')}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+              </svg>
+              {notifications.length > 0 && (
+                <span
+                  className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full text-[8px] flex items-center justify-center font-bold"
+                  style={{ background: '#f14c4c', color: '#fff' }}
+                >
+                  {notifications.length}
+                </span>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>
   )
 }
+
