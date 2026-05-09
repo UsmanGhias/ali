@@ -749,6 +749,7 @@ export function VSCodeLayout() {
   const [statusPanel,    setStatusPanel]    = useState<StatusPanel>(null)
   const [syncing,        setSyncing]        = useState(false)
   const [notifications,  setNotifications]  = useState(ALL_NOTIFICATIONS)
+  const [openMenu,       setOpenMenu]       = useState<string | null>(null)
   const editorRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -767,6 +768,14 @@ export function VSCodeLayout() {
     const t = setInterval(tick, 1000)
     return () => clearInterval(t)
   }, [])
+
+  // Close dropdown menu on outside click
+  useEffect(() => {
+    if (!openMenu) return
+    const close = () => setOpenMenu(null)
+    document.addEventListener('click', close)
+    return () => document.removeEventListener('click', close)
+  }, [openMenu])
 
   const handleSync = () => {
     if (syncing) return
@@ -803,6 +812,42 @@ export function VSCodeLayout() {
     }
   }
 
+  // Menu bar items and their actions
+  const MENUS: Record<string, { label: string; shortcut?: string; action: () => void }[]> = {
+    File: [
+      { label: 'hero.tsx',       shortcut: 'Ctrl+1', action: () => { openFile('hero');       setOpenMenu(null) } },
+      { label: 'about.tsx',      shortcut: 'Ctrl+2', action: () => { openFile('about');      setOpenMenu(null) } },
+      { label: 'skills.ts',      shortcut: 'Ctrl+3', action: () => { openFile('skills');     setOpenMenu(null) } },
+      { label: 'experience.ts',  shortcut: 'Ctrl+4', action: () => { openFile('experience'); setOpenMenu(null) } },
+      { label: 'projects.tsx',   shortcut: 'Ctrl+5', action: () => { openFile('projects');   setOpenMenu(null) } },
+      { label: 'contact.tsx',    shortcut: 'Ctrl+6', action: () => { openFile('contact');    setOpenMenu(null) } },
+    ],
+    View: [
+      { label: 'Toggle Sidebar',   shortcut: 'Ctrl+B', action: () => { setSidebarOpen(v => !v); setOpenMenu(null) } },
+      { label: 'Explorer',         shortcut: 'Ctrl+⇧+E', action: () => { setActiveActivity('explorer'); setSidebarOpen(true); setOpenMenu(null) } },
+      { label: 'Search',           shortcut: 'Ctrl+⇧+F', action: () => { setActiveActivity('search');   setSidebarOpen(true); setOpenMenu(null) } },
+      { label: 'Source Control',   shortcut: 'Ctrl+⇧+G', action: () => { setActiveActivity('git');      setSidebarOpen(true); setOpenMenu(null) } },
+      { label: 'Run and Debug',    shortcut: 'Ctrl+⇧+D', action: () => { setActiveActivity('run');      setSidebarOpen(true); setOpenMenu(null) } },
+      { label: 'Extensions',       shortcut: 'Ctrl+⇧+X', action: () => { setActiveActivity('ext');      setSidebarOpen(true); setOpenMenu(null) } },
+    ],
+    Go: [
+      { label: 'Go to hero.tsx',       shortcut: '', action: () => { openFile('hero');       setOpenMenu(null) } },
+      { label: 'Go to about.tsx',      shortcut: '', action: () => { openFile('about');      setOpenMenu(null) } },
+      { label: 'Go to skills.ts',      shortcut: '', action: () => { openFile('skills');     setOpenMenu(null) } },
+      { label: 'Go to experience.ts',  shortcut: '', action: () => { openFile('experience'); setOpenMenu(null) } },
+      { label: 'Go to projects.tsx',   shortcut: '', action: () => { openFile('projects');   setOpenMenu(null) } },
+      { label: 'Go to contact.tsx',    shortcut: '', action: () => { openFile('contact');    setOpenMenu(null) } },
+    ],
+    Run: [
+      { label: 'Run Portfolio',  shortcut: 'F5',       action: () => { setActiveActivity('run'); setSidebarOpen(true); setOpenMenu(null) } },
+      { label: 'Start Debugging',shortcut: 'Ctrl+F5',  action: () => { setActiveActivity('run'); setSidebarOpen(true); setOpenMenu(null) } },
+    ],
+    Terminal: [
+      { label: 'New Terminal',    shortcut: 'Ctrl+`',  action: () => { setActiveActivity('run'); setSidebarOpen(true); setOpenMenu(null) } },
+      { label: 'Split Terminal',  shortcut: 'Ctrl+⇧+5', action: () => { setOpenMenu(null) } },
+    ],
+  }
+
   return (
     <div
       className="flex flex-col overflow-hidden select-none"
@@ -826,9 +871,38 @@ export function VSCodeLayout() {
           <div className="w-3 h-3 rounded-full" style={{ background: '#febc2e' }} />
           <div className="w-3 h-3 rounded-full" style={{ background: '#28c840' }} />
         </div>
-        <div className="hidden md:flex items-center gap-4 text-xs" style={{ color: '#cccccc' }}>
+        <div className="hidden md:flex items-center gap-0.5 text-xs relative" style={{ color: '#cccccc' }}>
           {['File', 'Edit', 'Selection', 'View', 'Go', 'Run', 'Terminal', 'Help'].map(m => (
-            <span key={m} className="hover:bg-white/10 px-2 py-0.5 rounded cursor-default transition-colors">{m}</span>
+            <div key={m} className="relative">
+              <button
+                className="hover:bg-white/10 px-2.5 py-1 rounded transition-colors"
+                onClick={e => { e.stopPropagation(); setOpenMenu(openMenu === m ? null : m) }}
+                style={{ color: openMenu === m ? '#ffffff' : '#cccccc', background: openMenu === m ? 'rgba(255,255,255,0.1)' : 'transparent' }}
+              >
+                {m}
+              </button>
+              {openMenu === m && MENUS[m] && (
+                <div
+                  className="absolute top-full left-0 mt-0.5 rounded overflow-hidden shadow-2xl z-[100]"
+                  style={{ minWidth: '200px', background: '#252526', border: '1px solid #454545' }}
+                  onClick={e => e.stopPropagation()}
+                >
+                  {MENUS[m].map((item, i) => (
+                    <button
+                      key={i}
+                      className="w-full flex items-center justify-between px-3 py-1.5 text-[12px] hover:bg-[#094771] transition-colors text-left"
+                      style={{ color: '#cccccc' }}
+                      onClick={item.action}
+                    >
+                      <span>{item.label}</span>
+                      {item.shortcut && (
+                        <span className="ml-4 text-[10px]" style={{ color: '#858585' }}>{item.shortcut}</span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </div>
         <div className="flex items-center gap-3">

@@ -1,12 +1,14 @@
 'use client'
 
 import React from 'react'
+import { Briefcase, Users, Clock, Award, MapPin, Mail, Linkedin, Github, User } from 'lucide-react'
+import { SiUpwork } from 'react-icons/si'
 
 const stats = [
-  { value: '50+', label: 'Projects Completed', icon: '🚀' },
-  { value: '22',  label: 'Happy Clients',       icon: '🤝' },
-  { value: '3+',  label: 'Years Experience',    icon: '📅' },
-  { value: '100%',label: 'Job Success Rate',    icon: '⭐' },
+  { value: '50+', label: 'Projects Completed', Icon: Briefcase, color: '#4ec9b0' },
+  { value: '22',  label: 'Happy Clients',       Icon: Users,    color: '#569cd6' },
+  { value: '3+',  label: 'Years Experience',    Icon: Clock,    color: '#c586c0' },
+  { value: '100%',label: 'Job Success Rate',    Icon: Award,    color: '#dcdcaa' },
 ]
 
 const specializations = [
@@ -25,16 +27,19 @@ export function HeroEditor() {
       {/* ── Identity ── */}
       <div className="flex flex-col md:flex-row md:items-center gap-6">
         <div
-          className="w-20 h-20 rounded-full flex items-center justify-center text-3xl flex-shrink-0"
+          className="w-20 h-20 rounded-full flex items-center justify-center flex-shrink-0"
           style={{ background: 'linear-gradient(135deg, #007acc 0%, #4ec9b0 100%)', boxShadow: '0 0 24px rgba(0,122,204,0.4)' }}
         >
-          👨‍💻
+          <User size={36} color="#fff" />
         </div>
         <div>
           <h1 className="text-3xl font-bold" style={{ color: '#4ec9b0' }}>Ali Raza</h1>
           <p className="text-lg mt-1" style={{ color: '#569cd6' }}>Senior AI/ML Engineer</p>
           <div className="flex flex-wrap items-center gap-3 mt-2 text-sm" style={{ color: '#858585' }}>
-            <span>📍 Pakistan 🇵🇰</span>
+            <span className="flex items-center gap-1">
+              <MapPin size={13} />
+              Pakistan 🇵🇰
+            </span>
             <span
               className="px-2 py-0.5 rounded-full text-xs font-semibold"
               style={{ background: 'rgba(63,185,80,0.15)', color: '#3fb950', border: '1px solid rgba(63,185,80,0.4)' }}
@@ -51,17 +56,27 @@ export function HeroEditor() {
 
       {/* ── Stats ── */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {stats.map(s => (
-          <div
-            key={s.label}
-            className="rounded-lg p-4 text-center transition-transform hover:scale-105 cursor-default"
-            style={{ background: '#252526', border: '1px solid #3e3e42' }}
-          >
-            <div className="text-2xl mb-1">{s.icon}</div>
-            <div className="text-2xl font-bold" style={{ color: '#4ec9b0' }}>{s.value}</div>
-            <div className="text-xs mt-1" style={{ color: '#858585' }}>{s.label}</div>
-          </div>
-        ))}
+        {stats.map(s => {
+          const { Icon } = s
+          return (
+            <div
+              key={s.label}
+              className="rounded-lg p-4 text-center transition-transform hover:scale-105 cursor-default"
+              style={{ background: '#252526', border: `1px solid ${s.color}33` }}
+            >
+              <div className="flex justify-center mb-2">
+                <div
+                  className="w-10 h-10 rounded-full flex items-center justify-center"
+                  style={{ background: `${s.color}18`, border: `1px solid ${s.color}44` }}
+                >
+                  <Icon size={20} color={s.color} />
+                </div>
+              </div>
+              <div className="text-2xl font-bold" style={{ color: s.color }}>{s.value}</div>
+              <div className="text-xs mt-1" style={{ color: '#858585' }}>{s.label}</div>
+            </div>
+          )
+        })}
       </div>
 
       {/* ── Specializations ── */}
@@ -93,7 +108,7 @@ export function HeroEditor() {
             className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-opacity hover:opacity-80"
             style={{ background: '#007acc', color: '#fff' }}
           >
-            📧 Email Me
+            <Mail size={15} /> Email Me
           </a>
           <a
             href="https://upwork.com/fl/ali-raza-ml"
@@ -102,7 +117,7 @@ export function HeroEditor() {
             className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-opacity hover:opacity-80"
             style={{ background: 'rgba(20,133,65,0.2)', color: '#3fb950', border: '1px solid rgba(20,133,65,0.4)' }}
           >
-            💼 Upwork
+            <SiUpwork size={15} /> Upwork
           </a>
           <a
             href="https://linkedin.com/in/ali-raza"
@@ -111,7 +126,7 @@ export function HeroEditor() {
             className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-opacity hover:opacity-80"
             style={{ background: 'rgba(10,102,194,0.2)', color: '#569cd6', border: '1px solid rgba(10,102,194,0.4)' }}
           >
-            🔗 LinkedIn
+            <Linkedin size={15} /> LinkedIn
           </a>
           <a
             href="https://github.com/aliraza"
@@ -120,7 +135,7 @@ export function HeroEditor() {
             className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-opacity hover:opacity-80"
             style={{ background: 'rgba(255,255,255,0.06)', color: '#cccccc', border: '1px solid #3e3e42' }}
           >
-            🐱 GitHub
+            <Github size={15} /> GitHub
           </a>
         </div>
       </div>
