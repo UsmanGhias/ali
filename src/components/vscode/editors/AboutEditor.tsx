@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { User, MapPin, CheckCircle2, Star, GraduationCap } from 'lucide-react'
 
 const bio = [
   'End-to-end ML system builder & deployer with 3+ years of hands-on experience.',
@@ -26,23 +27,23 @@ export function AboutEditor() {
         style={{ background: '#252526', border: '1px solid #3e3e42' }}
       >
         <div
-          className="w-24 h-24 rounded-full flex items-center justify-center text-4xl flex-shrink-0 self-center"
+          className="w-24 h-24 rounded-full flex items-center justify-center flex-shrink-0 self-center"
           style={{ background: 'linear-gradient(135deg, #007acc 0%, #4ec9b0 100%)', boxShadow: '0 0 20px rgba(0,122,204,0.35)' }}
         >
-          👨‍💻
+          <User size={40} color="#fff" />
         </div>
         <div className="flex-1">
           <h2 className="text-xl font-bold" style={{ color: '#4ec9b0' }}>Ali Raza</h2>
           <p className="text-sm mb-2" style={{ color: '#569cd6' }}>Senior AI/ML Engineer</p>
           <div className="flex flex-wrap gap-2 text-xs">
-            <span className="px-2 py-0.5 rounded" style={{ background: 'rgba(0,122,204,0.12)', color: '#9cdcfe', border: '1px solid rgba(0,122,204,0.3)' }}>
-              📍 Pakistan 🇵🇰
+            <span className="flex items-center gap-1 px-2 py-0.5 rounded" style={{ background: 'rgba(0,122,204,0.12)', color: '#9cdcfe', border: '1px solid rgba(0,122,204,0.3)' }}>
+              <MapPin size={11} /> Pakistan 🇵🇰
             </span>
-            <span className="px-2 py-0.5 rounded" style={{ background: 'rgba(63,185,80,0.12)', color: '#3fb950', border: '1px solid rgba(63,185,80,0.3)' }}>
-              ✅ Available for Projects
+            <span className="flex items-center gap-1 px-2 py-0.5 rounded" style={{ background: 'rgba(63,185,80,0.12)', color: '#3fb950', border: '1px solid rgba(63,185,80,0.3)' }}>
+              <CheckCircle2 size={11} /> Available for Projects
             </span>
-            <span className="px-2 py-0.5 rounded" style={{ background: 'rgba(220,188,68,0.12)', color: '#dcdcaa', border: '1px solid rgba(220,188,68,0.3)' }}>
-              ⭐ Top Rated · 100% JSS
+            <span className="flex items-center gap-1 px-2 py-0.5 rounded" style={{ background: 'rgba(220,188,68,0.12)', color: '#dcdcaa', border: '1px solid rgba(220,188,68,0.3)' }}>
+              <Star size={11} /> Top Rated · 100% JSS
             </span>
           </div>
         </div>
@@ -69,10 +70,10 @@ export function AboutEditor() {
           style={{ background: '#252526', border: '1px solid #3e3e42' }}
         >
           <div
-            className="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0"
+            className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
             style={{ background: 'rgba(0,122,204,0.15)', border: '1px solid rgba(0,122,204,0.3)' }}
           >
-            🎓
+            <GraduationCap size={20} color="#569cd6" />
           </div>
           <div>
             <div className="font-semibold text-sm" style={{ color: '#d4d4d4' }}>BS Software Engineering</div>

@@ -1,12 +1,14 @@
 'use client'
 
 import React from 'react'
+import { Code2, Database } from 'lucide-react'
+import { TbBrain, TbRobot, TbServer } from 'react-icons/tb'
 import { SkillsBall } from '../SkillsBall'
 
 const skillGroups = [
   {
     label: 'Programming Languages',
-    icon: '💻',
+    Icon: Code2,
     color: '#569cd6',
     skills: [
       { name: 'Python',  level: 98 },
@@ -17,7 +19,7 @@ const skillGroups = [
   },
   {
     label: 'ML Frameworks & Libraries',
-    icon: '🧠',
+    Icon: TbBrain,
     color: '#4ec9b0',
     skills: [
       { name: 'PyTorch',       level: 95 },
@@ -30,7 +32,7 @@ const skillGroups = [
   },
   {
     label: 'Databases',
-    icon: '🗄️',
+    Icon: Database,
     color: '#ce9178',
     skills: [
       { name: 'PostgreSQL',      level: 95 },
@@ -41,7 +43,7 @@ const skillGroups = [
   },
   {
     label: 'MLOps & DevOps',
-    icon: '⚙️',
+    Icon: TbServer,
     color: '#dcdcaa',
     skills: [
       { name: 'Docker',     level: 85 },
@@ -54,7 +56,7 @@ const skillGroups = [
   },
   {
     label: 'AI Specializations',
-    icon: '🤖',
+    Icon: TbRobot,
     color: '#c586c0',
     skills: [
       { name: 'Machine Learning',  level: 98 },
@@ -94,27 +96,35 @@ export function SkillsEditor() {
         style={{ background: 'linear-gradient(180deg, #1a1a2e 0%, #1e1e1e 100%)', border: '1px solid #3e3e42' }}
       >
         <p className="text-xs mb-1" style={{ color: '#6a9955' }}>Interactive Skills Sphere — drag to rotate</p>
-        <p className="text-xs mb-5" style={{ color: '#4e4e4e' }}>Mouse & touch supported</p>
+        <p className="text-xs mb-5" style={{ color: '#4e4e4e' }}>Mouse &amp; touch supported</p>
         <SkillsBall />
       </div>
 
       {/* ── Skill Bars ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {skillGroups.map(group => (
-          <div
-            key={group.label}
-            className="rounded-xl p-5"
-            style={{ background: '#252526', border: '1px solid #3e3e42' }}
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <span className="text-xl">{group.icon}</span>
-              <h3 className="text-sm font-semibold" style={{ color: group.color }}>{group.label}</h3>
+        {skillGroups.map(group => {
+          const { Icon } = group
+          return (
+            <div
+              key={group.label}
+              className="rounded-xl p-5"
+              style={{ background: '#252526', border: '1px solid #3e3e42' }}
+            >
+              <div className="flex items-center gap-2 mb-4">
+                <div
+                  className="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0"
+                  style={{ background: `${group.color}18`, border: `1px solid ${group.color}44` }}
+                >
+                  <Icon size={16} color={group.color} />
+                </div>
+                <h3 className="text-sm font-semibold" style={{ color: group.color }}>{group.label}</h3>
+              </div>
+              {group.skills.map(skill => (
+                <SkillBar key={skill.name} name={skill.name} level={skill.level} color={group.color} />
+              ))}
             </div>
-            {group.skills.map(skill => (
-              <SkillBar key={skill.name} name={skill.name} level={skill.level} color={group.color} />
-            ))}
-          </div>
-        ))}
+          )
+        })}
       </div>
 
     </div>

@@ -191,8 +191,7 @@ export function SkillsBall() {
       {sorted.map(tag => {
         const depth = (tag.z + RADIUS) / (RADIUS * 2) // 0 (back) → 1 (front)
         const opacity = 0.18 + depth * 0.82
-        const fontSize = 8 + depth * 6  // 8px → 14px
-        const iconSize = fontSize * 1.1
+        const iconSize = 14 + depth * 14  // 14px → 28px (icon-only, larger)
         const glow = depth > 0.6
         const { Icon } = tag
 
@@ -206,21 +205,16 @@ export function SkillsBall() {
               transform: 'translate(-50%, -50%)',
               color: tag.color,
               opacity,
-              fontSize: `${fontSize}px`,
-              fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
-              fontWeight: depth > 0.5 ? 600 : 400,
-              letterSpacing: depth > 0.6 ? '0.3px' : '0',
-              textShadow: glow ? `0 0 ${10 * depth}px ${tag.color}99` : 'none',
-              whiteSpace: 'nowrap',
+              textShadow: glow ? `0 0 ${12 * depth}px ${tag.color}bb` : 'none',
               pointerEvents: 'none',
               zIndex: Math.round(depth * 100),
               display: 'flex',
               alignItems: 'center',
-              gap: `${fontSize * 0.35}px`,
+              justifyContent: 'center',
+              filter: glow ? `drop-shadow(0 0 ${6 * depth}px ${tag.color}88)` : 'none',
             }}
           >
             <Icon size={iconSize} style={{ flexShrink: 0 }} />
-            {tag.text}
           </span>
         )
       })}
