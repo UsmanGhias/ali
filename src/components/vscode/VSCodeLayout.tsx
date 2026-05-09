@@ -730,7 +730,7 @@ const SIDEBAR_TITLE: Record<ActivityId, string> = {
 
 type StatusPanel = 'notifications' | 'problems' | 'language' | 'encoding' | null
 
-const NOTIFICATIONS = [
+const ALL_NOTIFICATIONS = [
   { id: 1, icon: '✅', title: 'Portfolio deployed', time: 'just now',   color: '#3fb950' },
   { id: 2, icon: '⚡', title: 'Build succeeded in 1.24s', time: '2 min', color: '#ffd700' },
   { id: 3, icon: '🔵', title: 'AI/ML Engineer — Available for hire', time: '5 min', color: '#007acc' },
@@ -748,7 +748,7 @@ export function VSCodeLayout() {
   const [currentLine,    setCurrentLine]    = useState(1)
   const [statusPanel,    setStatusPanel]    = useState<StatusPanel>(null)
   const [syncing,        setSyncing]        = useState(false)
-  const [notifCount,     setNotifCount]     = useState(3)
+  const [notifications,  setNotifications]  = useState(ALL_NOTIFICATIONS)
   const editorRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -997,19 +997,23 @@ export function VSCodeLayout() {
               className="flex items-center justify-between px-3 py-2"
               style={{ borderBottom: '1px solid #3e3e42', color: '#cccccc', fontSize: '12px' }}
             >
-              <span className="font-semibold">Notifications</span>
+              <span className="font-semibold">Notifications ({notifications.length})</span>
               <button
-                onClick={() => { setNotifCount(0); setStatusPanel(null) }}
+                onClick={() => { setNotifications([]); setStatusPanel(null) }}
                 className="text-[10px] hover:text-white transition-colors"
                 style={{ color: '#858585' }}
               >
                 Clear all
               </button>
             </div>
-            {NOTIFICATIONS.map(n => (
+            {notifications.length === 0 ? (
+              <div className="px-4 py-4 text-[12px] text-center" style={{ color: '#858585' }}>
+                No notifications
+              </div>
+            ) : notifications.map(n => (
               <div
                 key={n.id}
-                className="flex items-start gap-3 px-3 py-2.5 hover:bg-white/5 cursor-pointer"
+                className="flex items-start gap-3 px-3 py-2.5 hover:bg-white/5 cursor-pointer group"
                 style={{ borderBottom: '1px solid #3e3e42' }}
               >
                 <span style={{ fontSize: '16px', lineHeight: 1 }}>{n.icon}</span>
@@ -1017,6 +1021,13 @@ export function VSCodeLayout() {
                   <div className="text-[12px]" style={{ color: '#cccccc' }}>{n.title}</div>
                   <div className="text-[10px] mt-0.5" style={{ color: '#858585' }}>{n.time} ago</div>
                 </div>
+                <button
+                  className="opacity-0 group-hover:opacity-100 text-[12px] hover:text-white transition-all flex-shrink-0"
+                  style={{ color: '#858585' }}
+                  onClick={e => { e.stopPropagation(); setNotifications(prev => prev.filter(x => x.id !== n.id)) }}
+                >
+                  ×
+                </button>
               </div>
             ))}
           </div>
@@ -1147,17 +1158,17 @@ export function VSCodeLayout() {
             <button
               className="hidden sm:flex items-center justify-center w-5 h-full hover:bg-white/20 rounded transition-colors relative"
               title="Notifications"
-              onClick={() => { toggleStatusPanel('notifications'); setNotifCount(0) }}
+              onClick={() => toggleStatusPanel('notifications')}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
               </svg>
-              {notifCount > 0 && (
+              {notifications.length > 0 && (
                 <span
                   className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full text-[8px] flex items-center justify-center font-bold"
                   style={{ background: '#f14c4c', color: '#fff' }}
                 >
-                  {notifCount}
+                  {notifications.length}
                 </span>
               )}
             </button>
