@@ -1,43 +1,81 @@
 'use client'
 
 import React, { useRef, useEffect, useState } from 'react'
+import type { IconType } from 'react-icons'
+import {
+  SiPython, SiPytorch, SiTensorflow, SiScikitlearn, SiHuggingface,
+  SiDocker, SiKubernetes, SiMlflow, SiApacheairflow,
+  SiPostgresql, SiMongodb, SiGit, SiDvc,
+  SiNumpy, SiPandas, SiOpencv, SiFastapi, SiR, SiMysql,
+} from 'react-icons/si'
+import {
+  TbBrain, TbEye, TbRobot, TbCloud, TbChartBar,
+  TbSparkles, TbDatabase, TbServer, TbWand,
+} from 'react-icons/tb'
 
-const SKILLS = [
-  'Python', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'Hugging Face',
-  'Machine Learning', 'Deep Learning', 'NLP', 'Computer Vision', 'LLMs',
-  'FastAPI', 'Docker', 'Kubernetes', 'MLflow', 'Airflow',
-  'PostgreSQL', 'MongoDB', 'AWS', 'Git', 'DVC',
-  'NumPy', 'Pandas', 'OpenCV', 'XGBoost', 'SQL',
-  'Generative AI', 'RAG', 'MLOps', 'R', 'Feature Eng.',
-]
+interface SkillDef {
+  text: string
+  Icon: IconType
+  color: string
+}
 
-const COLORS = [
-  '#569cd6', '#4ec9b0', '#9cdcfe', '#ce9178', '#dcdcaa',
-  '#c586c0', '#73c991', '#b5cea8', '#ffd700', '#f48771',
+const SKILLS_DATA: SkillDef[] = [
+  { text: 'Python',          Icon: SiPython,         color: '#3776AB' },
+  { text: 'PyTorch',         Icon: SiPytorch,        color: '#EE4C2C' },
+  { text: 'TensorFlow',      Icon: SiTensorflow,     color: '#FF6F00' },
+  { text: 'Scikit-learn',    Icon: SiScikitlearn,    color: '#F7931E' },
+  { text: 'Hugging Face',    Icon: SiHuggingface,    color: '#FFD21E' },
+  { text: 'Machine Learning', Icon: TbBrain,          color: '#4ec9b0' },
+  { text: 'Deep Learning',   Icon: TbBrain,          color: '#c586c0' },
+  { text: 'NLP',             Icon: TbRobot,          color: '#9cdcfe' },
+  { text: 'Computer Vision', Icon: TbEye,            color: '#569cd6' },
+  { text: 'LLMs',            Icon: TbSparkles,       color: '#dcdcaa' },
+  { text: 'FastAPI',         Icon: SiFastapi,        color: '#009688' },
+  { text: 'Docker',          Icon: SiDocker,         color: '#2496ED' },
+  { text: 'Kubernetes',      Icon: SiKubernetes,     color: '#326CE5' },
+  { text: 'MLflow',          Icon: SiMlflow,         color: '#0194E2' },
+  { text: 'Airflow',         Icon: SiApacheairflow,  color: '#017CEE' },
+  { text: 'PostgreSQL',      Icon: SiPostgresql,     color: '#4169E1' },
+  { text: 'MongoDB',         Icon: SiMongodb,        color: '#47A248' },
+  { text: 'AWS',             Icon: TbCloud,          color: '#FF9900' },
+  { text: 'Git',             Icon: SiGit,            color: '#F05032' },
+  { text: 'DVC',             Icon: SiDvc,            color: '#945DD5' },
+  { text: 'NumPy',           Icon: SiNumpy,          color: '#013243' },
+  { text: 'Pandas',          Icon: SiPandas,         color: '#150458' },
+  { text: 'OpenCV',          Icon: SiOpencv,         color: '#5C3EE8' },
+  { text: 'XGBoost',         Icon: TbChartBar,       color: '#f48771' },
+  { text: 'SQL',             Icon: SiMysql,          color: '#4479A1' },
+  { text: 'Generative AI',   Icon: TbSparkles,       color: '#ffd700' },
+  { text: 'RAG',             Icon: TbDatabase,       color: '#73c991' },
+  { text: 'MLOps',           Icon: TbServer,         color: '#b5cea8' },
+  { text: 'R',               Icon: SiR,              color: '#276DC3' },
+  { text: 'Feature Eng.',    Icon: TbWand,           color: '#ce9178' },
 ]
 
 interface Tag {
   text: string
+  Icon: IconType
   x: number
   y: number
   z: number
   color: string
 }
 
-const RADIUS = 120
-const SIZE = 280
+const RADIUS = 130
+const SIZE = 300
 
 function buildTags(): Tag[] {
-  const n = SKILLS.length
-  return SKILLS.map((text, i) => {
+  const n = SKILLS_DATA.length
+  return SKILLS_DATA.map((skill, i) => {
     const phi = Math.acos(-1 + (2 * i) / n)
     const theta = Math.sqrt(n * Math.PI) * phi
     return {
-      text,
+      text: skill.text,
+      Icon: skill.Icon,
       x: RADIUS * Math.cos(theta) * Math.sin(phi),
       y: RADIUS * Math.sin(theta) * Math.sin(phi),
       z: RADIUS * Math.cos(phi),
-      color: COLORS[i % COLORS.length],
+      color: skill.color,
     }
   })
 }
@@ -46,10 +84,8 @@ function applyRotation(tags: Tag[], rx: number, ry: number) {
   const cx = Math.cos(rx), sx = Math.sin(rx)
   const cy = Math.cos(ry), sy = Math.sin(ry)
   for (const t of tags) {
-    // Rotate around Y-axis
     const x1 = t.x * cy + t.z * sy
     const z1 = -t.x * sy + t.z * cy
-    // Rotate around X-axis
     const y2 = t.y * cx - z1 * sx
     const z2 = t.y * sx + z1 * cx
     t.x = x1
@@ -65,11 +101,11 @@ export function SkillsBall() {
   const velRef = useRef({ x: 0.004, y: 0.006 })
   const frameRef = useRef<number>(0)
   const [, redraw] = useState(0)
+  const [isHovered, setIsHovered] = useState(false)
 
   useEffect(() => {
     const loop = () => {
       if (!isDragging.current) {
-        // Decay toward steady auto-spin
         velRef.current.x = velRef.current.x * 0.97 + 0.003 * 0.03
         velRef.current.y = velRef.current.y * 0.97 + 0.004 * 0.03
         applyRotation(tagsRef.current, velRef.current.y * 0.4, velRef.current.x * 0.4)
@@ -115,11 +151,14 @@ export function SkillsBall() {
         position: 'relative',
         userSelect: 'none',
         cursor: isDragging.current ? 'grabbing' : 'grab',
+        transition: 'filter 0.4s ease',
+        filter: isHovered ? 'brightness(1.35)' : 'brightness(1)',
       }}
       onMouseDown={onDown}
       onMouseMove={onMove}
       onMouseUp={onUp}
-      onMouseLeave={onUp}
+      onMouseLeave={() => { onUp(); setIsHovered(false) }}
+      onMouseEnter={() => setIsHovered(true)}
       onTouchStart={onDown}
       onTouchMove={onMove}
       onTouchEnd={onUp}
@@ -140,20 +179,22 @@ export function SkillsBall() {
             width: RADIUS * 2 + 20,
             height: RADIUS * 2 + 20,
             borderRadius: '50%',
-            border: '1px solid rgba(86,156,214,0.15)',
+            border: '1px solid rgba(86,156,214,0.2)',
             background:
-              'radial-gradient(circle at 35% 35%, rgba(86,156,214,0.08) 0%, rgba(78,201,176,0.04) 50%, transparent 70%)',
-            boxShadow: 'inset 0 0 50px rgba(86,156,214,0.05), 0 0 30px rgba(86,156,214,0.05)',
+              'radial-gradient(circle at 35% 35%, rgba(86,156,214,0.1) 0%, rgba(78,201,176,0.06) 50%, transparent 70%)',
+            boxShadow: 'inset 0 0 50px rgba(86,156,214,0.07), 0 0 30px rgba(86,156,214,0.07)',
           }}
         />
       </div>
 
-      {/* Skill tags */}
+      {/* Skill tags — icon + name */}
       {sorted.map(tag => {
         const depth = (tag.z + RADIUS) / (RADIUS * 2) // 0 (back) → 1 (front)
-        const opacity = 0.2 + depth * 0.8
-        const fontSize = 8 + depth * 7 // 8px → 15px
+        const opacity = 0.18 + depth * 0.82
+        const fontSize = 8 + depth * 6  // 8px → 14px
+        const iconSize = fontSize * 1.1
         const glow = depth > 0.6
+        const { Icon } = tag
 
         return (
           <span
@@ -169,12 +210,16 @@ export function SkillsBall() {
               fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
               fontWeight: depth > 0.5 ? 600 : 400,
               letterSpacing: depth > 0.6 ? '0.3px' : '0',
-              textShadow: glow ? `0 0 ${10 * depth}px ${tag.color}90` : 'none',
+              textShadow: glow ? `0 0 ${10 * depth}px ${tag.color}99` : 'none',
               whiteSpace: 'nowrap',
               pointerEvents: 'none',
               zIndex: Math.round(depth * 100),
+              display: 'flex',
+              alignItems: 'center',
+              gap: `${fontSize * 0.35}px`,
             }}
           >
+            <Icon size={iconSize} style={{ flexShrink: 0 }} />
             {tag.text}
           </span>
         )
