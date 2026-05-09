@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Code2, Database, Settings, Search } from 'lucide-react'
+import { Code2, Database } from 'lucide-react'
 import { TbBrain, TbRobot, TbServer } from 'react-icons/tb'
 import { SkillsBall } from '../SkillsBall'
 
@@ -98,20 +98,6 @@ export function SkillsEditor() {
         <p className="text-xs mb-1" style={{ color: '#6a9955' }}>Interactive Skills Sphere — drag to rotate</p>
         <p className="text-xs mb-5" style={{ color: '#4e4e4e' }}>Mouse &amp; touch supported</p>
         <SkillsBall />
-      </div>
-
-      {/* ── Search Skills ── */}
-      <div className="relative">
-        <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
-          <Search size={14} color="#858585" />
-        </div>
-        <input
-          type="text"
-          placeholder="Filter skills..."
-          className="w-full pl-9 pr-4 py-2 text-sm rounded-lg outline-none"
-          style={{ background: '#3c3c3c', border: '1px solid #5a5a5a', color: '#cccccc', fontFamily: 'inherit' }}
-          readOnly
-        />
       </div>
 
       {/* ── Skill Bars ── */}
