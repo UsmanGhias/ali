@@ -103,13 +103,14 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
 
-  // Scroll-based animations
+  // Scroll-based animations - must be called before any conditional returns
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"]
   })
 
   const y = useTransform(scrollYProgress, [0, 1], [0, 200])
+  const yNegative = useTransform(scrollYProgress, [0, 1], [0, -150])
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
   const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.8])
 
@@ -167,7 +168,7 @@ export function HeroSection() {
       />
       <motion.div
         style={{
-          y: useTransform(scrollYProgress, [0, 1], [0, -150]),
+          y: yNegative,
         }}
         animate={{
           y: [0, 30, 0],
@@ -525,8 +526,8 @@ export function HeroSection() {
                   scale: 1.03,
                   boxShadow: "0 30px 60px -15px rgba(147, 51, 234, 0.4)",
                   rotateY: 5,
+                  transition: { type: "spring", stiffness: 300, damping: 20 }
                 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
               >
                 <motion.div
                   initial={{ scale: 1.3, opacity: 0 }}
@@ -712,7 +713,7 @@ export function HeroSection() {
             </div>
           </motion.div>
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 } 
