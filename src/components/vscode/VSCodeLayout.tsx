@@ -7,6 +7,7 @@ import { SkillsEditor }     from './editors/SkillsEditor'
 import { ExperienceEditor } from './editors/ExperienceEditor'
 import { ProjectsEditor }   from './editors/ProjectsEditor'
 import { ContactEditor }    from './editors/ContactEditor'
+import { PortfolioChatBot } from '../PortfolioChatBot'
 
 type FileId     = 'hero' | 'about' | 'skills' | 'experience' | 'projects' | 'contact'
 type ActivityId = 'explorer' | 'search' | 'git' | 'run' | 'ext'
@@ -1249,6 +1250,7 @@ export function VSCodeLayout() {
           </div>
         </div>
       </div>
+      <PortfolioChatBot />
     </div>
   )
 }
