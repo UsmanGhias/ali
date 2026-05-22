@@ -290,10 +290,9 @@ export function HeroSection() {
 
               {/* Main image container with enhanced reveal */}
               <motion.div
-                className="relative z-10 rounded-3xl overflow-hidden shadow-2xl shadow-primary/20 border border-border/50"
+                className="relative z-10"
                 whileHover={{
                   scale: 1.02,
-                  boxShadow: "0 25px 50px -12px rgba(147, 51, 234, 0.3)"
                 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
@@ -307,7 +306,7 @@ export function HeroSection() {
                     alt={settings.name}
                     width={500}
                     height={600}
-                    className="w-full h-auto object-cover"
+                    className="w-full h-auto object-contain drop-shadow-2xl"
                     priority
                   />
                 </motion.div>
