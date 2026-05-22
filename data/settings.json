@@ -6,7 +6,7 @@
     "location": "Pakistan",
     "email": "ali.raza@gmail.com",
     "phone": "+923126912440",
-    "profileImage": "/images/me.png",
+    "profileImage": "/images/ali-raza.png",
     "resumeUrl": "/resume.pdf",
     "website": "https://codcrafters.org",
     "resumeLastUpdated": "2026-02-10",
@@ -16,12 +16,12 @@
     "backgroundImage": "/images/background.png",
     "greeting": "Hello, I'm Ali Raza",
     "description": "A senior AI/ML engineer dedicated to building production-grade machine learning systems that improve decision-making and operational efficiency.",
-    "heroImage": "/images/me.png"
+    "heroImage": "/images/ali-raza.png"
   },
   "aboutSection": {
     "title": "About Me",
     "description": "Top Rated AI/ML engineer with over 4+ years of experience in software development, specializing in machine learning, deep learning, and data science. I build end-to-end ML systems, from data preprocessing and feature engineering to model deployment and monitoring in production environments.",
-    "image": "/images/about.png",
+    "image": "/images/ali-raza.png",
     "highlights": [
       "End-to-end ML model development, deployment, and monitoring",
       "Data preprocessing, feature engineering, and pipeline automation",

@@ -13,9 +13,9 @@ async function getSettings() {
 
     // Return the settings in the format expected by the admin panel
     return {
-      profileImage: settings.personalInfo?.profileImage || '/images/me.png',
-      heroImage: settings.heroSection?.heroImage || '/images/me.png',
-      aboutImage: settings.aboutSection?.image || '/images/me.png',
+      profileImage: settings.personalInfo?.profileImage || '/images/ali-raza.png',
+      heroImage: settings.heroSection?.heroImage || '/images/ali-raza.png',
+      aboutImage: settings.aboutSection?.image || '/images/ali-raza.png',
       backgroundImage: settings.heroSection?.backgroundImage || '/images/background.png',
       name: settings.personalInfo?.name || 'Ali Raza',
       title: settings.personalInfo?.title || 'Senior AI/ML Engineer | Data Science & MLOps',
@@ -35,9 +35,9 @@ async function getSettings() {
     console.error('Error reading settings:', error)
     // Return default settings if file doesn't exist
     return {
-      profileImage: '/images/me.png',
-      heroImage: '/images/me.png',
-      aboutImage: '/images/me.png',
+      profileImage: '/images/ali-raza.png',
+      heroImage: '/images/ali-raza.png',
+      aboutImage: '/images/ali-raza.png',
       backgroundImage: '/images/background.png',
       name: 'Ali Raza',
       title: 'Senior AI/ML Engineer | Data Science & MLOps',

@@ -12,7 +12,7 @@ export const userData: User = {
   phone: '+923126912440', // Pakistan number
   phoneSecondary: '+92126912440', // Pakistan WhatsApp
   website: 'https://codcrafters.org',
-  avatar: '/images/me.png',
+  avatar: '/images/ali-raza.png',
   resume: '/resume.pdf',
   socialLinks: {
     github: 'https://github.com/aliraza',

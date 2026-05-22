@@ -1,7 +1,8 @@
 'use client'
 
 import React from 'react'
-import { Briefcase, Users, Clock, Award, MapPin, Mail, Linkedin, Github, User } from 'lucide-react'
+import Image from 'next/image'
+import { Briefcase, Users, Clock, Award, MapPin, Mail, Linkedin, Github } from 'lucide-react'
 import { SiUpwork } from 'react-icons/si'
 
 const stats = [
@@ -26,11 +27,28 @@ export function HeroEditor() {
 
       {/* ── Identity ── */}
       <div className="flex flex-col md:flex-row md:items-center gap-6">
-        <div
-          className="w-20 h-20 rounded-full flex items-center justify-center flex-shrink-0"
-          style={{ background: 'linear-gradient(135deg, #007acc 0%, #4ec9b0 100%)', boxShadow: '0 0 24px rgba(0,122,204,0.4)' }}
-        >
-          <User size={36} color="#fff" />
+        <div className="relative flex-shrink-0">
+          <div
+            className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center"
+            style={{
+              background: 'linear-gradient(135deg, #007acc22 0%, #4ec9b022 100%)',
+              boxShadow: '0 0 24px rgba(0,122,204,0.3)',
+              border: '2px solid rgba(0,122,204,0.4)',
+            }}
+          >
+            <Image
+              src="/images/ali-raza.png"
+              alt="Ali Raza"
+              width={96}
+              height={96}
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <span
+            className="absolute bottom-0 right-0 w-4 h-4 rounded-full border-2 border-[#1e1e1e]"
+            style={{ background: '#3fb950' }}
+            title="Available"
+          />
         </div>
         <div>
           <h1 className="text-3xl font-bold" style={{ color: '#4ec9b0' }}>Ali Raza</h1>
@@ -143,3 +161,4 @@ export function HeroEditor() {
     </div>
   )
 }
+

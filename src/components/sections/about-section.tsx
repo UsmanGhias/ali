@@ -57,7 +57,7 @@ export function AboutSection() {
                   src={settings.aboutImage}
                   alt="Ali Raza - About"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
 

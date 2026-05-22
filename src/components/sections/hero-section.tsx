@@ -510,7 +510,7 @@ export function HeroSection() {
 
               {/* Main image container with clip-path reveal animation */}
               <motion.div
-                className="relative z-10 rounded-3xl overflow-hidden shadow-2xl shadow-primary/20 border border-border/50"
+                className="relative z-10"
                 initial={{
                   clipPath: "polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)"
                 }}
@@ -523,10 +523,7 @@ export function HeroSection() {
                   ease: [0.6, 0.05, 0.01, 0.9]
                 }}
                 whileHover={{
-                  scale: 1.03,
-                  boxShadow: "0 30px 60px -15px rgba(147, 51, 234, 0.4)",
-                  rotateY: 5,
-                  transition: { type: "spring", stiffness: 300, damping: 20 }
+                  scale: 1.02,
                 }}
               >
                 <motion.div
@@ -543,7 +540,7 @@ export function HeroSection() {
                     alt={settings.name}
                     width={500}
                     height={600}
-                    className="w-full h-auto object-cover"
+                    className="w-full h-auto object-contain drop-shadow-2xl"
                     priority
                   />
                 </motion.div>
