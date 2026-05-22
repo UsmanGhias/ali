@@ -29,7 +29,7 @@ const KB: { keywords: string[]; answer: string }[] = [
   {
     keywords: ['project', 'work', 'portfolio', 'built', 'made', 'healthcare', 'real estate', 'inventory', 'nlp', 'vision'],
     answer:
-      "Key projects include:\n• 🏥 **Healthcare Predictive Analytics** — patient outcome model (94%+ accuracy)\n• 🏠 **Real Estate AI Lead Intelligence** — automated lead scoring & scoring\n• 🚗 **Inventory Demand Forecasting (Automotive)**\n• 📝 **NLP Text Classification Pipeline**\n• 👁 **Computer Vision Quality Inspector**\n\nAll 50+ projects maintain 5-star ratings on Upwork.",
+      "Key projects include:\n• 🏥 **Healthcare Predictive Analytics** — patient outcome model (94%+ accuracy)\n• 🏠 **Real Estate AI Lead Intelligence** — automated lead scoring & qualification\n• 🚗 **Inventory Demand Forecasting (Automotive)**\n• 📝 **NLP Text Classification Pipeline**\n• 👁 **Computer Vision Quality Inspector**\n\nAll 50+ projects maintain 5-star ratings on Upwork.",
   },
   {
     keywords: ['experience', 'job', 'company', 'work history', 'career', 'partsnord', 'techsolutions', 'upwork'],
